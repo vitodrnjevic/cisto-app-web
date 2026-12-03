@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>čisto.app · Aplikacija za čistačice (prototip)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF9F6">
+<!--@FAVICON-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*@BASE_CSS*/
+
+/* ===== Aplikacija za čistačice ===== */
+body{background:var(--sand);min-height:100dvh}
+.stage{min-height:100dvh;display:flex;justify-content:center;align-items:center;gap:72px}
+.intro{display:none}
+.device{position:relative;width:100%;height:100dvh;background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:900px){
+  body{background:radial-gradient(circle at 80% 10%,#F7F1E8,var(--sand) 50%,var(--sand-2))}
+  .stage{padding:32px}
+  .intro{display:block;max-width:380px}
+  .device{width:410px;height:min(860px,calc(100dvh - 64px));border-radius:50px;border:11px solid var(--navy);box-shadow:var(--sh-3)}
+}
+.intro h1{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:22px 0 14px}
+.intro>p{color:var(--ink-2);font-size:16px}
+.intro ul{margin:24px 0;display:flex;flex-direction:column;gap:12px}
+.intro li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--ink-2)}
+.intro li .ico{color:var(--olive-dk);font-size:18px;margin-top:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 10px;background:var(--paper);z-index:2}
+.top .logo b{font-size:19px}
+.top .logo svg{width:28px;height:28px}
+.top__r{display:flex;gap:8px;align-items:center}
+.iconbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);position:relative}
+.iconbtn .ico{font-size:19px}
+.iconbtn i{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--warn);border:2px solid #fff}
+.top .av{width:42px;height:42px}
+
+main{flex:1;overflow-y:auto;padding:4px 20px 32px;scrollbar-width:none;overscroll-behavior:contain}
+main::-webkit-scrollbar{display:none}
+
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:11.5px;font-weight:700;color:var(--ink-3);position:relative}
+.tabbar .ico{font-size:22px}
+.tabbar .is-on{color:var(--navy)}
+.tabbar .is-on .ico{color:var(--olive-dk)}
+.tabbar b{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font-size:10.5px;display:grid;place-items:center}
+
+.hello{margin:8px 0 16px}
+.hello p{font-weight:600;font-size:13.5px}
+.hello h1{font-size:32px;line-height:1.1}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score{padding:12px 14px;display:flex;flex-direction:column;gap:2px;transition:transform .2s}
+.score:hover{transform:translateY(-2px)}
+.score>span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.score>span .ico{color:var(--olive-dk)}
+.score strong{font-size:23px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.score small{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 12px}
+.sec h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sec span{font-size:13px;font-weight:600;color:var(--ink-3)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:2px 20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.list{display:flex;flex-direction:column;gap:12px}
+.job{padding:14px 16px;display:grid;gap:3px}
+.job__top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.job__pay{font-size:20px;font-weight:800}
+.job__time{font-size:18px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+.job__apt{font-weight:700;font-size:14.5px}
+.job__meta{display:flex;align-items:center;gap:5px;color:var(--ink-3);font-size:13px;font-weight:600;flex-wrap:wrap}
+.job__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.job__foot .muted{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.job__btns{display:flex;gap:8px}
+.day{margin-top:22px}
+.day h3{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;gap:8px;align-items:baseline}
+.day h3 span{font-weight:600;font-size:13px}
+
+.duty{display:flex;gap:14px;padding:16px;background:var(--navy);color:#DCE4E8;border:0;margin-top:4px}
+.duty .ico{font-size:22px;color:#C9D6B0;flex:none;margin-top:2px}
+.duty strong{color:#fff;display:block;font-size:15px}
+.duty p{font-size:13px;line-height:1.45;margin-top:2px}
+
+/* Posao u tijeku */
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink-2);min-height:40px;margin:2px 0 6px}
+.back .ico{font-size:20px}
+.apt-h{font-size:28px;line-height:1.12;margin:10px 0 4px}
+.step{padding:14px 16px;margin-top:12px;transition:opacity .3s}
+.step__h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-weight:800;font-size:14.5px}
+.step__hint{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:10px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.shot{aspect-ratio:1;border-radius:12px;border:1.5px dashed var(--stone);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--ink-3);overflow:hidden;position:relative;text-align:center;line-height:1.15;padding:4px;transition:border-color .2s,background-color .2s}
+.shot:hover{border-color:var(--olive);background:var(--olive-lt)}
+.shot .ico{font-size:18px}
+.shot.is-done{border:0;padding:0}
+.shot.is-done svg:not(.ico){position:absolute;inset:0;width:100%;height:100%}
+.shot.is-done::after{content:"";position:absolute;right:5px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--olive-dk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 0 0 2px #fff}
+.shot.is-done span{position:absolute;left:0;right:0;bottom:0;padding:10px 2px 3px;background:linear-gradient(transparent,rgba(14,42,59,.55));color:#fff;font-size:9.5px}
+.tasks li+li{border-top:1px solid var(--line)}
+.tasks label{display:flex;gap:12px;align-items:center;min-height:46px;font-weight:600;cursor:pointer;font-size:14.5px}
+.tasks input{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--stone);background:#fff;flex:none;margin:0;cursor:pointer;transition:background-color .2s,border-color .2s}
+.tasks input:checked{background:var(--olive-dk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--olive-dk)}
+.tasks input:checked+span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(14,42,59,.3)}
+.locked{opacity:.45;pointer-events:none}
+.lockmsg{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-3)}
+.dmg{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.dmg li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--warn-lt);color:var(--warn-dk);font-size:13px;font-weight:600}
+.dmg .room{width:44px;flex:none;border-radius:8px}
+.done-box{margin-top:16px}
+.done-box p{text-align:center;font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:8px}
+.done-box .btn{min-height:54px;font-size:16px}
+
+.success{text-align:center;padding:40px 6px 10px}
+.success__ico{width:88px;height:88px;border-radius:50%;background:var(--olive-lt);color:var(--olive-dk);display:grid;place-items:center;margin:0 auto 18px;animation:pop .5s var(--ease)}
+.success__ico .ico{font-size:42px;stroke-width:2.5}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.success h1{font-size:32px;line-height:1.1;margin-bottom:10px}
+.success p{color:var(--ink-2)}
+.success .card{margin:22px 0;padding:16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.success .btn+.btn{margin-top:10px}
+
+/* Zarada */
+.earn{background:var(--navy);color:#DCE4E8;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.earn::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(31,95,122,.7),transparent 70%)}
+.earn>*{position:relative;z-index:1}
+.earn small{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B9C79C}
+.earn strong{display:block;font-family:var(--serif);font-weight:500;font-size:46px;color:#fff;letter-spacing:-.03em;line-height:1.1;margin:4px 0 6px}
+.earn p{font-size:13.5px}
+.top5{padding:16px;margin-top:12px}
+.top5__h{display:flex;gap:12px;align-items:center}
+.top5__h .badge{width:44px;height:44px;border-radius:14px;background:var(--olive-lt);color:var(--olive-dk);display:grid;place-items:center;flex:none}
+.top5__h .badge .ico{font-size:22px}
+.top5__h strong{display:block;font-size:15px}
+.top5__h p{font-size:13px;color:var(--ink-3);font-weight:600}
+.ranks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.ranks span{height:34px;border-radius:10px;background:#EEF1F3;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--ink-3)}
+.ranks .me{background:var(--navy);color:#fff}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.rows li+li{border-top:1px solid var(--line)}
+.rows b{display:block;font-size:14px}
+.rows small{display:block;color:var(--ink-3);font-weight:600;font-size:12.5px}
+.rows strong{font-weight:800;white-space:nowrap}
+.pad{padding:4px 16px}
+
+/* Profil */
+.me-card{padding:18px;display:flex;gap:14px;align-items:center}
+.me-card h2{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.me-card p{font-size:13px;color:var(--ink-3);font-weight:600;margin:2px 0 6px}
+.explain{padding:14px 16px;display:flex;gap:14px;align-items:center}
+.explain+.explain{margin-top:10px}
+.explain strong{font-size:24px;font-weight:800;min-width:64px}
+.explain p{font-size:13px;color:var(--ink-2);line-height:1.45}
+.explain p b{color:var(--navy)}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px}
+.setrow+.setrow{border-top:1px solid var(--line)}
+.setrow b{display:block;font-size:14.5px}
+.setrow small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600;line-height:1.4}
+.rules li{display:flex;gap:12px;padding:12px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.rules li+li{border-top:1px solid var(--line)}
+.rules .ico{color:var(--olive-dk);font-size:18px;margin-top:1px}
+</style>
+</head>
+<body>
+<!--@ICONS-->
+
+<div class="stage">
+  <aside class="intro">
+    <a class="logo" href="#poslovi"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></a>
+    <h1>Aplikacija za čistačice</h1>
+    <p>Prototip aplikacije po kojem se može klikati. Najbolje izgleda otvoren na mobitelu.</p>
+    <ul>
+      <li><svg class="ico"><use href="#i-pointer"/></svg>Uzmi posao jednim klikom</li>
+      <li><svg class="ico"><use href="#i-clock"/></svg>U Rasporedu otkaži termin i vidi pravilo od 48 sati</li>
+      <li><svg class="ico"><use href="#i-camera"/></svg>Započni današnje čišćenje i fotografiraj apartman</li>
+      <li><svg class="ico"><use href="#i-pin"/></svg>U Profilu promijeni svoje kvartove</li>
+    </ul>
+    <span class="proto">Prototip · izmišljeni podaci</span>
+  </aside>
+
+  <div class="device">
+    <header class="top">
+      <a class="logo" href="#poslovi" aria-label="čisto.app, poslovi"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></a>
+      <div class="top__r">
+        <button class="iconbtn" type="button" data-bell aria-label="Obavijesti"><svg class="ico"><use href="#i-bell"/></svg><i></i></button>
+        <button class="av av--2" type="button" data-go="profil" aria-label="Profil">AP</button>
+      </div>
+    </header>
+    <main id="app"></main>
+    <nav class="tabbar" aria-label="Izbornik">
+      <button type="button" data-go="poslovi"><svg class="ico"><use href="#i-briefcase"/></svg>Poslovi<b id="badge"></b></button>
+      <button type="button" data-go="raspored"><svg class="ico"><use href="#i-calendar"/></svg>Raspored</button>
+      <button type="button" data-go="zarada"><svg class="ico"><use href="#i-wallet"/></svg>Zarada</button>
+      <button type="button" data-go="profil"><svg class="ico"><use href="#i-user"/></svg>Profil</button>
+    </nav>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*@BASE_JS*/
+
+/* ===== Podaci (izmišljeni) ===== */
+const DANAS = '2027-07-09';
+const NOW = toDate(DANAS, '09:40');
+const SVI_KV = ['Bačvice', 'Varoš', 'Lučac', 'Firule', 'Žnjan', 'Meje', 'Spinut', 'Mertojak'];
+const FOTO = [['boravak', 'Boravak'], ['kuhinja', 'Kuhinja'], ['kupaonica', 'Kupaonica'], ['spavaca', 'Spavaća']];
+const ZADACI = ['Kupaonica i WC', 'Kuhinja i posuđe', 'Promijenjena posteljina', 'Podovi i terasa', 'Nadopuna potrošnog materijala'];
+
+const S = {
+  view: 'poslovi', filter: 'Sve',
+  kv: new Set(['Bačvice', 'Varoš', 'Lučac', 'Firule']),
+  q: 4.9, r: 98, duty: true,
+  jobs: [
+    { id: 1, d: '2027-07-09', from: '14:00', to: '17:00', kv: 'Varoš', apt: 'Studio Kamena', m2: 30, rooms: 'studio', pay: 34, extra: 'Posteljina' },
+    { id: 2, d: '2027-07-10', from: '10:00', to: '14:00', kv: 'Bačvice', apt: 'Apartman More', m2: 80, rooms: '3 spavaće', pay: 52, extra: 'Posteljina i potrošni' },
+    { id: 3, d: '2027-07-10', from: '11:00', to: '14:00', kv: 'Firule', apt: 'Apartman Mira', m2: 48, rooms: '1 spavaća', pay: 38 },
+    { id: 4, d: '2027-07-10', from: '12:00', to: '15:00', kv: 'Žnjan', apt: 'Apartman Plaža', m2: 62, rooms: '2 spavaće', pay: 44 },
+    { id: 5, d: '2027-07-11', from: '10:30', to: '13:30', kv: 'Varoš', apt: 'Apartman Dioklecijan', m2: 60, rooms: '2 spavaće', pay: 44, extra: 'Posteljina' },
+    { id: 6, d: '2027-07-12', from: '09:00', to: '12:00', kv: 'Lučac', apt: 'Studio Lučac', m2: 28, rooms: 'studio', pay: 34 },
+    { id: 7, d: '2027-07-13', from: '11:00', to: '14:00', kv: 'Meje', apt: 'Villa Sunce A2', m2: 55, rooms: '2 spavaće', pay: 42 },
+    { id: 8, d: '2027-07-14', from: '10:00', to: '13:00', kv: 'Firule', apt: 'Apartman Firule 4', m2: 45, rooms: '1 spavaća', pay: 38, extra: 'Potrošni materijal' },
+    { id: 9, d: '2027-07-17', from: '10:00', to: '14:00', kv: 'Bačvice', apt: 'Apartman Bačvice 1', m2: 40, rooms: '1 spavaća', pay: 38 },
+    { id: 10, d: '2027-07-17', from: '11:00', to: '14:00', kv: 'Spinut', apt: 'Apartman Marjan', m2: 50, rooms: '2 spavaće', pay: 40 }
+  ],
+  mine: [
+    { id: 20, d: '2027-07-09', from: '10:00', to: '13:00', kv: 'Lučac', apt: 'Apartman Lučac 2', m2: 55, rooms: '2 spavaće', pay: 42, extra: 'Posteljina i potrošni', entry: 'Sef za ključeve kod ulaznih vrata. Šifru vidiš na dan čišćenja: 4 8 1 7.' },
+    { id: 21, d: '2027-07-10', from: '15:00', to: '17:00', kv: 'Varoš', apt: 'Studio Varoš', m2: 30, rooms: 'studio', pay: 34, entry: 'Pametna brava, otvaraš je iz aplikacije.' },
+    { id: 22, d: '2027-07-13', from: '10:00', to: '13:00', kv: 'Bačvice', apt: 'Apartman Bačvice', m2: 42, rooms: '1 spavaća', pay: 38, extra: 'Posteljina', entry: 'Sef za ključeve u hodniku.' }
+  ],
+  done: [
+    { d: '2027-07-08', apt: 'Apartman More', kv: 'Bačvice', pay: 52 },
+    { d: '2027-07-07', apt: 'Studio Kamena', kv: 'Varoš', pay: 34 },
+    { d: '2027-07-06', apt: 'Apartman Lučac 2', kv: 'Lučac', pay: 42 },
+    { d: '2027-07-05', apt: 'Apartman Mira', kv: 'Firule', pay: 38 },
+    { d: '2027-07-04', apt: 'Apartman Bačvice', kv: 'Bačvice', pay: 38 },
+    { d: '2027-07-03', apt: 'Apartman Dioklecijan', kv: 'Varoš', pay: 44 },
+    { d: '2027-07-03', apt: 'Studio Varoš', kv: 'Varoš', pay: 34 },
+    { d: '2027-07-01', apt: 'Apartman Firule 4', kv: 'Firule', pay: 38 }
+  ],
+  run: null, last: null
+};
+
+const dayLabel = d => { const n = Math.round((toDate(d) - toDate(DANAS)) / 864e5); return n === 0 ? 'Danas' : n === 1 ? 'Sutra' : kratko(d); };
+const hoursTo = j => (toDate(j.d, j.from) - NOW) / 36e5;
+const byDate = (a, b) => (a.d + a.from).localeCompare(b.d + b.from);
+
+/* ===== Prikazi ===== */
+function jobCard(j, mode) {
+  let foot;
+  if (mode === 'free') {
+    foot = `<span class="muted">${j.extra ? icon('bed') + j.extra : icon('sparkle') + 'Samo čišćenje'}</span><button class="btn btn--primary btn--sm" data-take="${j.id}">Uzimam</button>`;
+  } else {
+    const h = hoursTo(j), today = j.d === DANAS;
+    const tag = today ? `<span class="tag tag--live"><span class="dot dot--live"></span>Danas</span>`
+      : h < 48 ? `<span class="tag tag--warn">${icon('clock')}Manje od 48 h</span>` : `<span class="tag tag--ok">${icon('check')}Otkaz bez posljedica</span>`;
+    foot = `${tag}<div class="job__btns">${today ? `<button class="btn btn--primary btn--sm" data-start="${j.id}">${S.run ? 'Nastavi' : 'Započni'}</button>` : `<button class="btn btn--ghost btn--sm" data-cancel="${j.id}">Otkaži</button>`}</div>`;
+  }
+  return `<article class="card job">
+    <div class="job__top"><span class="tag tag--sand">${dayLabel(j.d)}</span><span class="job__pay">${eur(j.pay)}</span></div>
+    <p class="job__time">${j.from} – ${j.to}</p>
+    <p class="job__apt">${j.apt}</p>
+    <p class="job__meta">${icon('pin')}${j.kv} · ${j.m2} m² · ${j.rooms}</p>
+    <div class="job__foot">${foot}</div>
+  </article>`;
+}
+
+const V = {};
+
+V.poslovi = () => {
+  if (S.filter !== 'Sve' && !S.kv.has(S.filter)) S.filter = 'Sve';
+  const mojiKv = SVI_KV.filter(k => S.kv.has(k));
+  const list = S.jobs.filter(j => S.kv.has(j.kv) && (S.filter === 'Sve' || j.kv === S.filter)).sort(byDate);
+  return `<section class="view">
+    <div class="hello"><p class="muted">${dugo(DANAS)[0].toUpperCase() + dugo(DANAS).slice(1)}</p><h1 class="serif">Bok, Ana</h1></div>
+    <div class="scores">
+      <button class="card score" data-go="profil"><span>${icon('star')}Kvaliteta</span><strong>${zarez(S.q)}</strong><small>prosjek ocjena vlasnika</small></button>
+      <button class="card score" data-go="profil"><span>${icon('shield')}Pouzdanost</span><strong>${S.r} %</strong><small>dolasci i otkazi</small></button>
+    </div>
+    <div class="note" style="margin-top:12px">${icon('sparkle')}<span>Zbog dobrih ocjena nove poslove vidiš među prvima.</span></div>
+    <div class="sec"><h2>Slobodni poslovi</h2><span>${list.length} ${list.length === 1 ? 'posao' : list.length < 5 && list.length > 1 ? 'posla' : 'poslova'}</span></div>
+    <div class="chips" role="group" aria-label="Filtriraj po kvartu">
+      ${['Sve', ...mojiKv].map(k => `<button class="chip ${S.filter === k ? 'is-on' : ''}" data-filter="${k}">${k}</button>`).join('')}
+    </div>
+    <div class="list">${list.length ? list.map(j => jobCard(j, 'free')).join('') : `<div class="card empty">${icon('search')}<h4>Nema slobodnih poslova</h4><p>U odabranim kvartovima trenutno nema novih termina.</p></div>`}</div>
+    <p style="text-align:center;margin-top:18px"><button class="link" data-go="profil">${icon('pin')}Promijeni kvartove</button></p>
+  </section>`;
+};
+
+V.raspored = () => {
+  const mine = [...S.mine].sort(byDate);
+  const days = [...new Set(mine.map(j => j.d))];
+  return `<section class="view">
+    <div class="hello"><p class="muted">Moji termini</p><h1 class="serif">Raspored</h1></div>
+    ${S.duty ? `<div class="card duty">${icon('buoy')}<div><strong>Dežurna si · Sub 10.7.</strong><p>08:00 – 16:00. Ako netko otkaže, javljamo ti se. Za dežurstvo dobivaš simboličnu naknadu, a kad uskočiš, punu.</p></div></div>` : ''}
+    ${days.length ? days.map(d => `<div class="day"><h3>${dayLabel(d)} <span class="muted">${dugo(d)}</span></h3><div class="list">${mine.filter(j => j.d === d).map(j => jobCard(j, 'mine')).join('')}</div></div>`).join('')
+      : `<div class="card empty" style="margin-top:16px">${icon('calendar')}<h4>Nemaš zakazanih poslova</h4><p>Slobodne termine pronađi u Poslovima.</p><button class="btn btn--primary btn--sm" style="margin-top:14px" data-go="poslovi">Pogledaj poslove</button></div>`}
+    <div class="note note--sand" style="margin-top:22px">${icon('info')}<span>Otkaz je bez posljedica do 48 sati prije termina. Kasniji otkaz smanjuje ocjenu pouzdanosti.</span></div>
+  </section>`;
+};
+
+function shotsHTML(kind, arr) {
+  return `<div class="shots">${FOTO.map(([room, label], i) => arr[i]
+    ? `<button class="shot is-done" data-shot="${kind}-${i}" aria-label="${label}, fotografirano">${roomSVG(room, kind === 'in')}<span>${label}</span></button>`
+    : `<button class="shot" data-shot="${kind}-${i}">${icon('camera')}${label}</button>`).join('')}</div>`;
+}
+
+V.posao = () => {
+  const R = S.run, j = S.mine.find(x => x.id === R.id);
+  const nIn = R.inPh.filter(Boolean).length, nOut = R.outPh.filter(Boolean).length, nT = R.tasks.filter(Boolean).length;
+  const ready = nIn === 4;
+  return `<section class="view">
+    <button class="back" data-go="raspored">${icon('chevron-left')}Raspored</button>
+    <div><span class="tag tag--live"><span class="dot dot--live"></span>U tijeku · ${j.from} – ${j.to}</span></div>
+    <h1 class="serif apt-h">${j.apt}</h1>
+    <p class="job__meta">${icon('pin')}${j.kv} · ${j.m2} m² · ${j.rooms}${j.extra ? ' · ' + j.extra : ''}</p>
+    <div class="note note--sand" style="margin-top:12px">${icon('key')}<span>${j.entry}</span></div>
+
+    <div class="card step">
+      <div class="step__h"><span>1. Fotografije pri ulasku</span><span class="tag ${nIn === 4 ? 'tag--ok' : ''}">${nIn === 4 ? icon('check') : ''}${nIn}/4</span></div>
+      ${shotsHTML('in', R.inPh)}
+      <p class="step__hint">Dodirni prostoriju za fotografiju. Zatečenu štetu prijavi odmah.</p>
+      <button class="btn btn--warn btn--block" style="margin-top:12px" data-damage>${icon('alert')}Prijavi zatečenu štetu</button>
+      ${R.damage.length ? `<ul class="dmg">${R.damage.map(d => `<li><span class="room">${roomSVG(d.room, true)}</span><span><b>Prijavljeno:</b> ${d.text}</span></li>`).join('')}</ul>` : ''}
+    </div>
+
+    <div class="card step ${ready ? '' : 'locked'}">
+      <div class="step__h"><span>2. Zadaci</span>${ready ? `<span class="tag ${nT === 5 ? 'tag--ok' : ''}">${nT}/5</span>` : `<span class="lockmsg">${icon('lock')}Nakon fotografija</span>`}</div>
+      <ul class="tasks">${ZADACI.map((t, i) => `<li><label><input type="checkbox" data-task="${i}" ${R.tasks[i] ? 'checked' : ''}><span>${t}</span></label></li>`).join('')}</ul>
+    </div>
+
+    <div class="card step ${ready ? '' : 'locked'}">
+      <div class="step__h"><span>3. Fotografije pri izlasku</span>${ready ? `<span class="tag ${nOut === 4 ? 'tag--ok' : ''}">${nOut === 4 ? icon('check') : ''}${nOut}/4</span>` : `<span class="lockmsg">${icon('lock')}Nakon fotografija</span>`}</div>
+      ${shotsHTML('out', R.outPh)}
+    </div>
+
+    <div class="done-box">
+      <button class="btn btn--primary btn--block" data-finish ${nOut === 4 ? '' : 'disabled'}>${nOut === 4 ? icon('check') : icon('lock')}Gotovo</button>
+      <p>${nOut === 4 ? 'Vlasnik će vidjeti fotografije prije i poslije.' : `Dodaj fotografije pri izlasku (${nOut}/4) da završiš.`}</p>
+    </div>
+  </section>`;
+};
+
+V.gotovo = () => {
+  const j = S.last;
+  return `<section class="view success">
+    <div class="success__ico">${icon('check')}</div>
+    <h1 class="serif">Apartman je spreman</h1>
+    <p>Fotografije pri ulasku i izlasku su spremljene. Vlasnik ih sada vidi u svojoj aplikaciji.</p>
+    <div class="card"><div><b>${j.apt}</b><p class="muted small">${dayLabel(j.d)} · ${j.from} – ${j.to}</p></div><span class="tag tag--ok" style="font-size:14px">+ ${eur(j.pay)}</span></div>
+    <button class="btn btn--primary btn--block" data-go="raspored">Natrag na raspored</button>
+    <button class="btn btn--ghost btn--block" data-go="zarada">Pogledaj zaradu</button>
+  </section>`;
+};
+
+V.zarada = () => {
+  const total = S.done.reduce((s, x) => s + x.pay, 0);
+  return `<section class="view">
+    <div class="hello"><p class="muted">Srpanj 2027.</p><h1 class="serif">Zarada</h1></div>
+    <div class="earn"><small>Ovaj mjesec</small><strong>${eur(total)}</strong><p>${S.done.length} očišćenih apartmana · plaćeno po apartmanu, preko studentskog ugovora</p></div>
+    <div class="card top5">
+      <div class="top5__h"><span class="badge">${icon('award')}</span><div><strong>Trenutno si 3.</strong><p>Top 5 čistačica na kraju mjeseca dobiva nagradu od 50 €.</p></div></div>
+      <div class="ranks">${[1, 2, 3, 4, 5].map(n => `<span class="${n === 3 ? 'me' : ''}">${n === 3 ? 'Ti' : n + '.'}</span>`).join('')}</div>
+    </div>
+    <div class="sec"><h2>Dežurstva</h2></div>
+    <div class="card pad"><ul class="rows">
+      <li><div><b>Sub 3.7. · dežurstvo</b><small>Nisi trebala uskočiti · simbolična naknada</small></div><strong>${PH('IZNOS')}</strong></li>
+      ${S.duty ? `<li><div><b>Sub 10.7. · dežurstvo</b><small>Zakazano</small></div><span class="tag">Uskoro</span></li>` : ''}
+    </ul></div>
+    <div class="sec"><h2>Očišćeni apartmani</h2></div>
+    <div class="card pad"><ul class="rows">${S.done.map(x => `<li><div><b>${x.apt}</b><small>${kratko(x.d)} · ${x.kv}</small></div><strong>${eur(x.pay)}</strong></li>`).join('')}</ul></div>
+  </section>`;
+};
+
+V.profil = () => `<section class="view">
+  <div class="hello"><p class="muted">Moj račun</p><h1 class="serif">Profil</h1></div>
+  <div class="card me-card"><span class="av av--2 av--lg">AP</span><div><h2>Ana Perić</h2><p>Studentica · Split</p><span class="tag tag--ok">${icon('shield')}Odobrena nakon razgovora uživo</span></div></div>
+
+  <div class="sec"><h2>Moje ocjene</h2></div>
+  <div class="card explain"><strong>${zarez(S.q)}</strong><p><b>Kvaliteta.</b> Prosjek ocjena koje vlasnici daju nakon čišćenja.</p></div>
+  <div class="card explain"><strong>${S.r} %</strong><p><b>Pouzdanost.</b> Smanjuje se ako otkažeš manje od 48 sati prije termina. Bolje ocijenjene prve vide nove poslove.</p></div>
+
+  <div class="sec"><h2>Moji kvartovi</h2><span>${S.kv.size} odabrano</span></div>
+  <div class="wrap">${SVI_KV.map(k => `<button class="chip ${S.kv.has(k) ? 'is-on' : ''}" data-kv="${k}" aria-pressed="${S.kv.has(k)}">${S.kv.has(k) ? icon('check') : ''}${k}</button>`).join('')}</div>
+  <p class="muted small" style="margin-top:10px;font-weight:600">Vidiš samo apartmane iz kvartova koje odabereš.</p>
+
+  <div class="sec"><h2>Postavke</h2></div>
+  <div class="card">
+    <div class="setrow"><div><b>Dežurstvo subotom</b><small>Simbolična naknada i kad ne radiš, puna kad uskočiš.</small></div><label class="switch"><input type="checkbox" data-duty ${S.duty ? 'checked' : ''} aria-label="Dežurstvo subotom"><i></i></label></div>
+    <div class="setrow"><div><b>Studentski ugovor</b><small>Plaćena si po očišćenom apartmanu, a ne po satu.</small></div><span class="tag tag--ok">Aktivan</span></div>
+    <div class="setrow"><div><b>O meni</b><small>Studentica ekonomije, volim red i rad s ljudima. Imam iskustva s čišćenjem apartmana.</small></div></div>
+  </div>
+
+  <div class="sec"><h2>Pravila</h2></div>
+  <ul class="card rules">
+    <li>${icon('clock')}<span>Otkaz je bez posljedica do 48 sati prije termina. Kasniji otkaz smanjuje ocjenu pouzdanosti.</span></li>
+    <li>${icon('camera')}<span>Zatečenu štetu prijavi fotografijom pri ulasku. Šteta koju skriviš ide na tebe.</span></li>
+    <li>${icon('award')}<span>Top 5 čistačica svaki mjesec dobiva nagradu od 50 €.</span></li>
+  </ul>
+  <button class="btn btn--ghost btn--block" style="margin-top:20px" data-logout>${icon('logout')}Odjavi se</button>
+</section>`;
+
+/* ===== Iscrtavanje ===== */
+const main = $('#app');
+let prevView = null;
+function render() {
+  const keep = prevView === S.view ? main.scrollTop : 0;
+  main.innerHTML = V[S.view]();
+  main.scrollTop = keep;
+  if (prevView !== S.view) main.firstElementChild.classList.add('view');
+  else main.firstElementChild.classList.remove('view');
+  prevView = S.view;
+  const tab = { posao: 'raspored', gotovo: 'raspored' }[S.view] || S.view;
+  $$('.tabbar button').forEach(b => b.classList.toggle('is-on', b.dataset.go === tab));
+  const n = S.jobs.filter(j => S.kv.has(j.kv)).length;
+  $('#badge').textContent = n; $('#badge').hidden = !n;
+}
+function go(v) {
+  if (!V[v]) v = 'poslovi';
+  if (v === 'posao' && !S.run) v = 'raspored';
+  if (v === 'gotovo' && !S.last) v = 'raspored';
+  S.view = v; history.replaceState(null, '', '#' + v); render();
+}
+
+/* ===== Radnje ===== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a[href^="#"]');
+  if (!t) return;
+  const d = t.dataset;
+  if (t.matches('a[href^="#"]')) { e.preventDefault(); go(t.getAttribute('href').slice(1) || 'poslovi'); return; }
+
+  if (d.go) { closeModal(); go(d.go); }
+  else if (d.filter) { S.filter = d.filter; render(); }
+  else if (d.take) {
+    const j = S.jobs.find(x => x.id == d.take);
+    S.jobs = S.jobs.filter(x => x !== j);
+    S.mine.push({ ...j, entry: 'Upute za ulaz dobit ćeš na dan čišćenja.' });
+    render(); toast(`Posao je tvoj · ${dayLabel(j.d)} u ${j.from}`, 'calendar-check');
+  }
+  else if (d.cancel) cancelModal(S.mine.find(x => x.id == d.cancel));
+  else if (d.start) {
+    if (!S.run || S.run.id != d.start) S.run = { id: +d.start, inPh: [0, 0, 0, 0], outPh: [0, 0, 0, 0], tasks: [0, 0, 0, 0, 0], damage: [] };
+    go('posao');
+  }
+  else if (d.shot) {
+    const [k, i] = d.shot.split('-'); const arr = k === 'in' ? S.run.inPh : S.run.outPh;
+    arr[i] = arr[i] ? 0 : 1; render();
+    if (k === 'in' && S.run.inPh.every(Boolean) && arr[i]) toast('Fotografije pri ulasku su spremljene', 'camera');
+  }
+  else if (d.damage !== undefined) damageModal();
+  else if (d.finish !== undefined) {
+    const j = S.mine.find(x => x.id === S.run.id);
+    S.mine = S.mine.filter(x => x !== j);
+    S.done.unshift({ d: j.d, apt: j.apt, kv: j.kv, pay: j.pay });
+    S.last = j; S.run = null; go('gotovo');
+  }
+  else if (d.kv) {
+    if (S.kv.has(d.kv)) { if (S.kv.size === 1) { toast('Odaberi barem jedan kvart', 'info'); return; } S.kv.delete(d.kv); } else S.kv.add(d.kv);
+    render();
+  }
+  else if (d.bell !== undefined) toast('Novi posao u Varošu za danas u 14:00', 'bell');
+  else if (d.logout !== undefined) toast('Odjava nije dostupna u prototipu', 'info');
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.task !== undefined) { S.run.tasks[t.dataset.task] = t.checked ? 1 : 0; render(); }
+  if (t.dataset.duty !== undefined) { S.duty = t.checked; toast(S.duty ? 'Uključeno dežurstvo subotom' : 'Isključeno dežurstvo subotom', 'buoy'); }
+});
+
+function cancelModal(j) {
+  const h = hoursTo(j), late = h < 48;
+  const sheet = openModal(sheetHead('Otkazati termin?', `${dayLabel(j.d)} · ${j.from} – ${j.to} · ${j.apt}`) +
+    (late
+      ? `<div class="note note--warn">${icon('alert')}<span>Do termina je manje od 48 sati (${Math.max(0, Math.floor(h))} h). Otkaz će smanjiti tvoju ocjenu pouzdanosti.</span></div>`
+      : `<div class="note">${icon('circle-check')}<span>Do termina je još ${Math.floor(h)} sati, pa je otkaz bez posljedica. Termin se ponovno nudi drugim čistačicama.</span></div>`) +
+    `<div class="sheet__foot"><button class="btn btn--ghost" data-close>Odustani</button><button class="btn ${late ? 'btn--danger' : 'btn--primary'}" id="ok">Otkaži termin</button></div>`);
+  $('#ok', sheet).onclick = () => {
+    S.mine = S.mine.filter(x => x !== j);
+    const { entry, ...free } = j; S.jobs.push(free);
+    if (late) S.r = Math.max(0, S.r - 3);
+    closeModal(); render();
+    toast(late ? `Termin otkazan · pouzdanost sada ${S.r} %` : 'Termin otkazan bez posljedica', late ? 'alert' : 'check');
+  };
+}
+
+function damageModal() {
+  let photo = false;
+  const sheet = openModal(sheetHead('Prijavi zatečenu štetu', 'Prijavi štetu koju si zatekla pri ulasku.') + `
+    <div class="form">
+      <label class="field"><span>Prostorija</span><select class="input" id="dRoom">${FOTO.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
+      <label class="field"><span>Opis</span><textarea class="input" id="dText" placeholder="Npr. napuknuta čaša na terasi"></textarea></label>
+      <div class="field"><span>Fotografija</span><button type="button" class="shot" id="dPhoto" style="aspect-ratio:auto;height:96px">${icon('camera')}Dodaj fotografiju</button></div>
+    </div>
+    <div class="sheet__foot"><button class="btn btn--ghost" data-close>Odustani</button><button class="btn btn--primary" id="ok" disabled>Prijavi</button></div>`);
+  const ok = $('#ok', sheet), txt = $('#dText', sheet), ph = $('#dPhoto', sheet), room = $('#dRoom', sheet);
+  const check = () => { ok.disabled = !(photo && txt.value.trim()); };
+  ph.onclick = () => { photo = true; ph.classList.add('is-done'); ph.innerHTML = roomSVG(room.value, true) + '<span>Fotografija dodana</span>'; check(); };
+  room.onchange = () => { if (photo) ph.innerHTML = roomSVG(room.value, true) + '<span>Fotografija dodana</span>'; };
+  txt.oninput = check;
+  ok.onclick = () => { S.run.damage.push({ room: room.value, text: txt.value.trim() }); closeModal(); render(); toast('Šteta je prijavljena s fotografijom', 'alert'); };
+}
+
+go((location.hash || '#poslovi').slice(1));
+</script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>čisto.app · Admin (prototip)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E2A3B">
+<!--@FAVICON-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*@BASE_CSS*/
+
+/* ===== Admin nadzorna ploča ===== */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100dvh}
+.side{position:sticky;top:0;height:100dvh;background:var(--navy);color:#C9D5DC;padding:24px 14px;display:flex;flex-direction:column;gap:26px;z-index:40}
+.side .logo{color:#fff;padding:0 10px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;font-weight:600;color:#C9D5DC;transition:background-color .2s,color .2s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav .ico{font-size:19px}
+.nav .is-on{background:rgba(255,255,255,.1);color:#fff}
+.nav .is-on .ico{color:#B9C79C}
+.nav b{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--warn);color:#fff;font-size:11px;display:grid;place-items:center}
+.side__me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px}
+.side__me b{display:block;color:#fff;font-size:14px}
+.side__me small{display:block;color:#8FA3AE;font-size:12px;font-weight:600}
+.side .proto{background:rgba(185,199,156,.15);color:#C9D6B0;margin-left:10px;align-self:flex-start}
+.mtop{display:none}
+.content{padding:30px clamp(20px,3vw,40px) 60px;min-width:0;max-width:1480px;width:100%}
+
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.pagehead p{font-weight:600;font-size:14px}
+.pagehead h1{font-size:clamp(28px,3vw,38px);line-height:1.08}
+.pagehead__act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-3);min-width:240px}
+.search input{border:0;outline:0;background:none;font-size:14.5px;width:100%;font-weight:500}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi{padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.kpi span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-3)}
+.kpi span .ico{font-size:16px;color:var(--olive-dk)}
+.kpi strong{font-family:var(--serif);font-weight:500;font-size:36px;letter-spacing:-.03em;line-height:1.1}
+.kpi small{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.kpi--warn{border-color:rgba(192,102,74,.35);background:linear-gradient(180deg,#fff,#FDF6F3)}
+.kpi--warn strong{color:var(--warn-dk)}
+.kpi--warn span .ico{color:var(--warn)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.span2{grid-column:span 2}
+.panel{padding:18px 20px}
+.panel__h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.panel__h h2{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.jl li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:10px 8px;border-radius:12px}
+.jl li+li{border-top:1px solid var(--line)}
+.jl li.warn{background:var(--warn-lt);border-top-color:transparent}
+.jl li.warn+li{border-top-color:transparent}
+.jl__t{font-weight:800;font-size:14px}
+.jl__m{min-width:0}
+.jl__m b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jl__m small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.warn .jl__m small{color:var(--warn-dk)}
+.av--xs{width:22px;height:22px;font-size:9.5px}
+.cover{display:flex;flex-direction:column}
+.cover__n{font-family:var(--serif);font-weight:500;font-size:52px;letter-spacing:-.03em;line-height:1}
+.cover__n span{font-size:.45em;color:var(--ink-3);letter-spacing:0}
+.cover .bar{height:10px;margin:14px 0}
+.cover .bar{background:var(--warn-lt)}
+.legend{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:16px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend .dot--blue{background:var(--blue)}
+.cl li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0}
+.cl li+li{border-top:1px solid var(--line)}
+.cl b{display:block;font-size:14px}
+.cl small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.app-c{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 0}
+.app-c+.app-c{border-top:1px solid var(--line)}
+.app-c b{display:block;font-size:14.5px}
+.app-c small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.app-c p{font-size:13.5px;color:var(--ink-2);margin:6px 0 10px;line-height:1.45}
+.app-c .btns{display:flex;gap:8px;flex-wrap:wrap}
+.top5 li{display:grid;grid-template-columns:22px auto 1fr auto;gap:10px;align-items:center;padding:8px 0}
+.top5 li+li{border-top:1px solid var(--line)}
+.top5 .n{font-family:var(--serif);font-size:18px;color:var(--stone);font-weight:600}
+.top5 b{font-size:14px}
+
+/* Raspored (tjedan) */
+.week{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.wd{background:#fff;border:1px solid rgba(14,42,59,.07);border-radius:18px;padding:12px;box-shadow:var(--sh-1);min-width:0}
+.wd--today{border:2px solid var(--navy)}
+.wd__h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;padding:2px 4px}
+.wd__h b{font-size:14px}
+.wd__h small{font-size:12px;color:var(--ink-3);font-weight:700}
+.wd__cov{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink-3);margin:0 4px 10px}
+.wd__cov .bar{flex:1;height:5px}
+.wj{display:flex;flex-direction:column;gap:6px}
+.wj button,.wj div{display:flex;flex-direction:column;gap:2px;padding:8px 9px;border-radius:10px;background:var(--bg);text-align:left;font-size:12px;width:100%}
+.wj b{font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.wj span{font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wj small{font-weight:700;color:var(--ink-3)}
+.wj .done{opacity:.55}
+.wj .live{background:var(--blue-lt)}
+.wj .un{background:var(--warn-lt);color:var(--warn-dk);border:1.5px dashed rgba(192,102,74,.5)}
+.wj .un small{color:var(--warn-dk)}
+.wj button.un:hover{background:#F3D6CB}
+.wlegend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.wlegend span{display:flex;align-items:center;gap:6px}
+.wlegend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+/* Tablice */
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;font-size:14px}
+.tbl th{text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th button{font-weight:800;letter-spacing:inherit;text-transform:inherit;display:inline-flex;align-items:center;gap:4px}
+.tbl th button.is-on{color:var(--navy)}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr.click{cursor:pointer;transition:background-color .15s}
+.tbl tbody tr.click:hover{background:var(--bg)}
+.tbl .r{text-align:right}
+.tbl small{display:block;font-size:12px;color:var(--ink-3)}
+.person{display:flex;align-items:center;gap:10px}
+.rel{display:inline-flex;align-items:center;gap:8px}
+.rel .bar{width:70px;height:6px}
+.kvs{display:flex;gap:4px;flex-wrap:nowrap}
+
+.prof{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-bottom:18px}
+.prof h3{font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.two .card{padding:14px}
+.two strong{display:block;font-size:24px;font-weight:800}
+.two small{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.pick li{display:flex;align-items:center;gap:12px;padding:10px 0}
+.pick li+li{border-top:1px solid var(--line)}
+.pick li>div{flex:1;min-width:0}
+.pick b{display:block;font-size:14px}
+.pick small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.pick h4{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:14px 0 4px}
+
+@media (max-width:1240px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:999px){
+  .shell{display:block}
+  .side{position:fixed;left:0;top:0;bottom:0;width:272px;transform:translateX(-100%);transition:transform .3s var(--ease);box-shadow:var(--sh-3)}
+  .side.is-open{transform:none}
+  .scrim{position:fixed;inset:0;background:rgba(8,24,34,.45);z-index:35}
+  .mtop{display:flex;position:sticky;top:0;z-index:30;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--navy)}
+  .mtop .logo{color:#fff}
+  .mtop .logo b{font-size:19px}
+  .mtop .logo svg{width:28px;height:28px}
+  .burger{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08)}
+  .burger .ico{font-size:22px}
+  .content{padding:20px 16px 48px}
+}
+@media (max-width:720px){
+  .grid{grid-template-columns:1fr}.span2{grid-column:auto}
+  .kpis{gap:10px}.kpi{padding:14px}.kpi strong{font-size:30px}
+  .search{min-width:0;flex:1}
+  .pagehead__act{width:100%}
+  .week{grid-template-columns:repeat(7,minmax(160px,1fr));margin:0 -16px;padding:0 16px 8px}
+  .two{grid-template-columns:1fr 1fr}
+  .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+<!--@ICONS-->
+
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="logo logo--light" href="#pregled"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></a>
+    <nav class="nav" aria-label="Izbornik">
+      <button data-go="pregled"><svg class="ico"><use href="#i-grid"/></svg>Pregled</button>
+      <button data-go="raspored"><svg class="ico"><use href="#i-calendar"/></svg>Raspored<b class="unb"></b></button>
+      <button data-go="cistacice"><svg class="ico"><use href="#i-users"/></svg>Čistačice<b class="apb"></b></button>
+      <button data-go="apartmani"><svg class="ico"><use href="#i-home"/></svg>Apartmani</button>
+      <button data-go="obracuni"><svg class="ico"><use href="#i-receipt"/></svg>Obračuni</button>
+    </nav>
+    <span class="proto">Prototip · izmišljeni podaci</span>
+    <div class="side__me"><span class="av av--2">A</span><div><b>Admin</b><small>čisto.app · Split</small></div></div>
+  </aside>
+
+  <div>
+    <header class="mtop">
+      <button class="burger" data-menu aria-label="Otvori izbornik" aria-controls="side" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <a class="logo logo--light" href="#pregled"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></a>
+      <span class="av av--2">A</span>
+    </header>
+    <main class="content" id="app"></main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*@BASE_JS*/
+
+/* ===== Podaci (izmišljeni) ===== */
+const DANAS = '2027-07-09', SUTRA = '2027-07-10';
+const CL = {
+  ana:    { n: 'Ana Perić',      i: 'AP', c: 2, kv: ['Varoš', 'Bačvice', 'Lučac'], q: 4.9, r: 98,  duty: false },
+  lucija: { n: 'Lucija Bilić',   i: 'LB', c: 1, kv: ['Bačvice', 'Firule'],         q: 4.8, r: 96,  duty: false },
+  marija: { n: 'Marija Kovač',   i: 'MK', c: 3, kv: ['Žnjan', 'Mertojak'],         q: 4.7, r: 100, duty: false },
+  ivana:  { n: 'Ivana Radić',    i: 'IR', c: 4, kv: ['Meje', 'Spinut'],            q: 4.6, r: 84,  duty: false },
+  petra:  { n: 'Petra Matić',    i: 'PM', c: 5, kv: ['Varoš', 'Spinut'],           q: 4.8, r: 92,  duty: false },
+  nika:   { n: 'Nika Šimić',     i: 'NŠ', c: 6, kv: ['Firule', 'Bačvice', 'Žnjan'], q: 4.5, r: 95, duty: false },
+  lana:   { n: 'Lana Tomić',     i: 'LT', c: 1, kv: ['Lučac', 'Varoš'],            q: 4.7, r: 97,  duty: false },
+  dora:   { n: 'Dora Vuković',   i: 'DV', c: 3, kv: ['Mertojak', 'Žnjan', 'Meje'], q: 4.4, r: 90,  duty: false },
+  tea:    { n: 'Tea Grgić',      i: 'TG', c: 2, kv: ['Firule', 'Lučac', 'Bačvice'], q: 4.8, r: 99, duty: true },
+  mia:    { n: 'Mia Lovrić',     i: 'ML', c: 5, kv: ['Varoš', 'Meje'],             q: 4.6, r: 97,  duty: true },
+  sara:   { n: 'Sara Knežević',  i: 'SK', c: 6, kv: ['Žnjan', 'Mertojak', 'Spinut'], q: 4.7, r: 94, duty: true }
+};
+const OWN = { TB: 'Tomislav Barić', MK: 'Marina Kovačić', AS: 'Ante Šimunović', JM: 'Jelena Matić', DP: 'Davor Perić', IR: 'Ivo Rako', NB: 'Nina Bego' };
+const APTS = [
+  ['Studio Varoš', 'Varoš', 30, 'TB', 'Pametna brava', 'B'], ['Apartman Bačvice', 'Bačvice', 42, 'TB', 'Sef za ključeve', 'BA'],
+  ['Apartman Lučac 2', 'Lučac', 55, 'MK', 'Sef za ključeve', 'BA'], ['Studio Kamena', 'Varoš', 30, 'MK', 'Sef za ključeve', 'B'],
+  ['Apartman More', 'Bačvice', 80, 'AS', 'Pametna brava', 'BA'], ['Apartman Mira', 'Firule', 48, 'AS', 'Sef za ključeve', 'A'],
+  ['Apartman Plaža', 'Žnjan', 62, 'JM', 'Sef za ključeve', 'B'], ['Apartman Dioklecijan', 'Varoš', 60, 'JM', 'Pametna brava', 'BA'],
+  ['Studio Lučac', 'Lučac', 28, 'DP', 'Sef za ključeve', 'A'], ['Villa Sunce A1', 'Meje', 50, 'DP', 'Pametna brava', 'B'],
+  ['Villa Sunce A2', 'Meje', 55, 'DP', 'Pametna brava', 'B'], ['Apartman Firule 4', 'Firule', 45, 'IR', 'Sef za ključeve', 'BA'],
+  ['Apartman Marjan', 'Spinut', 50, 'IR', 'Sef za ključeve', 'B'], ['Studio Žnjan', 'Žnjan', 32, 'NB', 'Sef za ključeve', 'A'],
+  ['Apartman Mertojak', 'Mertojak', 58, 'NB', 'Pametna brava', 'B'], ['Apartman Bačvice 1', 'Bačvice', 40, 'NB', 'Sef za ključeve', 'BA'],
+  ['Studio Spinut', 'Spinut', 29, 'MK', 'Sef za ključeve', 'B']
+].map(([name, kv, m2, own, ulaz, cal]) => ({ name, kv, m2, own, ulaz, cal }));
+const A = name => APTS.find(a => a.name === name);
+
+let JID = 0;
+const JOBS = [];
+const add = (d, apt, from, cl, st) => JOBS.push({ id: ++JID, d, apt, from, to: plus3(from), cl, st });
+function plus3(t) { const [h, m] = t.split(':').map(Number); return `${String(h + 3).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
+// Ranije u tjednu (završeno)
+[['2027-07-05', 6], ['2027-07-06', 4], ['2027-07-07', 5], ['2027-07-08', 5]].forEach(([d, n], di) => {
+  for (let k = 0; k < n; k++) {
+    const a = APTS[(di * 5 + k * 3) % APTS.length];
+    const c = Object.keys(CL).find(id => CL[id].kv.includes(a.kv) && !CL[id].duty) || 'ana';
+    add(d, a.name, ['09:30', '10:00', '11:00', '12:00', '13:00', '10:30'][k % 6], c, 'done');
+  }
+});
+// Danas
+[['Apartman Plaža', '08:30', 'marija', 'done'], ['Apartman More', '09:00', 'nika', 'done'], ['Studio Kamena', '09:30', 'lana', 'done'],
+ ['Studio Varoš', '10:00', 'ana', 'live'], ['Villa Sunce A2', '10:30', 'ivana', 'live'], ['Apartman Marjan', '13:00', 'petra', 'plan']]
+  .forEach(([a, f, c, s]) => add(DANAS, a, f, c, s));
+// Sutra (subota)
+[['Studio Varoš', '10:00', 'lana'], ['Apartman Bačvice', '11:00', 'lucija'], ['Apartman Lučac 2', '12:00', null], ['Studio Kamena', '10:00', 'ana'],
+ ['Apartman More', '10:00', 'nika'], ['Apartman Mira', '10:00', null], ['Apartman Plaža', '12:00', 'marija'], ['Apartman Dioklecijan', '13:30', 'ana'],
+ ['Studio Lučac', '14:00', 'lana'], ['Villa Sunce A1', '10:00', 'ivana'], ['Villa Sunce A2', '13:30', 'ivana'], ['Apartman Firule 4', '14:00', 'lucija'],
+ ['Apartman Marjan', '11:00', 'petra'], ['Studio Žnjan', '10:00', 'dora'], ['Apartman Mertojak', '10:00', 'marija'], ['Apartman Bačvice 1', '14:00', 'nika'],
+ ['Studio Spinut', '14:30', 'petra']].forEach(([a, f, c]) => add(SUTRA, a, f, c, 'plan'));
+// Nedjelja
+[['Apartman Dioklecijan', '10:30', 'petra'], ['Studio Lučac', '11:00', 'lana'], ['Apartman Bačvice 1', '10:00', 'lucija'], ['Studio Žnjan', '11:00', null],
+ ['Villa Sunce A1', '10:00', 'ivana'], ['Apartman Mertojak', '12:00', 'dora'], ['Apartman Firule 4', '10:00', 'nika'], ['Studio Spinut', '12:00', 'sara']]
+  .forEach(([a, f, c]) => add('2027-07-11', a, f, c, 'plan'));
+
+const S = {
+  view: 'pregled', ctab: 'aktivne', sort: 'q', btab: 'vlasnici', q: '',
+  cancels: [
+    { cl: 'petra', what: 'Sub 10.7. · Apartman Mira', h: 52, late: false },
+    { cl: 'ivana', what: 'Pet 9.7. · Villa Sunce A1', h: 20, late: true },
+    { cl: 'lucija', what: 'Ned 4.7. · Apartman More', h: 74, late: false }
+  ],
+  apps: [
+    { id: 1, n: 'Ema Jurić', i: 'EJ', c: 4, who: 'Studentica, Ekonomski fakultet', kv: ['Spinut', 'Meje'], about: 'Uredna sam i pouzdana. Prošlo ljeto radila sam na recepciji hostela, pa znam koliko je važno da sve bude spremno na vrijeme.', st: 'nova' },
+    { id: 2, n: 'Klara Babić', i: 'KB', c: 1, who: 'Studentica, FESB', kv: ['Žnjan', 'Mertojak'], about: 'Tražim posao uz faks s fleksibilnim terminima. Imam iskustva s čišćenjem obiteljskih apartmana.', st: 'razgovor', when: 'Pon 12.7. u 17:00' }
+  ]
+};
+
+/* ===== Pomoćno ===== */
+const jobsOn = d => JOBS.filter(j => j.d === d).sort((a, b) => a.from.localeCompare(b.from));
+const uncovered = () => JOBS.filter(j => !j.cl && j.d >= DANAS);
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const busy = (id, j) => JOBS.some(x => x !== j && x.cl === id && x.d === j.d && Math.abs(mins(x.from) - mins(j.from)) < 180);
+const avc = id => `<span class="av av--${CL[id].c}">${CL[id].i}</span>`;
+const avxs = id => `<span class="av av--xs av--${CL[id].c}">${CL[id].i}</span>`;
+const julyJobs = id => JOBS.filter(j => j.cl === id && j.st === 'done').length + ({ ana: 12, lucija: 10, marija: 9, ivana: 7, petra: 8, nika: 6, lana: 7, dora: 5, tea: 3, mia: 2, sara: 2 }[id] || 0);
+const top5 = () => Object.keys(CL).sort((a, b) => (CL[b].q * 100 + CL[b].r / 10) - (CL[a].q * 100 + CL[a].r / 10)).slice(0, 5);
+const price = a => a.m2 <= 45 ? eur(60) : PH('CIJENA');
+const stTag = j => !j.cl ? `<span class="tag tag--solid">Nepokriveno</span>` : j.st === 'done' ? `<span class="tag tag--ok">Gotovo</span>` : j.st === 'live' ? `<span class="tag tag--live"><span class="dot dot--live"></span>U tijeku</span>` : `<span class="tag">Zakazano</span>`;
+
+function jobRow(j) {
+  return `<li class="${j.cl ? '' : 'warn'}"><span class="jl__t">${j.from}</span><span class="jl__m"><b>${j.apt}</b><small>${j.cl ? avxs(j.cl) + CL[j.cl].n : icon('alert') + 'Nema čistačice'} · ${A(j.apt).kv}</small></span>
+    ${j.cl ? stTag(j) : `<button class="btn btn--danger btn--sm" data-assign="${j.id}">Dodijeli</button>`}</li>`;
+}
+
+/* ===== Prikazi ===== */
+const V = {};
+V.pregled = () => {
+  const today = jobsOn(DANAS), sat = jobsOn(SUTRA);
+  const satUn = sat.filter(j => !j.cl), covered = sat.length - satUn.length;
+  const duty = Object.keys(CL).filter(id => CL[id].duty);
+  const satSorted = [...satUn, ...sat.filter(j => j.cl)];
+  return `<section class="view">
+  <div class="pagehead"><div><p class="muted">Petak, 9. srpnja 2027.</p><h1 class="serif">Dobro jutro</h1></div>
+    <div class="pagehead__act"><label class="search">${icon('search')}<input placeholder="Traži apartman ili čistačicu" data-search></label></div></div>
+  <div class="kpis">
+    <div class="card kpi"><span>${icon('calendar-check')}Danas</span><strong>${today.length}</strong><small>${today.filter(j => j.st === 'done').length} gotovo · ${today.filter(j => j.st === 'live').length} u tijeku</small></div>
+    <div class="card kpi ${satUn.length ? 'kpi--warn' : ''}"><span>${icon(satUn.length ? 'alert' : 'check')}Sutra nepokriveno</span><strong>${satUn.length}</strong><small>od ${sat.length} čišćenja u subotu</small></div>
+    <div class="card kpi"><span>${icon('buoy')}Dežurne subotom</span><strong>${duty.length}</strong><small>${duty.map(id => CL[id].n.split(' ')[0]).join(', ')}</small></div>
+    <div class="card kpi"><span>${icon('clock')}Otkazi ovaj tjedan</span><strong>${S.cancels.length}</strong><small>${S.cancels.filter(c => c.late).length} kasni (manje od 48 h)</small></div>
+  </div>
+  <div class="grid">
+    <div class="card panel"><div class="panel__h"><h2>Danas</h2><span class="tag">${today.length} poslova</span></div><ul class="jl">${today.map(jobRow).join('')}</ul></div>
+    <div class="card panel"><div class="panel__h"><h2>Sutra · subota</h2>${satUn.length ? `<span class="tag tag--warn">${satUn.length} nepokriveno</span>` : `<span class="tag tag--ok">${icon('check')}Sve pokriveno</span>`}</div>
+      <ul class="jl">${satSorted.slice(0, 6).map(jobRow).join('')}</ul>
+      <button class="link" style="margin-top:10px" data-go="raspored">Svih ${sat.length} u rasporedu ${icon('chevron-right')}</button></div>
+    <div class="card panel cover"><div class="panel__h"><h2>Pokrivenost subote</h2></div>
+      <p class="cover__n">${covered}<span>/${sat.length}</span></p>
+      <div class="bar"><i style="width:${covered / sat.length * 100}%"></i></div>
+      <ul class="legend"><li><span class="dot"></span>${covered} pokriveno</li><li><span class="dot dot--warn"></span>${satUn.length} nepokriveno</li><li><span class="dot dot--blue"></span>${duty.length} dežurne spremne</li></ul>
+      <button class="btn btn--primary btn--block" data-duty ${satUn.length ? '' : 'disabled'}>${icon('bell')}Pozovi dežurne</button></div>
+
+    <div class="card panel span2"><div class="panel__h"><h2>Nove prijave čistačica</h2><button class="link" data-go="cistacice" data-ctab="prijave">Sve prijave ${icon('chevron-right')}</button></div>
+      ${S.apps.length ? S.apps.map(appCard).join('') : `<p class="muted">Nema novih prijava.</p>`}</div>
+    <div class="card panel"><div class="panel__h"><h2>Zadnji otkazi</h2></div><ul class="cl">${S.cancels.map(c => `<li>${avc(c.cl)}<div><b>${CL[c.cl].n}</b><small>${c.what} · ${c.h} h prije</small></div><span class="tag ${c.late ? 'tag--warn' : 'tag--ok'}">${c.late ? '−pouzdanost' : 'Bez posljedica'}</span></li>`).join('')}</ul></div>
+
+    <div class="card panel"><div class="panel__h"><h2>Top 5 · srpanj</h2><span class="tag tag--ok">${icon('award')}50 € nagrada</span></div>
+      <ul class="top5">${top5().map((id, i) => `<li><span class="n">${i + 1}</span>${avc(id)}<b>${CL[id].n}</b><span class="rate">${icon('star', 'ico--fill')}${zarez(CL[id].q)}</span></li>`).join('')}</ul></div>
+  </div>
+</section>`;
+};
+
+function appCard(a) {
+  return `<div class="app-c"><span class="av av--${a.c} av--lg" style="width:48px;height:48px;font-size:15px">${a.i}</span><div>
+    <b>${a.n}</b><small>${a.who} · ${a.kv.join(', ')}</small>
+    <p>${a.about}</p>
+    <div class="btns">${a.st === 'nova'
+      ? `<span class="tag tag--sand">Nova prijava</span><button class="btn btn--primary btn--sm" data-interview="${a.id}">${icon('calendar-plus')}Zakaži razgovor</button><button class="btn btn--ghost btn--sm" data-reject="${a.id}">Odbij</button>`
+      : `<span class="tag tag--live">${icon('message')}Razgovor ${a.when}</span><button class="btn btn--primary btn--sm" data-approve="${a.id}">${icon('check')}Odobri nakon razgovora</button><button class="btn btn--ghost btn--sm" data-reject="${a.id}">Odbij</button>`}</div></div></div>`;
+}
+
+V.raspored = () => {
+  const days = ['2027-07-05', '2027-07-06', '2027-07-07', '2027-07-08', DANAS, SUTRA, '2027-07-11'];
+  return `<section class="view">
+  <div class="pagehead"><div><p class="muted">Tjedan 5. – 11. srpnja 2027.</p><h1 class="serif">Raspored</h1></div>
+    <div class="pagehead__act"><button class="btn btn--ghost btn--sm" data-soon>${icon('chevron-left')}Prošli tjedan</button><button class="btn btn--ghost btn--sm" data-soon>Sljedeći ${icon('chevron-right')}</button></div></div>
+  <div class="wlegend"><span><i style="background:var(--bg)"></i>Zakazano</span><span><i style="background:var(--blue-lt)"></i>U tijeku</span><span><i style="background:var(--warn-lt);border:1.5px dashed rgba(192,102,74,.5)"></i>Nepokriveno · klikni za dodjelu</span></div>
+  <div class="week">${days.map(d => {
+    const js = jobsOn(d), cov = js.filter(j => j.cl).length;
+    return `<div class="wd ${d === DANAS ? 'wd--today' : ''}"><div class="wd__h"><b>${kratko(d)}</b><small>${d === DANAS ? 'Danas' : js.length + ' posl.'}</small></div>
+      <div class="wd__cov"><div class="bar ${cov < js.length ? 'bar--warn' : ''}"><i style="width:${js.length ? cov / js.length * 100 : 0}%"></i></div>${cov}/${js.length}</div>
+      <div class="wj">${js.map(j => j.cl
+        ? `<div class="${j.st}"><b>${j.from}${avxs(j.cl)}</b><span>${j.apt}</span><small>${A(j.apt).kv}</small></div>`
+        : `<button class="un" data-assign="${j.id}"><b>${j.from}${icon('alert')}</b><span>${j.apt}</span><small>Dodijeli čistačicu</small></button>`).join('')}</div></div>`;
+  }).join('')}</div>
+</section>`;
+};
+
+V.cistacice = () => {
+  const ids = Object.keys(CL).filter(id => !S.q || CL[id].n.toLowerCase().includes(S.q.toLowerCase()));
+  const key = { q: id => -CL[id].q, r: id => -CL[id].r, p: id => -julyJobs(id) }[S.sort];
+  ids.sort((a, b) => key(a) - key(b));
+  const t5 = top5();
+  const th = (k, l) => `<th><button class="${S.sort === k ? 'is-on' : ''}" data-sort="${k}">${l}${S.sort === k ? icon('chevron-down') : ''}</button></th>`;
+  return `<section class="view">
+  <div class="pagehead"><div><p class="muted">${Object.keys(CL).length} aktivnih · ${S.apps.length} prijave</p><h1 class="serif">Čistačice</h1></div>
+    <div class="pagehead__act"><label class="search">${icon('search')}<input placeholder="Traži po imenu" data-search value="${S.q}"></label></div></div>
+  <div class="seg" style="margin-bottom:16px"><button class="${S.ctab === 'aktivne' ? 'is-on' : ''}" data-ctab="aktivne">Aktivne</button><button class="${S.ctab === 'prijave' ? 'is-on' : ''}" data-ctab="prijave">Nove prijave (${S.apps.length})</button></div>
+  ${S.ctab === 'aktivne' ? `<div class="card tbl-wrap"><table class="tbl"><thead><tr><th>Čistačica</th><th>Kvartovi</th>${th('q', 'Kvaliteta')}${th('r', 'Pouzdanost')}${th('p', 'Poslova')}<th>Dežurstvo</th></tr></thead><tbody>
+    ${ids.map(id => { const c = CL[id]; return `<tr class="click" data-person="${id}"><td><span class="person">${avc(id)}<span><b>${c.n}</b>${t5.includes(id) ? `<small style="color:var(--olive-dk)">Top 5 · srpanj</small>` : '<small>Studentski ugovor</small>'}</span></span></td>
+      <td><span class="kvs">${c.kv.map(k => `<span class="tag">${k}</span>`).join('')}</span></td>
+      <td><span class="rate">${icon('star', 'ico--fill')}${zarez(c.q)}</span></td>
+      <td><span class="rel"><span class="bar ${c.r < 90 ? 'bar--warn' : ''}"><i style="width:${c.r}%"></i></span>${c.r} %</span></td>
+      <td>${julyJobs(id)}</td>
+      <td>${c.duty ? `<span class="tag tag--live">${icon('buoy')}Dežurna</span>` : '<span class="muted">–</span>'}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    <p class="muted small" style="margin-top:12px;font-weight:600">Bolje ocijenjene čistačice prve vide nove poslove. Kliknite redak za detalje.</p>`
+    : `<div class="card panel">${S.apps.length ? S.apps.map(appCard).join('') : `<div class="empty">${icon('user-plus')}<h4>Nema novih prijava</h4></div>`}</div>`}
+</section>`;
+};
+
+V.apartmani = () => `<section class="view">
+  <div class="pagehead"><div><p class="muted">${APTS.length} apartmana · ${Object.keys(OWN).length} vlasnika</p><h1 class="serif">Apartmani</h1></div>
+    <div class="pagehead__act"><button class="btn btn--primary" data-soon>${icon('plus')}Novi apartman</button></div></div>
+  <div class="card tbl-wrap"><table class="tbl"><thead><tr><th>Apartman</th><th>Vlasnik</th><th>Veličina</th><th>Ulaz</th><th>Kalendari</th><th class="r">Čišćenje</th></tr></thead><tbody>
+    ${APTS.map(a => `<tr><td><b>${a.name}</b><small>${a.kv}</small></td><td>${OWN[a.own]}</td><td>${a.m2} m²</td><td>${icon(a.ulaz === 'Pametna brava' ? 'lock' : 'key')} ${a.ulaz}</td>
+      <td><span class="kvs">${a.cal.includes('B') ? '<span class="tag tag--live">Booking</span>' : ''}${a.cal.includes('A') ? '<span class="tag tag--warn">Airbnb</span>' : ''}</span></td><td class="r">${price(a)}</td></tr>`).join('')}
+  </tbody></table></div>
+  <p class="muted small" style="margin-top:12px;font-weight:600">Manji apartmani (do 45 m²) 60 € po čišćenju. Cijene za veće apartmane još nisu određene.</p>
+</section>`;
+
+V.obracuni = () => {
+  const vl = S.btab === 'vlasnici';
+  const ownRows = Object.entries(OWN).map(([k, n]) => {
+    const apts = APTS.filter(a => a.own === k).map(a => a.name);
+    const js = JOBS.filter(j => apts.includes(j.apt) && j.st !== 'plan');
+    const small = js.filter(j => A(j.apt).m2 <= 45).length, big = js.length - small;
+    return { n, apts: apts.length, cnt: js.length, small, big };
+  });
+  return `<section class="view">
+  <div class="pagehead"><div><p class="muted">Srpanj 2027. · do danas</p><h1 class="serif">Obračuni</h1></div>
+    <div class="pagehead__act"><button class="btn btn--ghost" data-soon>${icon('download')}Izvoz</button><button class="btn btn--primary" data-soon>${icon('send')}Pošalji obračune</button></div></div>
+  <div class="seg" style="margin-bottom:16px"><button class="${vl ? 'is-on' : ''}" data-btab="vlasnici">Vlasnici</button><button class="${!vl ? 'is-on' : ''}" data-btab="cistacice">Isplate čistačicama</button></div>
+  ${vl ? `<div class="card tbl-wrap"><table class="tbl"><thead><tr><th>Vlasnik</th><th>Apartmana</th><th>Čišćenja</th><th>Dodatne usluge</th><th>Status</th><th class="r">Iznos</th></tr></thead><tbody>
+    ${ownRows.map(o => `<tr><td><b>${o.n}</b></td><td>${o.apts}</td><td>${o.cnt}</td><td>${PH('CIJENA')}</td><td><span class="tag tag--sand">U pripremi</span></td><td class="r">${o.small ? eur(o.small * 60) : ''}${o.small && o.big ? ' + ' : ''}${o.big ? PH('CIJENA') : ''}</td></tr>`).join('')}
+    </tbody></table></div><p class="muted small" style="margin-top:12px;font-weight:600">Vlasnici plaćaju jednom mjesečno internet bankarstvom, prema jednom preglednom obračunu.</p>`
+  : `<div class="card tbl-wrap"><table class="tbl"><thead><tr><th>Čistačica</th><th>Očišćeno</th><th>Isplata po apartmanima</th><th>Dežurstva</th><th>Top 5</th></tr></thead><tbody>
+    ${Object.keys(CL).map(id => `<tr><td><span class="person">${avc(id)}<b>${CL[id].n}</b></span></td><td>${julyJobs(id)}</td><td>${PH('IZNOS')}</td><td>${CL[id].duty ? '2 × ' + PH('IZNOS') : '–'}</td><td>${top5().includes(id) ? `<span class="tag tag--ok">${icon('award')}50 €</span>` : '–'}</td></tr>`).join('')}
+    </tbody></table></div><p class="muted small" style="margin-top:12px;font-weight:600">Čistačice su plaćene po očišćenom apartmanu, preko studentskog ugovora. Top 5 nagrada isplaćuje se na kraju mjeseca.</p>`}
+</section>`;
+};
+
+/* ===== Iscrtavanje ===== */
+const main = $('#app');
+let prev = null;
+function render() {
+  const f = document.activeElement && document.activeElement.dataset.search !== undefined;
+  main.innerHTML = V[S.view]();
+  if (prev !== S.view) window.scrollTo({ top: 0 }); else main.firstElementChild.classList.remove('view');
+  prev = S.view;
+  $$('.nav button').forEach(b => b.classList.toggle('is-on', b.dataset.go === S.view));
+  const un = uncovered().length; $$('.unb').forEach(b => { b.textContent = un; b.hidden = !un; });
+  $$('.apb').forEach(b => { b.textContent = S.apps.length; b.hidden = !S.apps.length; });
+  if (f) { const i = $('[data-search]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+}
+function go(v) { if (!V[v]) v = 'pregled'; S.view = v; history.replaceState(null, '', '#' + v); setMenu(false); render(); }
+function setMenu(open) {
+  $('#side').classList.toggle('is-open', open);
+  $('[data-menu]').setAttribute('aria-expanded', open);
+  const s = $('.scrim');
+  if (open && !s) { const d = document.createElement('div'); d.className = 'scrim'; d.onclick = () => setMenu(false); document.body.appendChild(d); }
+  if (!open && s) s.remove();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a[href^="#"], tr[data-person]'); if (!t) return;
+  const d = t.dataset;
+  if (t.matches('a[href^="#"]')) { e.preventDefault(); go(t.getAttribute('href').slice(1)); return; }
+  if (d.menu !== undefined) { setMenu(!$('#side').classList.contains('is-open')); return; }
+  if (d.ctab) { S.ctab = d.ctab; if (d.go) { go(d.go); return; } render(); return; }
+  if (d.go) go(d.go);
+  else if (d.assign) assignModal(JOBS.find(j => j.id == d.assign));
+  else if (d.duty !== undefined) { toast(`Obavijest poslana dežurnim čistačicama (${Object.values(CL).filter(c => c.duty).length})`, 'bell'); }
+  else if (d.sort) { S.sort = d.sort; render(); }
+  else if (d.btab) { S.btab = d.btab; render(); }
+  else if (d.person) personModal(d.person);
+  else if (d.interview) interviewModal(S.apps.find(a => a.id == d.interview));
+  else if (d.approve) {
+    const a = S.apps.find(x => x.id == d.approve);
+    const id = a.n.split(' ')[0].toLowerCase();
+    CL[id] = { n: a.n, i: a.i, c: a.c, kv: a.kv, q: 5, r: 100, duty: false };
+    S.apps = S.apps.filter(x => x !== a); render();
+    toast(`${a.n.split(' ')[0]} je odobrena i sada vidi poslove u svojim kvartovima`, 'check');
+  }
+  else if (d.reject) { const a = S.apps.find(x => x.id == d.reject); S.apps = S.apps.filter(x => x !== a); render(); toast(`Prijava odbijena · ${a.n}`, 'x'); }
+  else if (d.soon !== undefined) toast('Nije dostupno u prototipu', 'info');
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset.search === undefined) return;
+  S.q = e.target.value;
+  if (S.view !== 'cistacice') { S.ctab = 'aktivne'; go('cistacice'); } else render();
+});
+
+function assignModal(j) {
+  const a = A(j.apt);
+  const inKv = Object.keys(CL).filter(id => CL[id].kv.includes(a.kv) && !CL[id].duty);
+  const duty = Object.keys(CL).filter(id => CL[id].duty);
+  const row = id => { const b = busy(id, j); return `<li>${avc(id)}<div><b>${CL[id].n}</b><small>★ ${zarez(CL[id].q)} · ${CL[id].r} % · ${b ? 'zauzeta u tom terminu' : 'slobodna u terminu'}</small></div>
+    <button class="btn ${b ? 'btn--ghost' : 'btn--primary'} btn--sm" data-pickcl="${id}" ${b ? 'disabled' : ''}>Dodijeli</button></li>`; };
+  const sheet = openModal(sheetHead('Dodijeli čistačicu', `${kratko(j.d)} · ${j.from} – ${j.to} · ${j.apt} · ${a.kv}`) + `
+    <div class="note note--warn">${icon('alert')}<span>Termin je nepokriven. Ponuda se automatski prikazuje čistačicama iz kvarta ${a.kv}, a ovdje ga možete dodijeliti ručno.</span></div>
+    <ul class="pick"><h4>Rade u kvartu ${a.kv}</h4>${inKv.map(row).join('') || '<li class="muted">Nema čistačica za ovaj kvart.</li>'}
+      <h4>Dežurne</h4>${duty.map(row).join('')}</ul>`);
+  sheet.addEventListener('click', e => {
+    const b = e.target.closest('[data-pickcl]'); if (!b) return;
+    j.cl = b.dataset.pickcl; closeModal(); render();
+    toast(`${CL[j.cl].n} dodijeljena · ${j.apt} ${j.from}`, 'check');
+  });
+}
+
+function personModal(id) {
+  const c = CL[id];
+  const next = JOBS.filter(j => j.cl === id && j.st === 'plan').sort((a, b) => (a.d + a.from).localeCompare(b.d + b.from)).slice(0, 4);
+  const sheet = openModal(`<div class="sheet__head"><div class="prof">${`<span class="av av--${c.c} av--lg">${c.i}</span>`}<div><h3>${c.n}</h3><p class="muted">${c.kv.join(', ')}</p></div></div><button class="x" data-close aria-label="Zatvori">${icon('x')}</button></div>
+    <div class="two"><div class="card"><small>Kvaliteta</small><strong>${zarez(c.q)}</strong></div><div class="card"><small>Pouzdanost</small><strong>${c.r} %</strong></div></div>
+    <ul class="pick"><h4>Sljedeći poslovi</h4>${next.length ? next.map(j => `<li><div><b>${j.apt}</b><small>${kratko(j.d)} · ${j.from} – ${j.to}</small></div></li>`).join('') : '<li class="muted">Nema zakazanih poslova.</li>'}</ul>
+    <div class="setrow" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line)"><div><b>Dežurna subotom</b><small class="muted" style="display:block;font-weight:600">Simbolična naknada i kad ne radi</small></div><label class="switch"><input type="checkbox" id="dt" ${c.duty ? 'checked' : ''}><i></i></label></div>
+    <div class="sheet__foot"><button class="btn btn--ghost" data-close>Zatvori</button><button class="btn btn--primary" id="msg">${icon('message')}Pošalji poruku</button></div>`);
+  $('#dt', sheet).onchange = e => { c.duty = e.target.checked; render(); toast(`${c.n.split(' ')[0]}: dežurstvo ${c.duty ? 'uključeno' : 'isključeno'}`, 'buoy'); };
+  $('#msg', sheet).onclick = () => toast('Poruke nisu dostupne u prototipu', 'info');
+}
+
+function interviewModal(a) {
+  const sheet = openModal(sheetHead('Zakaži razgovor', `${a.n} · ${a.who}`) + `
+    <div class="form"><div class="row2"><label class="field"><span>Datum</span><input class="input" type="date" id="iD" value="2027-07-13"></label><label class="field"><span>Vrijeme</span><input class="input" type="time" id="iT" value="17:00"></label></div>
+    <label class="field"><span>Mjesto</span><input class="input" id="iM" value="Uživo, Split"></label></div>
+    <div class="sheet__foot"><button class="btn btn--ghost" data-close>Odustani</button><button class="btn btn--primary" id="ok">Zakaži</button></div>`);
+  $('#ok', sheet).onclick = () => {
+    const d = $('#iD', sheet).value || '2027-07-13';
+    a.st = 'razgovor'; a.when = `${kratko(d)} u ${$('#iT', sheet).value || '17:00'}`;
+    closeModal(); render(); toast(`Razgovor zakazan · ${a.when}`, 'calendar-check');
+  };
+}
+
+go((location.hash || '#pregled').slice(1));
+</script>
+</body>
+</html>

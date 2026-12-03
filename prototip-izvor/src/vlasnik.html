@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>čisto.app · Za vlasnike apartmana (prototip)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F3EE">
+<!--@FAVICON-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*@BASE_CSS*/
+
+/* ===== Aplikacija za vlasnike ===== */
+.shell{display:grid;grid-template-columns:264px 1fr;min-height:100dvh}
+.side{position:sticky;top:0;height:100dvh;background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px}
+.side .logo{padding:0 8px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;font-weight:700;color:var(--ink-2);transition:background-color .2s,color .2s}
+.nav button:hover{background:var(--bg)}
+.nav .ico{font-size:19px}
+.nav .is-on,.nav .is-on:hover{background:var(--navy);color:#fff}
+.nav .is-on .ico{color:#C9D6B0}
+.nav b{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--warn);color:#fff;font-size:11px;display:grid;place-items:center}
+.side__me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--bg)}
+.side__me b{display:block;font-size:14px}
+.side__me small{display:block;font-size:12px;color:var(--ink-3);font-weight:600}
+.mtop,.tabbar{display:none}
+.content{padding:36px clamp(20px,4vw,52px) 64px;max-width:1180px;width:100%}
+
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.pagehead p{font-weight:600;font-size:14px}
+.pagehead h1{font-size:clamp(30px,3.4vw,42px);line-height:1.08}
+.pagehead__act{display:flex;gap:10px;flex-wrap:wrap}
+.h2{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.h2 .link{font-size:13.5px}
+
+.ov{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+
+.live{padding:22px;overflow:hidden;position:relative}
+.live__h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.live h2{font-size:28px;line-height:1.1;margin:12px 0 14px}
+.who{display:flex;gap:12px;align-items:center}
+.who b{display:block;font-size:14.5px}
+.who small{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.who small .ico{color:var(--olive);font-size:13px}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 16px}
+.prog li{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.3}
+.prog li::before{content:"";height:6px;border-radius:999px;background:#EEF1F3}
+.prog .ok{color:var(--olive-dk)}
+.prog .ok::before{background:var(--olive)}
+.prog .now{color:var(--blue)}
+.prog .now::before{background:linear-gradient(90deg,var(--blue) 45%,#EEF1F3 45%)}
+.live__foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.mini-shots{display:flex;gap:6px;align-items:center}
+.mini-shots .room{width:46px;border-radius:8px}
+.mini-shots small{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-left:6px}
+.guest{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.guest .ico{color:var(--olive-dk)}
+
+.rowlist{padding:6px 18px}
+.crow{display:flex;align-items:center;gap:14px;padding:14px 0;width:100%;text-align:left}
+.crow+.crow{border-top:1px solid var(--line)}
+button.crow:hover .crow__t b{color:var(--blue)}
+.date{width:50px;height:54px;border-radius:14px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+.date b{font-size:19px;font-weight:800}
+.date small{font-size:10.5px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+.date--today{background:var(--navy);color:#fff}
+.date--today small{color:#B9C79C}
+.crow__t{flex:1;min-width:0}
+.crow__t b{display:block;font-size:14.5px;transition:color .2s}
+.crow__t small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow__r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.crow .chev{color:var(--ink-3);font-size:18px}
+
+.rate-card{padding:20px;background:linear-gradient(160deg,#fff,#F6F8F1)}
+.rate-card h3{font-size:20px;line-height:1.2;margin:10px 0 4px}
+.rate-card p{font-size:13.5px;color:var(--ink-2)}
+.rate-card .btn{margin-top:14px}
+.apt-mini{display:flex;gap:12px;align-items:center;padding:14px 18px}
+.apt-mini+.apt-mini{border-top:1px solid var(--line)}
+.apt-mini .ic{width:42px;height:42px;border-radius:13px;background:var(--navy);color:#E9EEDD;display:grid;place-items:center;flex:none}
+.apt-mini .ic .ico{font-size:19px}
+.apt-mini b{display:block;font-size:14.5px}
+.apt-mini small{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.month{padding:20px;background:var(--navy);color:#DCE4E8;border:0;position:relative;overflow:hidden}
+.month::after{content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(31,95,122,.7),transparent 70%)}
+.month>*{position:relative;z-index:1}
+.month small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B9C79C}
+.month strong{display:block;font-family:var(--serif);font-weight:500;font-size:40px;color:#fff;letter-spacing:-.03em;line-height:1.1;margin:6px 0}
+.month p{font-size:13.5px}
+.month .ph{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#E9EEDD}
+.month .btn{margin-top:16px;background:#fff;color:var(--navy)}
+
+/* Detalj čišćenja */
+.det{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}
+.det>div,.ov>*,.bill>*{min-width:0}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink-2);min-height:40px;margin-bottom:10px}
+.back .ico{font-size:20px}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:var(--sh-2);--p:50%;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cmp__img{position:absolute;inset:0}
+.cmp__img svg{width:100%;height:100%;display:block}
+.cmp__before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp__line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.2)}
+.cmp__line span{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--navy);box-shadow:var(--sh-2)}
+.cmp__line .ico{font-size:22px}
+.cmp__lbl{position:absolute;top:14px;padding:5px 11px;border-radius:999px;background:rgba(14,42,59,.75);color:#fff;font-size:12px;font-weight:700;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cmp__lbl--l{left:14px}
+.cmp__lbl--r{right:14px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp--only .cmp__before{clip-path:none}
+.rooms{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:none}
+.rooms::-webkit-scrollbar{display:none}
+.rooms button{flex:none;display:flex;flex-direction:column;gap:6px;width:104px;padding:6px;border-radius:14px;border:2px solid transparent;font-size:12px;font-weight:700;color:var(--ink-2);text-align:center;background:#fff;box-shadow:var(--sh-1)}
+.rooms button .room{border-radius:9px}
+.rooms .is-on{border-color:var(--navy);color:var(--navy)}
+.cmp-hint{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:12px}
+.info{padding:20px}
+.info+.info{margin-top:16px}
+.info h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.kv dt{color:var(--ink-3);font-weight:600}
+.kv dd{margin:0;font-weight:700;text-align:right}
+.checks li{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.checks .ico{color:var(--olive-dk);font-size:17px}
+.dmgnote{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--warn-lt);color:var(--warn-dk);font-size:13.5px;font-weight:600;line-height:1.45}
+.dmgnote .room{width:64px;flex:none;border-radius:10px}
+.starpick{display:flex;gap:6px;margin:4px 0 14px}
+.starpick button{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--bg);color:var(--stone);transition:color .15s,background-color .15s,transform .15s}
+.starpick button:hover{transform:translateY(-2px)}
+.starpick .ico{font-size:24px}
+.starpick .is-on{color:var(--olive);background:var(--olive-lt)}
+.starpick .is-on .ico{fill:currentColor}
+
+/* Apartmani */
+.apts{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.apt{padding:0;overflow:hidden}
+.apt__img{height:150px;position:relative;overflow:hidden}
+.apt__img>svg{width:100%;height:100%}
+.apt__img .tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.92)}
+.apt__b{padding:20px}
+.apt__b h2{font-size:24px;line-height:1.1}
+.apt__b>p{font-size:13.5px;color:var(--ink-3);font-weight:600;margin-top:4px}
+.apt__sec{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.apt__sec h4{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.cal{display:flex;align-items:center;gap:12px;padding:6px 0}
+.cal__logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.cal__logo--b{background:#E1EEF4;color:#1F5F7A}
+.cal__logo--a{background:#F7E4DC;color:#9A4A31}
+.cal b{display:block;font-size:14px}
+.cal small{display:block;font-size:12px;color:var(--ink-3);font-weight:600}
+.cal .btn,.cal .tag{margin-left:auto}
+.svc{display:flex;align-items:center;gap:12px;padding:6px 0}
+.svc>div{flex:1}
+.svc b{display:block;font-size:14px}
+.svc small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600}
+
+/* Obračun */
+.bill{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.tbl{width:100%;font-size:14px}
+.tbl th{text-align:left;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:14px 18px;border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 18px;border-bottom:1px solid var(--line);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right;white-space:nowrap}
+.tbl small{display:block;color:var(--ink-3);font-size:12px}
+.tbl-wrap{overflow-x:auto}
+.sum{padding:20px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.sum li b{color:var(--navy);text-align:right}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:14px;font-size:16px;color:var(--navy);font-weight:800;align-items:center}
+.pay{padding:20px;margin-top:16px}
+.pay h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.pay .kv dd{font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:13px}
+
+/* Mobitel */
+@media (max-width:1100px){.ov,.det,.bill{grid-template-columns:1fr}}
+@media (max-width:899px){
+  .shell{display:block}
+  .side{display:none}
+  .mtop{display:flex;position:sticky;top:0;z-index:20;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:rgba(246,243,238,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .mtop .logo b{font-size:19px}
+  .mtop .logo svg{width:28px;height:28px}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:11.5px;font-weight:700;color:var(--ink-3);position:relative}
+  .tabbar .ico{font-size:22px}
+  .tabbar .is-on{color:var(--navy)}
+  .tabbar .is-on .ico{color:var(--olive-dk)}
+  .tabbar b{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font-size:10.5px;display:grid;place-items:center}
+  .content{padding:20px 18px 110px}
+  .pagehead{margin-bottom:20px}
+  .apts{grid-template-columns:1fr}
+  .toast{bottom:96px}
+}
+@media (max-width:480px){
+  .pagehead__act{width:100%}
+  .pagehead__act .btn{flex:1}
+  .prog{grid-template-columns:1fr 1fr;row-gap:14px}
+  .live{padding:18px}
+  .tbl th,.tbl td{padding:12px 12px}
+  .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+<!--@ICONS-->
+
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="#pregled"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></a>
+    <nav class="nav" aria-label="Izbornik">
+      <button data-go="pregled"><svg class="ico"><use href="#i-home"/></svg>Pregled</button>
+      <button data-go="ciscenja"><svg class="ico"><use href="#i-calendar-check"/></svg>Čišćenja<b class="rbadge"></b></button>
+      <button data-go="apartmani"><svg class="ico"><use href="#i-key"/></svg>Apartmani</button>
+      <button data-go="obracun"><svg class="ico"><use href="#i-receipt"/></svg>Obračun</button>
+    </nav>
+    <span class="proto" style="align-self:flex-start;margin-left:8px">Prototip · izmišljeni podaci</span>
+    <div class="side__me"><span class="av av--3">TB</span><div><b>Tomislav Barić</b><small>Vlasnik · 2 apartmana</small></div></div>
+  </aside>
+
+  <div>
+    <header class="mtop">
+      <a class="logo" href="#pregled"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></a>
+      <span class="av av--3">TB</span>
+    </header>
+    <main class="content" id="app"></main>
+  </div>
+
+  <nav class="tabbar" aria-label="Izbornik">
+    <button data-go="pregled"><svg class="ico"><use href="#i-home"/></svg>Pregled</button>
+    <button data-go="ciscenja"><svg class="ico"><use href="#i-calendar-check"/></svg>Čišćenja<b class="rbadge"></b></button>
+    <button data-go="apartmani"><svg class="ico"><use href="#i-key"/></svg>Apartmani</button>
+    <button data-go="obracun"><svg class="ico"><use href="#i-receipt"/></svg>Obračun</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*@BASE_JS*/
+
+/* ===== Podaci (izmišljeni) ===== */
+const DANAS = '2027-07-09';
+const CIJENA = 60;
+const APT = {
+  varos: { name: 'Studio Varoš', kv: 'Varoš', m2: 30, type: 'studio', ulaz: 'Pametna brava', room: 'boravak', cal: { Booking: 'prije 4 min', Airbnb: null }, post: true, potr: true },
+  bacvice: { name: 'Apartman Bačvice', kv: 'Bačvice', m2: 42, type: '1 spavaća soba', ulaz: 'Sef za ključeve', room: 'spavaca', cal: { Booking: 'prije 4 min', Airbnb: 'prije 6 min' }, post: true, potr: false }
+};
+const CL = { AP: { name: 'Ana P.', q: 4.9, r: 98, c: 2 }, LB: { name: 'Lucija B.', q: 4.8, r: 96, c: 1 }, MK: { name: 'Marija K.', q: 4.7, r: 100, c: 3 } };
+const S = {
+  view: 'pregled', sel: null, room: 0, tab: 'nadolazeca', month: 'srpanj', pick: 0,
+  list: [
+    { id: 'c1', apt: 'varos', d: '2027-07-09', from: '10:00', to: '13:00', cl: 'AP', src: 'Booking', st: 'live', inAt: '10:04', guest: '15:00', extras: ['Posteljina', 'Potrošni materijal'] },
+    { id: 'c2', apt: 'bacvice', d: '2027-07-10', from: '11:00', to: '14:00', cl: 'LB', src: 'Airbnb', st: 'plan', guest: '16:00', extras: ['Posteljina'] },
+    { id: 'c3', apt: 'varos', d: '2027-07-12', from: '10:00', to: '13:00', cl: 'MK', src: 'Booking', st: 'plan', guest: '15:00', extras: ['Posteljina'] },
+    { id: 'c4', apt: 'bacvice', d: '2027-07-14', from: '10:00', to: '13:00', cl: null, src: 'Ručno', st: 'plan', extras: [] },
+    { id: 'c5', apt: 'bacvice', d: '2027-07-07', from: '10:00', to: '13:00', cl: 'LB', src: 'Airbnb', st: 'done', inAt: '10:02', outAt: '12:38', rating: null, extras: ['Posteljina'] },
+    { id: 'c6', apt: 'varos', d: '2027-07-05', from: '11:00', to: '13:30', cl: 'AP', src: 'Booking', st: 'done', inAt: '11:01', outAt: '13:12', rating: 5, comment: 'Sve besprijekorno, hvala!', damage: { room: 'boravak', text: 'Napuknuta čaša na stoliću. Zatečeno pri ulasku.' }, extras: ['Posteljina', 'Potrošni materijal'] },
+    { id: 'c7', apt: 'bacvice', d: '2027-07-03', from: '10:00', to: '12:30', cl: 'MK', src: 'Airbnb', st: 'done', inAt: '10:00', outAt: '12:21', rating: 5, extras: ['Posteljina'] },
+    { id: 'c8', apt: 'varos', d: '2027-07-01', from: '10:00', to: '12:00', cl: 'AP', src: 'Booking', st: 'done', inAt: '09:58', outAt: '11:47', rating: 4, extras: ['Posteljina'] }
+  ]
+};
+const ZAD = ['Kupaonica i WC', 'Kuhinja i posuđe', 'Promijenjena posteljina', 'Podovi i terasa', 'Nadopuna potrošnog materijala'];
+const dayLabel = d => { const n = Math.round((toDate(d) - toDate(DANAS)) / 864e5); return n === 0 ? 'Danas' : n === 1 ? 'Sutra' : n === -1 ? 'Jučer' : kratko(d); };
+const by = (a, b) => (a.d + a.from).localeCompare(b.d + b.from);
+const upcoming = () => S.list.filter(c => c.st !== 'done').sort(by);
+const finished = () => S.list.filter(c => c.st === 'done').sort((a, b) => by(b, a));
+const toRate = () => finished().filter(c => !c.rating);
+const MJ_KR = ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
+
+function dateBox(d) { const x = toDate(d); return `<span class="date ${d === DANAS ? 'date--today' : ''}"><b>${x.getDate()}</b><small>${MJ_KR[x.getMonth()]}</small></span>`; }
+function srcTag(s) { return `<span class="tag ${s === 'Booking' ? 'tag--live' : s === 'Airbnb' ? 'tag--warn' : 'tag--sand'}">${s === 'Ručno' ? icon('calendar-plus') : icon('sync')}${s}</span>`; }
+function stTag(c) {
+  if (c.st === 'live') return `<span class="tag tag--live"><span class="dot dot--live"></span>U tijeku</span>`;
+  if (c.st === 'done') return c.rating ? `<span class="tag tag--ok">${icon('star', 'ico--fill')}${c.rating}/5</span>` : `<span class="tag tag--solid">Ocijenite</span>`;
+  return c.cl ? `<span class="tag">Zakazano</span>` : `<span class="tag tag--sand">Dodjeljujemo čistačicu</span>`;
+}
+function crow(c) {
+  const a = APT[c.apt];
+  const sub = `${dayLabel(c.d)} · ${c.from} – ${c.to} · ${c.cl ? CL[c.cl].name : 'čistačica uskoro'}`;
+  return `<button class="crow" data-open="${c.id}">${dateBox(c.d)}<span class="crow__t"><b>${a.name}</b><small>${sub}</small></span><span class="crow__r">${stTag(c)}<span class="hide-s">${srcTag(c.src)}</span></span>${icon('chevron-right', 'chev')}</button>`;
+}
+
+const V = {};
+
+V.pregled = () => {
+  const live = S.list.find(c => c.st === 'live');
+  const next = upcoming().filter(c => c.st !== 'live').slice(0, 3);
+  const r = toRate()[0];
+  const done = S.list.filter(c => c.d.startsWith('2027-07') && c.st !== 'plan');
+  return `<section class="view">
+  <div class="pagehead"><div><p class="muted">${dugo(DANAS)[0].toUpperCase() + dugo(DANAS).slice(1)} 2027.</p><h1 class="serif">Dobro jutro, Tomislave</h1></div>
+    <div class="pagehead__act"><button class="btn btn--primary" data-add>${icon('calendar-plus')}Dodaj čišćenje</button></div></div>
+  <div class="ov">
+    <div class="col">
+      ${live ? `<div><h2 class="h2">Danas</h2><article class="card live">
+        <div class="live__h"><span class="tag tag--live"><span class="dot dot--live"></span>Čišćenje u tijeku</span><span class="muted small" style="font-weight:600">${live.from} – ${live.to}</span></div>
+        <h2 class="serif">${APT[live.apt].name}</h2>
+        <div class="who"><span class="av av--${CL[live.cl].c}">${live.cl}</span><div><b>${CL[live.cl].name}</b><small>${icon('star', 'ico--fill')}${zarez(CL[live.cl].q)} kvaliteta · ${CL[live.cl].r} % pouzdanost</small></div></div>
+        <ol class="prog"><li class="ok">Fotografije pri ulasku · ${live.inAt}</li><li class="now">Čišćenje u tijeku</li><li>Fotografije pri izlasku</li><li>Spremno za goste</li></ol>
+        <div class="live__foot"><div class="mini-shots">${SOBE.map(([k]) => `<span class="room">${roomSVG(k, true)}</span>`).join('')}<small>Pri ulasku</small></div><button class="btn btn--ghost btn--sm" data-open="${live.id}">Pogledaj fotografije</button></div>
+        <p class="guest">${icon('users')}Sljedeći gost dolazi u ${live.guest} · ${live.src}</p>
+      </article></div>` : ''}
+      <div><h2 class="h2">Sljedeća čišćenja <button class="link" data-go="ciscenja">Sva čišćenja ${icon('chevron-right')}</button></h2>
+        <div class="card rowlist">${next.map(crow).join('')}</div></div>
+    </div>
+    <div class="col">
+      ${r ? `<article class="card rate-card"><span class="tag tag--solid">Čeka Vašu ocjenu</span><h3 class="serif">${APT[r.apt].name}</h3><p>${dayLabel(r.d)} · ${CL[r.cl].name} · pogledajte fotografije prije i poslije i ocijenite čišćenje.</p><button class="btn btn--primary btn--sm" data-open="${r.id}">${icon('star')}Ocijeni čišćenje</button></article>` : ''}
+      <div><h2 class="h2">Moji apartmani <button class="link" data-go="apartmani">Uredi ${icon('chevron-right')}</button></h2>
+        <div class="card">${Object.entries(APT).map(([k, a]) => `<div class="apt-mini"><span class="ic">${icon('home')}</span><div><b>${a.name}</b><small>${Object.entries(a.cal).filter(([, v]) => v).map(([n]) => `<span class="tag tag--ok">${icon('check')}${n}</span>`).join('')}<span class="tag">${a.kv} · ${a.m2} m²</span></small></div></div>`).join('')}</div></div>
+      <article class="card month"><small>Srpanj 2027. · do danas</small><strong>${eur(done.length * CIJENA)}</strong><p>${done.length} čišćenja × ${CIJENA} € + dodatne usluge ${PH('CIJENA')}</p><button class="btn btn--sm" data-go="obracun">Pogledaj obračun</button></article>
+    </div>
+  </div>
+</section>`;
+};
+
+V.ciscenja = () => {
+  const list = S.tab === 'nadolazeca' ? upcoming() : finished();
+  return `<section class="view">
+  <div class="pagehead"><div><p class="muted">Raspored se slaže prema rezervacijama</p><h1 class="serif">Čišćenja</h1></div>
+    <div class="pagehead__act"><button class="btn btn--primary" data-add>${icon('calendar-plus')}Dodaj ručno</button></div></div>
+  <div class="seg" role="tablist" style="margin-bottom:16px">
+    <button class="${S.tab === 'nadolazeca' ? 'is-on' : ''}" data-tab="nadolazeca">Nadolazeća (${upcoming().length})</button>
+    <button class="${S.tab === 'zavrsena' ? 'is-on' : ''}" data-tab="zavrsena">Završena (${finished().length})</button>
+  </div>
+  <div class="card rowlist">${list.map(crow).join('')}</div>
+  <div class="note note--blue" style="margin-top:16px">${icon('sync')}<span>Nove rezervacije s Bookinga i Airbnba automatski dodaju čišćenje na dan odlaska gosta.</span></div>
+</section>`;
+};
+
+function compareHTML(c) {
+  const [k, label] = SOBE[S.room];
+  const hasAfter = c.st === 'done';
+  return `<div class="cmp ${hasAfter ? '' : 'cmp--only'}" id="cmp">
+    <div class="cmp__img">${roomSVG(k, !hasAfter)}</div>
+    <div class="cmp__img cmp__before">${roomSVG(k, true)}</div>
+    ${hasAfter ? `<div class="cmp__line"><span>${icon('move')}</span></div>
+      <span class="cmp__lbl cmp__lbl--l">Prije · ${c.inAt}</span><span class="cmp__lbl cmp__lbl--r">Poslije · ${c.outAt}</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Usporedi prije i poslije: ${label}" id="cmpIn">`
+      : `<span class="cmp__lbl cmp__lbl--l">Pri ulasku · ${c.inAt}</span>`}
+  </div>
+  <div class="rooms" role="tablist" aria-label="Prostorije">${SOBE.map(([rk, rl], i) => `<button class="${i === S.room ? 'is-on' : ''}" data-room="${i}"><span class="room">${roomSVG(rk, !hasAfter)}</span>${rl}</button>`).join('')}</div>
+  <p class="cmp-hint">${hasAfter ? icon('move') + 'Povucite po fotografiji za usporedbu prije i poslije.' : icon('clock') + 'Fotografije pri izlasku stižu kad čistačica završi.'}</p>`;
+}
+
+V.detalj = () => {
+  const c = S.list.find(x => x.id === S.sel), a = APT[c.apt], cl = CL[c.cl];
+  const done = c.st === 'done';
+  return `<section class="view">
+  <button class="back" data-go="${S.from || 'ciscenja'}">${icon('chevron-left')}Natrag</button>
+  <div class="pagehead"><div><p class="muted">${dayLabel(c.d)} · ${dugo(c.d)} · ${c.from} – ${c.to}</p><h1 class="serif">${a.name}</h1></div><div class="pagehead__act">${stTag(c)}${srcTag(c.src)}</div></div>
+  <div class="det">
+    <div>${c.inAt ? compareHTML(c) : `<div class="card empty">${icon('camera')}<h4>Fotografije još nisu dostupne</h4><p>Pojavit će se kad čistačica uđe u apartman.</p></div>`}</div>
+    <div>
+      ${done ? (c.rating
+        ? `<div class="card info"><h3>Vaša ocjena</h3>${stars(c.rating)}${c.comment ? `<p class="muted" style="margin-top:8px">„${c.comment}”</p>` : ''}</div>`
+        : `<div class="card info" style="border:1.5px solid var(--olive)"><h3>Ocijenite čišćenje</h3><div class="starpick" role="radiogroup" aria-label="Ocjena">${[1, 2, 3, 4, 5].map(n => `<button role="radio" aria-checked="${n === S.pick}" aria-label="${n} od 5" class="${n <= S.pick ? 'is-on' : ''}" data-star="${n}">${icon('star')}</button>`).join('')}</div>
+            <textarea class="input" id="cmt" placeholder="Komentar (nije obavezno)"></textarea>
+            <button class="btn btn--primary btn--block" style="margin-top:12px" data-rate ${S.pick ? '' : 'disabled'}>Pošalji ocjenu</button></div>`) : ''}
+      <div class="card info"><h3>Čistačica</h3>${cl ? `<div class="who"><span class="av av--${cl.c}">${c.cl}</span><div><b>${cl.name}</b><small>${icon('star', 'ico--fill')}${zarez(cl.q)} kvaliteta · ${cl.r} % pouzdanost</small></div></div>` : `<p class="muted">Dodjeljujemo čistačicu. Javit ćemo Vam kad netko preuzme termin.</p>`}</div>
+      ${c.damage ? `<div class="card info"><h3>Prijavljena šteta</h3><div class="dmgnote"><span class="room">${roomSVG(c.damage.room, true)}</span><span>${c.damage.text}</span></div></div>` : ''}
+      <div class="card info"><h3>Detalji</h3><dl class="kv">
+        <dt>Ulaz</dt><dd>${c.inAt || '–'}</dd><dt>Izlaz</dt><dd>${c.outAt || '–'}</dd>
+        <dt>Dodatne usluge</dt><dd>${c.extras.length ? c.extras.join(', ') : 'nema'}</dd>
+        <dt>Cijena čišćenja</dt><dd>${eur(CIJENA)}</dd></dl></div>
+      ${done ? `<div class="card info"><h3>Obavljeno</h3><ul class="checks">${ZAD.map(z => `<li>${icon('circle-check')}${z}</li>`).join('')}</ul></div>` : ''}
+    </div>
+  </div>
+</section>`;
+};
+
+V.apartmani = () => `<section class="view">
+  <div class="pagehead"><div><p class="muted">Kalendari, ulaz i dodatne usluge</p><h1 class="serif">Apartmani</h1></div>
+    <div class="pagehead__act"><button class="btn btn--ghost" data-newapt>${icon('plus')}Dodaj apartman</button></div></div>
+  <div class="apts">${Object.entries(APT).map(([k, a]) => `<article class="card apt">
+    <div class="apt__img">${roomSVG(a.room, false)}<span class="tag">${icon('pin')}${a.kv}, Split</span></div>
+    <div class="apt__b">
+      <h2 class="serif">${a.name}</h2><p>${a.m2} m² · ${a.type} · čišćenje ${eur(CIJENA)}</p>
+      <div class="apt__sec"><h4>Kalendari</h4>
+        ${['Booking', 'Airbnb'].map(n => `<div class="cal"><span class="cal__logo cal__logo--${n[0].toLowerCase()}">${n[0]}</span><div><b>${n}</b><small>${a.cal[n] ? 'Sinkronizirano ' + a.cal[n] : 'Nije povezano'}</small></div>${a.cal[n] ? `<span class="tag tag--ok">${icon('check')}Povezano</span>` : `<button class="btn btn--ghost btn--sm" data-connect="${k}-${n}">${icon('link')}Poveži</button>`}</div>`).join('')}
+      </div>
+      <div class="apt__sec"><h4>Ulaz u apartman</h4><div class="svc"><span class="cal__logo" style="background:var(--sand);color:#7A6448">${icon('key')}</span><div><b>${a.ulaz}</b><small>Čistačica dobiva pristup samo na dan čišćenja.</small></div></div></div>
+      <div class="apt__sec"><h4>Dodatne usluge</h4>
+        <div class="svc"><div><b>Pranje posteljine</b><small>${PH('CIJENA')} po čišćenju</small></div><label class="switch"><input type="checkbox" data-svc="${k}-post" ${a.post ? 'checked' : ''} aria-label="Pranje posteljine"><i></i></label></div>
+        <div class="svc"><div><b>Potrošni materijal</b><small>${PH('CIJENA')} · toaletni papir, sapun i sl.</small></div><label class="switch"><input type="checkbox" data-svc="${k}-potr" ${a.potr ? 'checked' : ''} aria-label="Potrošni materijal"><i></i></label></div>
+      </div>
+    </div></article>`).join('')}</div>
+</section>`;
+
+V.obracun = () => {
+  const jul = S.month === 'srpanj';
+  const lines = jul ? S.list.filter(c => c.st !== 'plan').sort(by) : null;
+  const n = jul ? lines.length : 11;
+  const post = jul ? lines.filter(c => c.extras.includes('Posteljina')).length : 11;
+  const potr = jul ? lines.filter(c => c.extras.includes('Potrošni materijal')).length : 4;
+  return `<section class="view">
+  <div class="pagehead"><div><p class="muted">Jedan pregledan obračun mjesečno</p><h1 class="serif">Obračun</h1></div>
+    <div class="pagehead__act"><button class="btn btn--ghost" data-pdf>${icon('download')}Preuzmi PDF</button></div></div>
+  <div class="seg" style="margin-bottom:18px"><button class="${jul ? 'is-on' : ''}" data-month="srpanj">Srpanj 2027.</button><button class="${!jul ? 'is-on' : ''}" data-month="lipanj">Lipanj 2027.</button></div>
+  <div class="bill">
+    <div class="card tbl-wrap">${jul
+      ? `<table class="tbl"><thead><tr><th>Datum</th><th>Apartman</th><th class="hide-s">Dodatno</th><th class="r">Iznos</th></tr></thead><tbody>
+        ${lines.map(c => `<tr><td>${kratko(c.d)}${c.st === 'live' ? '<small>u tijeku</small>' : ''}</td><td>${APT[c.apt].name}<small>${CL[c.cl].name}</small></td><td class="hide-s">${c.extras.join(', ') || '–'}</td><td class="r">${eur(CIJENA)}</td></tr>`).join('')}
+        </tbody></table>`
+      : `<div class="empty">${icon('circle-check')}<h4>Lipanj 2027. je plaćen</h4><p>${n} čišćenja · obračun je zaključen i plaćen internet bankarstvom.</p></div>`}
+    </div>
+    <div>
+      <div class="card sum"><span class="tag ${jul ? 'tag--live' : 'tag--ok'}">${jul ? 'U tijeku · zaključuje se 31.7.' : icon('check') + 'Plaćeno'}</span>
+        <ul style="margin-top:12px">
+          <li><span>Čišćenja (${n} × ${CIJENA} €)</span><b>${eur(n * CIJENA)}</b></li>
+          <li><span>Pranje posteljine (${post}×)</span><b>${PH('CIJENA')}</b></li>
+          <li><span>Potrošni materijal (${potr}×)</span><b>${PH('CIJENA')}</b></li>
+          <li class="tot"><span>Ukupno</span><b>${eur(n * CIJENA)} + ${PH('CIJENA')}</b></li>
+        </ul></div>
+      <div class="card pay"><h3>Plaćanje internet bankarstvom</h3><dl class="kv">
+        <dt>Primatelj</dt><dd>${PH('NAZIV')}</dd><dt>IBAN</dt><dd>${PH('IBAN')}</dd><dt>Poziv na broj</dt><dd>${PH('POZIV NA BROJ')}</dd><dt>Rok</dt><dd>${PH('ROK')}</dd></dl>
+        <p class="muted small" style="margin-top:12px;font-weight:600">Plaćate jednom mjesečno, za sva čišćenja i dodatne usluge.</p></div>
+    </div>
+  </div>
+</section>`;
+};
+
+/* ===== Iscrtavanje ===== */
+const main = $('#app');
+let prev = null;
+function render() {
+  main.innerHTML = V[S.view]();
+  if (prev !== S.view) window.scrollTo({ top: 0 });
+  else main.firstElementChild.classList.remove('view');
+  prev = S.view;
+  const tab = S.view === 'detalj' ? (S.from || 'ciscenja') : S.view;
+  $$('[data-go]').forEach(b => { if (b.closest('.nav,.tabbar')) b.classList.toggle('is-on', b.dataset.go === tab); });
+  const n = toRate().length;
+  $$('.rbadge').forEach(b => { b.textContent = n; b.hidden = !n; });
+  bindCompare();
+}
+function go(v) { if (!V[v] || (v === 'detalj' && !S.sel)) v = 'pregled'; S.view = v; history.replaceState(null, '', '#' + v); render(); }
+function bindCompare() {
+  const inp = $('#cmpIn'); if (!inp) return;
+  inp.addEventListener('input', () => $('#cmp').style.setProperty('--p', inp.value + '%'));
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a[href^="#"]'); if (!t) return;
+  const d = t.dataset;
+  if (t.matches('a[href^="#"]')) { e.preventDefault(); go(t.getAttribute('href').slice(1)); return; }
+  if (d.go) go(d.go);
+  else if (d.open) { S.from = S.view === 'detalj' ? S.from : S.view; S.sel = d.open; S.room = 0; S.pick = 0; go('detalj'); }
+  else if (d.tab) { S.tab = d.tab; render(); }
+  else if (d.month) { S.month = d.month; render(); }
+  else if (d.room) { S.room = +d.room; render(); }
+  else if (d.star) { const cmt = $('#cmt') ? $('#cmt').value : ''; S.pick = +d.star; render(); if ($('#cmt')) $('#cmt').value = cmt; }
+  else if (d.rate !== undefined) {
+    const c = S.list.find(x => x.id === S.sel); c.rating = S.pick; c.comment = $('#cmt').value.trim();
+    render(); toast('Hvala! Ocjena je poslana čistačici.', 'star');
+  }
+  else if (d.add !== undefined) addModal();
+  else if (d.connect) toast('Povezivanje kalendara nije dostupno u prototipu', 'info');
+  else if (d.newapt !== undefined) toast('Novi apartman dodajemo zajedno pri dogovoru suradnje', 'info');
+  else if (d.pdf !== undefined) toast('PDF obračuna nije dostupan u prototipu', 'info');
+});
+document.addEventListener('change', e => {
+  const s = e.target.dataset.svc; if (!s) return;
+  const [k, w] = s.split('-'); APT[k][w] = e.target.checked;
+  toast(`${w === 'post' ? 'Pranje posteljine' : 'Potrošni materijal'}: ${e.target.checked ? 'uključeno' : 'isključeno'} · ${APT[k].name}`, 'check');
+});
+
+function addModal() {
+  const sheet = openModal(sheetHead('Dodaj čišćenje', 'Za rezervacije koje nisu s Bookinga ni Airbnba.') + `
+    <div class="form">
+      <label class="field"><span>Apartman</span><select class="input" id="fApt">${Object.entries(APT).map(([k, a]) => `<option value="${k}">${a.name}</option>`).join('')}</select></label>
+      <div class="row2"><label class="field"><span>Datum</span><input class="input" type="date" id="fD" value="2027-07-16" min="2027-07-09"></label>
+      <label class="field"><span>Odlazak gosta</span><input class="input" type="time" id="fT" value="10:00"></label></div>
+      <div class="field"><span>Dodatne usluge</span>
+        <label class="svc"><div><b>Pranje posteljine</b><small>${PH('CIJENA')}</small></div><span class="switch"><input type="checkbox" id="fP" checked><i></i></span></label>
+        <label class="svc"><div><b>Potrošni materijal</b><small>${PH('CIJENA')}</small></div><span class="switch"><input type="checkbox" id="fM"><i></i></span></label></div>
+    </div>
+    <div class="sheet__foot"><button class="btn btn--ghost" data-close>Odustani</button><button class="btn btn--primary" id="ok">Dodaj</button></div>`);
+  $('#ok', sheet).onclick = () => {
+    const d = $('#fD', sheet).value || '2027-07-16', from = $('#fT', sheet).value || '10:00';
+    const [h, m] = from.split(':').map(Number);
+    const to = `${String(Math.min(h + 3, 23)).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    const extras = [$('#fP', sheet).checked && 'Posteljina', $('#fM', sheet).checked && 'Potrošni materijal'].filter(Boolean);
+    S.list.push({ id: 'n' + Date.now(), apt: $('#fApt', sheet).value, d, from, to, cl: null, src: 'Ručno', st: 'plan', extras });
+    closeModal(); S.tab = 'nadolazeca'; go('ciscenja'); toast(`Čišćenje dodano · ${kratko(d)} u ${from}`, 'calendar-check');
+  };
+}
+
+go((location.hash || '#pregled').slice(1));
+</script>
+</body>
+</html>

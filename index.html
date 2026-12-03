@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>čisto.app · Čišćenje apartmana u Splitu</title>
+  <meta name="description" content="čisto.app povezuje vlasnike apartmana u Splitu s provjerenim čistačicama. Čišćenja prema rezervacijama, fotografije prije i poslije, jedan račun mjesečno.">
+  <meta name="theme-color" content="#0E2A3B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E2A3B'/%3E%3Cpath d='M16 6.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z' fill='%23FBF9F6'/%3E%3Cpath d='M8 25.2c2.7-1.6 5.3-1.6 8 0s5.3 1.6 8 0' stroke='%238A9A6B' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- Ikone (Lucide stil) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+    <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+    <symbol id="logo-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0E2A3B" stroke="none"/><path d="M16 6.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="#FBF9F6" stroke="none"/><path d="M8 25.2c2.7-1.6 5.3-1.6 8 0s5.3 1.6 8 0" stroke="#8A9A6B" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Preskoči na sadržaj</a>
+
+<!-- 1. NAVIGACIJA -->
+<header class="nav" id="top">
+  <div class="container nav__inner">
+    <a class="logo" href="#top" aria-label="čisto.app, na vrh stranice">
+      <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="logo__word">čisto<span>.app</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Glavna navigacija">
+      <a href="#kako-radi">Kako radi</a>
+      <a href="#vlasnici">Za vlasnike</a>
+      <a href="#cistacice">Za čistačice</a>
+      <a href="#cijene">Cijene</a>
+      <a href="#pitanja">Pitanja</a>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" href="#kontakt">Javi se</a>
+    <button class="nav__burger" type="button" aria-label="Otvori izbornik" aria-expanded="false" aria-controls="mobile-menu">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Izbornik">
+      <a href="#kako-radi">Kako radi</a>
+      <a href="#vlasnici">Za vlasnike</a>
+      <a href="#cistacice">Za čistačice</a>
+      <a href="#cijene">Cijene</a>
+      <a href="#pitanja">Pitanja</a>
+    </nav>
+    <a class="btn btn--primary btn--block" href="#kontakt">Javi se</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 2. HERO -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__blob"></div>
+    <svg class="hero__waves" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120 C 150 80, 300 160, 450 120 S 750 80, 900 120 S 1100 160, 1200 120"/><path d="M0 150 C 150 110, 300 190, 450 150 S 750 110, 900 150 S 1100 190, 1200 150"/></svg>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="dot"></span>Pilot sezona 2027 · Split</p>
+      <h1 class="hero__title">Apartman spreman za sljedećeg gosta. <em>Svaki put.</em></h1>
+      <p class="hero__lead">čisto.app povezuje vlasnike apartmana u Splitu s provjerenim čistačicama. Čišćenja se slažu prema rezervacijama s Bookinga i Airbnba, a Vi vidite fotografije stanja prije i poslije svakog čišćenja.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#kontakt" data-role="vlasnik">Postanite partner <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="#kontakt" data-role="cistacica">Prijava za čistačice</a>
+      </div>
+      <p class="hero__note">Svibanj – listopad 2027. · Najprije Split</p>
+    </div>
+
+    <div class="hero__visual">
+      <div class="float-card float-card--a" aria-hidden="true">
+        <span class="float-card__ico"><svg class="ico"><use href="#i-sync"/></svg></span>
+        <span><strong>Nova rezervacija</strong><small>Booking · čišćenje dodano u raspored</small></span>
+      </div>
+      <div class="float-card float-card--b" aria-hidden="true">
+        <span class="float-card__ico float-card__ico--olive"><svg class="ico"><use href="#i-camera"/></svg></span>
+        <span><strong>Fotografije pri izlasku</strong><small>4/4 · Apartman Lučac 2</small></span>
+      </div>
+
+      <!-- Mobitel: Poslovi (hero) -->
+      <div class="phone phone--hero" role="img" aria-label="Prikaz aplikacije za čistačice: popis slobodnih poslova">
+        <div class="phone__frame">
+          <div class="phone__island"></div>
+          <div class="phone__screen app">
+            <div class="app__inner">
+              <div class="app__status"><span>9:41</span><span class="app__status-r"><i></i><i></i><i></i></span></div>
+              <div class="app__body">
+                <div class="app__head">
+                  <div><p class="app__hello">Bok, Ana</p><p class="app__title">Slobodni poslovi</p></div>
+                  <span class="app__avatar">A</span>
+                </div>
+                <div class="app__scores">
+                  <div class="score"><span class="score__lbl"><svg class="ico"><use href="#i-star"/></svg>Kvaliteta</span><span class="score__val">4,9</span></div>
+                  <div class="score"><span class="score__lbl"><svg class="ico"><use href="#i-shield"/></svg>Pouzdanost</span><span class="score__val">98 %</span></div>
+                </div>
+                <div class="chips">
+                  <span class="chip is-on">Bačvice</span><span class="chip is-on">Varoš</span><span class="chip">Žnjan</span><span class="chip">Meje</span>
+                </div>
+                <div class="job">
+                  <div class="job__row"><span class="job__date">Sub 10.7.</span><span class="job__pay">38 €</span></div>
+                  <p class="job__time">10:00 – 13:00</p>
+                  <p class="job__meta"><svg class="ico"><use href="#i-pin"/></svg>Varoš · 45 m² · 1 spavaća</p>
+                  <button class="job__btn" type="button" tabindex="-1">Uzimam</button>
+                </div>
+                <div class="job">
+                  <div class="job__row"><span class="job__date">Sub 10.7.</span><span class="job__pay">52 €</span></div>
+                  <p class="job__time">11:00 – 15:00</p>
+                  <p class="job__meta"><svg class="ico"><use href="#i-pin"/></svg>Bačvice · 78 m² · 3 spavaće</p>
+                  <button class="job__btn" type="button" tabindex="-1">Uzimam</button>
+                </div>
+                <div class="job">
+                  <div class="job__row"><span class="job__date">Ned 11.7.</span><span class="job__pay">40 €</span></div>
+                  <p class="job__time">10:30 – 13:30</p>
+                  <p class="job__meta"><svg class="ico"><use href="#i-pin"/></svg>Varoš · 50 m² · 2 spavaće</p>
+                  <button class="job__btn" type="button" tabindex="-1">Uzimam</button>
+                </div>
+              </div>
+              <div class="app__tabbar">
+                <span class="is-on"><svg class="ico"><use href="#i-briefcase"/></svg>Poslovi</span>
+                <span><svg class="ico"><use href="#i-calendar"/></svg>Raspored</span>
+                <span><svg class="ico"><use href="#i-wallet"/></svg>Zarada</span>
+                <span><svg class="ico"><use href="#i-user"/></svg>Profil</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TRAKA POVJERENJA -->
+<section class="trust" aria-label="Zašto čisto.app">
+  <div class="container">
+    <ul class="trust__list">
+      <li data-reveal><span class="trust__ico"><svg class="ico"><use href="#i-camera"/></svg></span>Fotografije prije i poslije</li>
+      <li data-reveal data-delay="1"><span class="trust__ico"><svg class="ico"><use href="#i-shield"/></svg></span>Provjerene čistačice nakon razgovora uživo</li>
+      <li data-reveal data-delay="2"><span class="trust__ico"><svg class="ico"><use href="#i-sync"/></svg></span>Sinkronizacija s Bookingom i Airbnbom</li>
+      <li data-reveal data-delay="3"><span class="trust__ico"><svg class="ico"><use href="#i-receipt"/></svg></span>Jedan račun mjesečno</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. KAKO RADI -->
+<section class="section" id="kako-radi">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow">Kako radi</p>
+      <h2 class="h2">Jednostavno za obje strane.</h2>
+      <p class="lead">Vlasnik dobiva uredno složena čišćenja i jasan uvid u stanje apartmana. Čistačica bira gdje i kada radi.</p>
+    </header>
+
+    <div class="steps">
+      <div class="steps__col" data-reveal>
+        <div class="steps__label"><svg class="ico"><use href="#i-home"/></svg>Za vlasnike apartmana</div>
+        <ol class="steps__list">
+          <li>
+            <span class="steps__n">01</span>
+            <div><h3>Dogovorimo suradnju</h3><p>Javite se, upoznamo Vaš apartman i dogovorimo sve detalje. Od tada brigu o čišćenjima preuzimamo mi.</p></div>
+          </li>
+          <li>
+            <span class="steps__n">02</span>
+            <div><h3>Raspored se slaže sam</h3><p>Čišćenja se automatski slažu prema rezervacijama s Bookinga i Airbnba. Možete ih upisati i ručno.</p></div>
+          </li>
+          <li>
+            <span class="steps__n">03</span>
+            <div><h3>Pratite, ocijenite, platite</h3><p>Vidite fotografije prije i poslije, ocijenite čišćenje i jednom mjesečno platite internet bankarstvom.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="steps__col steps__col--alt" data-reveal data-delay="1">
+        <div class="steps__label"><svg class="ico"><use href="#i-sparkle"/></svg>Za čistačice</div>
+        <ol class="steps__list">
+          <li>
+            <span class="steps__n">01</span>
+            <div><h3>Prijavi se u aplikaciji</h3><p>Upiši svoje podatke, dodaj fotografiju i napiši nešto o sebi.</p></div>
+          </li>
+          <li>
+            <span class="steps__n">02</span>
+            <div><h3>Upoznajmo se uživo</h3><p>Kratak razgovor sa mnom. Tek nakon odobrenja vidiš slobodne poslove.</p></div>
+          </li>
+          <li>
+            <span class="steps__n">03</span>
+            <div><h3>Biraj i preuzmi</h3><p>Izaberi kvartove i termine koji ti odgovaraju. Posao preuzimaš jednim klikom.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ZNAČAJKE -->
+<section class="section section--sand" id="vlasnici">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow">Za vlasnike</p>
+      <h2 class="h2">Sve što treba između dva gosta.</h2>
+      <p class="lead">Ne morate zvati, dogovarati ni provjeravati. Sve je na jednom mjestu, pregledno i dokumentirano.</p>
+    </header>
+
+    <div class="features">
+      <article class="feature" data-reveal>
+        <span class="feature__ico"><svg class="ico"><use href="#i-calendar-check"/></svg></span>
+        <h3>Automatski raspored</h3>
+        <p>Čišćenja se slažu prema rezervacijama s Bookinga i Airbnba, ili ih upišete ručno.</p>
+      </article>
+      <article class="feature" data-reveal data-delay="1">
+        <span class="feature__ico"><svg class="ico"><use href="#i-camera"/></svg></span>
+        <h3>Fotografije prije i poslije</h3>
+        <p>Čistačica fotografira apartman pri ulasku i pri izlasku. Uvijek znate u kakvom je stanju.</p>
+      </article>
+      <article class="feature" data-reveal data-delay="2">
+        <span class="feature__ico"><svg class="ico"><use href="#i-star"/></svg></span>
+        <h3>Dvije ocjene</h3>
+        <p>Svaka čistačica ima ocjenu kvalitete i ocjenu pouzdanosti. Vi ocjenjujete svako čišćenje.</p>
+      </article>
+      <article class="feature" data-reveal>
+        <span class="feature__ico"><svg class="ico"><use href="#i-buoy"/></svg></span>
+        <h3>Dežurne čistačice subotom</h3>
+        <p>Na najgušći dan smjene gostiju dežurne čistačice spremne su uskočiti ako netko otkaže.</p>
+      </article>
+      <article class="feature" data-reveal data-delay="1">
+        <span class="feature__ico"><svg class="ico"><use href="#i-bed"/></svg></span>
+        <h3>Posteljina i potrošni materijal</h3>
+        <p>Po želji pranje posteljine i nadopuna toaletnog papira, sapuna i ostalog potrošnog materijala.</p>
+      </article>
+      <article class="feature" data-reveal data-delay="2">
+        <span class="feature__ico"><svg class="ico"><use href="#i-receipt"/></svg></span>
+        <h3>Mjesečni obračun</h3>
+        <p>Jedan pregledan obračun za cijeli mjesec i plaćanje internet bankarstvom.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ZA ČISTAČICE -->
+<section class="section section--navy" id="cistacice">
+  <div class="container cleaners">
+    <div class="cleaners__intro" data-reveal>
+      <p class="eyebrow eyebrow--light">Za čistačice</p>
+      <h2 class="h2">Radi kad tebi paše, u kvartovima koje izabereš.</h2>
+      <p class="lead">Idealno uz studij: sama biraš termine i kvartove, a plaćena si po očišćenom apartmanu.</p>
+      <a class="btn btn--light btn--lg" href="#kontakt" data-role="cistacica">Prijavi se <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <ul class="perks">
+      <li data-reveal><span class="perks__ico"><svg class="ico"><use href="#i-pin"/></svg></span><div><h3>Tvoji kvartovi</h3><p>Biraš kvartove u kojima želiš raditi i vidiš samo apartmane iz njih.</p></div></li>
+      <li data-reveal data-delay="1"><span class="perks__ico"><svg class="ico"><use href="#i-pointer"/></svg></span><div><h3>Termini jednim klikom</h3><p>Sama biraš kada radiš. Posao preuzimaš jednim klikom.</p></div></li>
+      <li data-reveal><span class="perks__ico"><svg class="ico"><use href="#i-wallet"/></svg></span><div><h3>Plaća po apartmanu</h3><p>Plaćena si po očišćenom apartmanu, a ne po satu, preko studentskog ugovora.</p></div></li>
+      <li data-reveal data-delay="1"><span class="perks__ico"><svg class="ico"><use href="#i-clock"/></svg></span><div><h3>Otkaz bez posljedica</h3><p>Do 48 sati prije termina. Kasniji otkaz smanjuje ocjenu pouzdanosti.</p></div></li>
+      <li data-reveal><span class="perks__ico"><svg class="ico"><use href="#i-star"/></svg></span><div><h3>Dvije ocjene</h3><p>Kvaliteta i pouzdanost. Bolje ocijenjene prve vide nove poslove.</p></div></li>
+      <li data-reveal data-delay="1"><span class="perks__ico"><svg class="ico"><use href="#i-award"/></svg></span><div><h3>Top 5 = 50 €</h3><p>Pet najbolje ocijenjenih čistačica svaki mjesec dobiva nagradu od 50 €.</p></div></li>
+      <li data-reveal><span class="perks__ico"><svg class="ico"><use href="#i-buoy"/></svg></span><div><h3>Dežurstvo</h3><p>Dežurne čistačice dobivaju simboličnu naknadu i kad ne rade, a punu kad uskoče.</p></div></li>
+      <li data-reveal data-delay="1"><span class="perks__ico"><svg class="ico"><use href="#i-shield"/></svg></span><div><h3>Jasna odgovornost</h3><p>Zatečenu štetu prijaviš fotografijom pri ulasku. Šteta koju skriviš ide na tebe.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. POGLED U APLIKACIJU -->
+<section class="section" id="aplikacija">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow">Pogled u aplikaciju</p>
+      <h2 class="h2">Napravljena za mobitel i za laptop.</h2>
+      <p class="lead">Čistačice rade s mobitela, a cijeli raspored, pokrivenost i ocjene vide se na nadzornoj ploči. Prikaz je ilustracija s izmišljenim podacima.</p>
+    </header>
+
+    <!-- Laptop: admin nadzorna ploča -->
+    <figure class="showcase__laptop" data-reveal>
+      <div class="laptop" role="img" aria-label="Nadzorna ploča: današnji i sutrašnji poslovi, nepokriveni termini, pokrivenost subote, čistačice i otkazi">
+        <div class="laptop__lid">
+          <div class="laptop__cam"></div>
+          <div class="laptop__screen">
+            <div class="dash">
+              <aside class="dash__side">
+                <div class="dash__brand"><svg class="dash__mark"><use href="#logo-mark"/></svg>čisto<span>.app</span></div>
+                <ul class="dash__nav">
+                  <li class="is-on"><svg class="ico"><use href="#i-grid"/></svg>Pregled</li>
+                  <li><svg class="ico"><use href="#i-calendar"/></svg>Raspored</li>
+                  <li><svg class="ico"><use href="#i-users"/></svg>Čistačice</li>
+                  <li><svg class="ico"><use href="#i-home"/></svg>Apartmani</li>
+                  <li><svg class="ico"><use href="#i-receipt"/></svg>Obračuni</li>
+                </ul>
+                <div class="dash__side-foot"><span class="dash__av">A</span><div><strong>Admin</strong><small>Split</small></div></div>
+              </aside>
+              <div class="dash__main">
+                <div class="dash__top">
+                  <div><p class="dash__kicker">Petak, 9. srpnja 2027.</p><p class="dash__h">Dobro jutro</p></div>
+                  <div class="dash__tools"><span class="dash__search"><svg class="ico"><use href="#i-search"/></svg>Traži apartman, čistačicu…</span><span class="dash__bell"><svg class="ico"><use href="#i-bell"/></svg><i></i></span></div>
+                </div>
+                <div class="dash__grid">
+                  <section class="dcard">
+                    <div class="dcard__head"><h4>Danas</h4><span class="tag">6 poslova</span></div>
+                    <ul class="dlist">
+                      <li><span class="dlist__t">10:00</span><span class="dlist__m"><b>Varoš · Kamena 3</b><small>Ana P.</small></span><span class="st st--done">Gotovo</span></li>
+                      <li><span class="dlist__t">10:30</span><span class="dlist__m"><b>Bačvice · More 1</b><small>Lucija B.</small></span><span class="st st--live">U tijeku</span></li>
+                      <li><span class="dlist__t">11:00</span><span class="dlist__m"><b>Žnjan · Studio 12</b><small>Marija K.</small></span><span class="st st--live">U tijeku</span></li>
+                      <li><span class="dlist__t">13:00</span><span class="dlist__m"><b>Meje · Sunce</b><small>Ivana R.</small></span><span class="st">Zakazano</span></li>
+                    </ul>
+                  </section>
+                  <section class="dcard">
+                    <div class="dcard__head"><h4>Sutra · subota</h4><span class="tag tag--warn">2 nepokrivena</span></div>
+                    <ul class="dlist">
+                      <li><span class="dlist__t">10:00</span><span class="dlist__m"><b>Varoš · Kamena 3</b><small>Ana P.</small></span><span class="st">Zakazano</span></li>
+                      <li class="is-warn"><span class="dlist__t">10:00</span><span class="dlist__m"><b>Firule · Mira</b><small>Nema čistačice</small></span><span class="st st--warn">Nepokriveno</span></li>
+                      <li><span class="dlist__t">11:00</span><span class="dlist__m"><b>Bačvice · More 1</b><small>Lucija B.</small></span><span class="st">Zakazano</span></li>
+                      <li class="is-warn"><span class="dlist__t">12:00</span><span class="dlist__m"><b>Lučac · Apt. 2</b><small>Nema čistačice</small></span><span class="st st--warn">Nepokriveno</span></li>
+                    </ul>
+                  </section>
+                  <section class="dcard dcard--cover">
+                    <div class="dcard__head"><h4>Pokrivenost subote</h4></div>
+                    <p class="cover__num">15<span>/17</span></p>
+                    <div class="bar"><i style="width:88%"></i></div>
+                    <ul class="cover__legend">
+                      <li><i class="lg lg--ok"></i>15 pokriveno</li>
+                      <li><i class="lg lg--warn"></i>2 nepokriveno</li>
+                      <li><i class="lg lg--duty"></i>3 dežurne</li>
+                    </ul>
+                    <button class="dbtn" type="button" tabindex="-1">Pozovi dežurne</button>
+                  </section>
+                  <section class="dcard dcard--wide">
+                    <div class="dcard__head"><h4>Čistačice</h4><span class="tag">Srpanj</span></div>
+                    <table class="dtable">
+                      <thead><tr><th>Ime</th><th>Kvartovi</th><th>Kvaliteta</th><th>Pouzdanost</th><th>Poslova</th></tr></thead>
+                      <tbody>
+                        <tr><td><span class="dav">AP</span>Ana P.</td><td>Varoš, Bačvice</td><td><span class="rate">4,9</span></td><td><span class="rel"><i style="width:98%"></i></span>98 %</td><td>21</td></tr>
+                        <tr><td><span class="dav dav--2">LB</span>Lucija B.</td><td>Bačvice, Firule</td><td><span class="rate">4,8</span></td><td><span class="rel"><i style="width:96%"></i></span>96 %</td><td>18</td></tr>
+                        <tr><td><span class="dav dav--3">MK</span>Marija K.</td><td>Žnjan, Mertojak</td><td><span class="rate">4,7</span></td><td><span class="rel"><i style="width:100%"></i></span>100 %</td><td>15</td></tr>
+                        <tr><td><span class="dav dav--4">IR</span>Ivana R.</td><td>Meje, Spinut</td><td><span class="rate">4,6</span></td><td><span class="rel rel--low"><i style="width:84%"></i></span>84 %</td><td>12</td></tr>
+                      </tbody>
+                    </table>
+                  </section>
+                  <section class="dcard">
+                    <div class="dcard__head"><h4>Zadnji otkazi</h4></div>
+                    <ul class="cancel">
+                      <li><span class="dav dav--5">PM</span><div><b>Petra M.</b><small>Sub 10.7. · 52 h prije</small></div><span class="st st--done">Bez posljedica</span></li>
+                      <li><span class="dav dav--4">IR</span><div><b>Ivana R.</b><small>Pet 9.7. · 20 h prije</small></div><span class="st st--warn">−pouzdanost</span></li>
+                      <li><span class="dav dav--2">LB</span><div><b>Lucija B.</b><small>Ned 4.7. · 3 dana prije</small></div><span class="st st--done">Bez posljedica</span></li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop__base"><span></span></div>
+      </div>
+      <figcaption class="showcase__cap"><strong>Nadzorna ploča</strong> · današnji i sutrašnji poslovi, nepokriveni termini, pokrivenost subote, ocjene i otkazi</figcaption>
+    </figure>
+
+    <!-- Dva mobitela -->
+    <div class="showcase__phones">
+      <figure class="showcase__phone" data-reveal>
+        <div class="phone" role="img" aria-label="Aplikacija za čistačice: slobodni poslovi s filtrom kvartova">
+          <div class="phone__frame">
+            <div class="phone__island"></div>
+            <div class="phone__screen app">
+              <div class="app__inner">
+                <div class="app__status"><span>9:41</span><span class="app__status-r"><i></i><i></i><i></i></span></div>
+                <div class="app__body">
+                  <div class="app__head">
+                    <div><p class="app__hello">Bok, Ana</p><p class="app__title">Slobodni poslovi</p></div>
+                    <span class="app__avatar">A</span>
+                  </div>
+                  <div class="app__scores">
+                    <div class="score"><span class="score__lbl"><svg class="ico"><use href="#i-star"/></svg>Kvaliteta</span><span class="score__val">4,9</span></div>
+                    <div class="score"><span class="score__lbl"><svg class="ico"><use href="#i-shield"/></svg>Pouzdanost</span><span class="score__val">98 %</span></div>
+                  </div>
+                  <div class="chips" data-chips>
+                    <button class="chip is-on" type="button">Bačvice</button><button class="chip is-on" type="button">Varoš</button><button class="chip" type="button">Žnjan</button><button class="chip" type="button">Firule</button>
+                  </div>
+                  <div class="job">
+                    <div class="job__row"><span class="job__date">Pet 9.7.</span><span class="job__pay">38 €</span></div>
+                    <p class="job__time">14:00 – 17:00</p>
+                    <p class="job__meta"><svg class="ico"><use href="#i-pin"/></svg>Varoš · 42 m² · 1 spavaća</p>
+                    <button class="job__btn" type="button" data-take>Uzimam</button>
+                  </div>
+                  <div class="job">
+                    <div class="job__row"><span class="job__date">Sub 10.7.</span><span class="job__pay">52 €</span></div>
+                    <p class="job__time">10:00 – 14:00</p>
+                    <p class="job__meta"><svg class="ico"><use href="#i-pin"/></svg>Bačvice · 80 m² · 3 spavaće</p>
+                    <button class="job__btn" type="button" data-take>Uzimam</button>
+                  </div>
+                  <div class="job">
+                    <div class="job__row"><span class="job__date">Ned 11.7.</span><span class="job__pay">44 €</span></div>
+                    <p class="job__time">11:00 – 14:30</p>
+                    <p class="job__meta"><svg class="ico"><use href="#i-pin"/></svg>Varoš · 60 m² · 2 spavaće</p>
+                    <button class="job__btn" type="button" data-take>Uzimam</button>
+                  </div>
+                </div>
+                <div class="app__tabbar">
+                  <span class="is-on"><svg class="ico"><use href="#i-briefcase"/></svg>Poslovi</span>
+                  <span><svg class="ico"><use href="#i-calendar"/></svg>Raspored</span>
+                  <span><svg class="ico"><use href="#i-wallet"/></svg>Zarada</span>
+                  <span><svg class="ico"><use href="#i-user"/></svg>Profil</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="showcase__cap"><strong>Poslovi</strong> · filter kvartova, ocjene i preuzimanje jednim klikom</figcaption>
+      </figure>
+
+      <figure class="showcase__phone" data-reveal data-delay="1">
+        <div class="phone" role="img" aria-label="Aplikacija za čistačice: posao u tijeku s fotografijama i popisom zadataka">
+          <div class="phone__frame">
+            <div class="phone__island"></div>
+            <div class="phone__screen app">
+              <div class="app__inner">
+                <div class="app__status"><span>11:24</span><span class="app__status-r"><i></i><i></i><i></i></span></div>
+                <div class="app__body">
+                  <div class="app__bar"><svg class="ico"><use href="#i-chevron-left"/></svg><span>Posao u tijeku</span><span class="live"><i></i>10:00–13:00</span></div>
+                  <div class="apt">
+                    <p class="apt__name">Apartman Lučac 2</p>
+                    <p class="apt__meta"><svg class="ico"><use href="#i-pin"/></svg>Lučac · 55 m² · 2 spavaće</p>
+                  </div>
+                  <div class="block">
+                    <div class="block__head"><span>Fotografije pri ulasku</span><span class="ok"><svg class="ico"><use href="#i-check"/></svg>4/4</span></div>
+                    <div class="thumbs"><i class="th th--1"></i><i class="th th--2"></i><i class="th th--3"></i><i class="th th--4"></i></div>
+                  </div>
+                  <div class="block">
+                    <div class="block__head"><span>Zadaci</span><span class="muted">3/5</span></div>
+                    <ul class="checklist">
+                      <li class="is-done"><i><svg class="ico"><use href="#i-check"/></svg></i>Kupaonica i WC</li>
+                      <li class="is-done"><i><svg class="ico"><use href="#i-check"/></svg></i>Kuhinja i posuđe</li>
+                      <li class="is-done"><i><svg class="ico"><use href="#i-check"/></svg></i>Promijenjena posteljina</li>
+                      <li><i></i>Podovi i terasa</li>
+                      <li><i></i>Nadopuna potrošnog materijala</li>
+                    </ul>
+                  </div>
+                  <button class="damage" type="button" tabindex="-1"><svg class="ico"><use href="#i-alert"/></svg>Prijavi štetu</button>
+                  <div class="block">
+                    <div class="block__head"><span>Fotografije pri izlasku</span><span class="muted">1/4</span></div>
+                    <div class="thumbs"><i class="th th--2"></i><i class="th th--add"><svg class="ico"><use href="#i-camera"/></svg></i><i class="th th--add"><svg class="ico"><use href="#i-camera"/></svg></i><i class="th th--add"><svg class="ico"><use href="#i-camera"/></svg></i></div>
+                  </div>
+                  <button class="done" type="button" disabled>Gotovo</button>
+                  <p class="done__hint">Dodaj fotografije pri izlasku da završiš</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="showcase__cap"><strong>Posao u tijeku</strong> · fotografije, zadaci i prijava štete. „Gotovo“ se otključa tek s fotografijama pri izlasku.</figcaption>
+      </figure>
+    </div>
+    <p class="swipe-hint" aria-hidden="true">Povuci za sljedeći ekran <svg class="ico"><use href="#i-arrow"/></svg></p>
+  </div>
+</section>
+
+<!-- 8. CIJENE -->
+<section class="section section--sand" id="cijene">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow">Cijene</p>
+      <h2 class="h2">Jasno, po čišćenju.</h2>
+      <p class="lead">Cijena ovisi o veličini apartmana. Sve se zbraja u jedan mjesečni obračun.</p>
+    </header>
+
+    <div class="pricing">
+      <article class="price price--main" data-reveal>
+        <span class="price__tag">Čišćenje apartmana</span>
+        <p class="price__amount"><small>od</small> 60 €</p>
+        <p class="price__unit">po čišćenju, za manji apartman</p>
+        <ul class="price__list">
+          <li><svg class="ico"><use href="#i-check"/></svg>Točna cijena prema veličini apartmana</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Veći apartmani: <span class="ph">[CIJENA]</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Fotografije pri ulasku i izlasku</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Raspored prema Bookingu i Airbnbu</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Ocjena svakog čišćenja</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="#kontakt" data-role="vlasnik">Postanite partner</a>
+      </article>
+
+      <div class="pricing__extras">
+        <article class="price price--extra" data-reveal data-delay="1">
+          <span class="feature__ico"><svg class="ico"><use href="#i-bed"/></svg></span>
+          <div><h3>Pranje posteljine</h3><p>Posteljina i ručnici, oprani i spremni za sljedeće goste.</p></div>
+          <p class="price__x"><span class="ph">[CIJENA]</span></p>
+        </article>
+        <article class="price price--extra" data-reveal data-delay="2">
+          <span class="feature__ico"><svg class="ico"><use href="#i-package"/></svg></span>
+          <div><h3>Potrošni materijal</h3><p>Nadopuna toaletnog papira, sapuna i sličnog.</p></div>
+          <p class="price__x"><span class="ph">[CIJENA]</span></p>
+        </article>
+        <div class="pricing__note" data-reveal data-delay="3">
+          <svg class="ico"><use href="#i-receipt"/></svg>
+          <p>Plaćanje jednom mjesečno internet bankarstvom, prema jednom preglednom obračunu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. PITANJA -->
+<section class="section" id="pitanja">
+  <div class="container faq-wrap">
+    <header class="section__head section__head--left" data-reveal>
+      <p class="eyebrow">Česta pitanja</p>
+      <h2 class="h2">Pitanja koja nam najčešće postavljate.</h2>
+      <p class="lead">Ne vidite svoje pitanje? <a href="#kontakt">Javite nam se</a>.</p>
+    </header>
+
+    <div class="faq" data-reveal>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Što ako čistačica otkaže?<span class="faq__ico"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq__a" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div><p>Čistačica može otkazati bez posljedica najkasnije 48 sati prije termina. Termin se tada ponovno nudi drugim čistačicama, a bolje ocijenjene ga vide prve. Kasniji otkaz smanjuje joj ocjenu pouzdanosti. Za zadnji trenutak imamo dežurne čistačice koje uskaču. Vi ništa ne morate organizirati.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Tko odgovara za štetu?<span class="faq__ico"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq__a" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div><p>Čistačica pri ulasku fotografira apartman i zatečenu štetu odmah prijavljuje fotografijom, pa se zna što je zatekla. Štetu koju čistačica sama skrivi snosi ona.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Kako čistačica ulazi u apartman?<span class="faq__ico"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq__a" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div><p>Na isti način kao i Vaši gosti: preko sefa za ključeve ili pametne brave, kako već imate. Detalje dogovaramo pri početku suradnje.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">Kako i kada plaćam?<span class="faq__ico"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq__a" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div><p>Jednom mjesečno, internet bankarstvom. Dobivate jedan pregledan obračun sa svim čišćenjima i dodatnim uslugama u tom mjesecu.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">Gdje radite?<span class="faq__ico"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="faq__a" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div><p>Pilot sezona 2027. (svibanj – listopad) kreće u Splitu. Kasnije planiramo i Kaštela, Podstranu, Žrnovnicu i ostatak obale.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. KONTAKT -->
+<section class="section section--contact" id="kontakt">
+  <div class="container">
+    <div class="contact" data-reveal>
+      <div class="contact__intro">
+        <p class="eyebrow eyebrow--light">Javi se</p>
+        <h2 class="h2">Krenimo zajedno u sezonu 2027.</h2>
+        <p class="lead">Vlasnik ste apartmana u Splitu ili želite raditi kao čistačica? Ostavite podatke i javit ćemo Vam se.</p>
+        <ul class="contact__points">
+          <li><svg class="ico"><use href="#i-message"/></svg>Odgovaramo osobno</li>
+          <li><svg class="ico"><use href="#i-pin"/></svg>Split, pilot sezona svibanj – listopad 2027.</li>
+          <li><svg class="ico"><use href="#i-mail"/></svg><span class="ph ph--dark">[VAŠ E-MAIL]</span></li>
+        </ul>
+      </div>
+
+      <div class="contact__card">
+        <form class="form" id="contact-form" novalidate>
+          <fieldset class="form__role">
+            <legend>Ja sam</legend>
+            <label class="seg"><input type="radio" name="uloga" value="vlasnik" required checked><span><svg class="ico"><use href="#i-home"/></svg>Vlasnik apartmana</span></label>
+            <label class="seg"><input type="radio" name="uloga" value="cistacica"><span><svg class="ico"><use href="#i-sparkle"/></svg>Čistačica</span></label>
+          </fieldset>
+          <div class="form__row">
+            <label class="field"><span>Ime i prezime</span><input type="text" name="ime" autocomplete="name" required><small class="field__err">Upišite ime.</small></label>
+          </div>
+          <div class="form__row form__row--2">
+            <label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" required><small class="field__err">Upišite ispravan e-mail.</small></label>
+            <label class="field"><span>Telefon</span><input type="tel" name="telefon" autocomplete="tel" inputmode="tel" placeholder="+385"><small class="field__err">Upišite broj telefona.</small></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span>Poruka</span><textarea name="poruka" rows="4" placeholder="Npr. koliko apartmana imate i u kojem kvartu"></textarea></label>
+          </div>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Pošalji <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form__fine">Slanjem pristajete na obradu podataka prema <a href="privatnost.html">pravilima privatnosti</a>.</p>
+        </form>
+        <div class="thanks" id="thanks" hidden tabindex="-1">
+          <span class="thanks__ico"><svg class="ico"><use href="#i-check"/></svg></span>
+          <h3>Hvala<span id="thanks-name"></span>!</h3>
+          <p>Primili smo Vašu poruku i javit ćemo Vam se uskoro.</p>
+          <button class="btn btn--ghost" type="button" id="thanks-reset">Pošalji novu poruku</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 11. PODNOŽJE -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="logo logo--light" href="#top" aria-label="čisto.app, na vrh stranice">
+        <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="logo__word">čisto<span>.app</span></span>
+      </a>
+      <p>Čišćenje apartmana u Splitu.<br>Provjerene čistačice, fotografije prije i poslije, jedan račun mjesečno.</p>
+    </div>
+    <nav class="footer__col" aria-label="Podnožje">
+      <p class="footer__h">Stranica</p>
+      <a href="#kako-radi">Kako radi</a>
+      <a href="#vlasnici">Za vlasnike</a>
+      <a href="#cistacice">Za čistačice</a>
+      <a href="#cijene">Cijene</a>
+      <a href="#pitanja">Pitanja</a>
+    </nav>
+    <div class="footer__col">
+      <p class="footer__h">Kontakt</p>
+      <p>čisto.app · Split</p>
+      <p><span class="ph ph--dark">[VAŠ E-MAIL]</span></p>
+      <a href="#kontakt">Obrazac za kontakt</a>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© 2027 čisto.app</p>
+    <a href="privatnost.html">Pravila privatnosti</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

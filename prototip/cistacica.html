@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>čisto.app · Aplikacija za čistačice (prototip)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF9F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E2A3B'/%3E%3Cpath d='M16 6.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z' fill='%23FBF9F6'/%3E%3Cpath d='M8 25.2c2.7-1.6 5.3-1.6 8 0s5.3 1.6 8 0' stroke='%238A9A6B' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== čisto.app · zajednički stil prototipa ===== */
+:root{
+  --navy:#0E2A3B;--navy-2:#163A4F;--blue:#1F5F7A;--blue-lt:#E1EEF4;
+  --sand:#F3ECE2;--sand-2:#EAE0D2;--stone:#D9CBB6;--paper:#FBF9F6;--bg:#F6F3EE;
+  --olive:#8A9A6B;--olive-dk:#5F6E45;--olive-lt:#E7EBDD;
+  --warn:#C0664A;--warn-dk:#9A4A31;--warn-lt:#F7E4DC;
+  --ink:#0E2A3B;--ink-2:#3F5563;--ink-3:#6B7C86;--line:rgba(14,42,59,.10);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sh-1:0 1px 2px rgba(14,42,59,.05),0 2px 8px rgba(14,42,59,.04);
+  --sh-2:0 2px 4px rgba(14,42,59,.04),0 12px 32px -8px rgba(14,42,59,.14);
+  --sh-3:0 4px 10px rgba(14,42,59,.06),0 30px 60px -20px rgba(14,42,59,.32);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+a{color:var(--blue)}
+input,select,textarea{font:inherit;color:inherit}
+table{border-collapse:collapse}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+
+.ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico--fill{fill:currentColor}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;font-variation-settings:"opsz" 120}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.logo svg{width:30px;height:30px;flex:none}
+.logo b{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.02em;line-height:1}
+.logo b span{font-family:var(--sans);font-size:.62em;font-weight:600;color:var(--olive-dk);letter-spacing:0}
+.logo--light b span{color:#B9C79C}
+
+.proto{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--olive-dk);background:var(--olive-lt);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+/* Gumbi */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:14.5px;line-height:1.2;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.btn .ico{font-size:17px}
+.btn--primary{background:var(--navy);color:#fff;box-shadow:0 8px 18px -10px rgba(14,42,59,.6)}
+.btn--primary:hover{background:var(--navy-2)}
+.btn--ghost{border-color:rgba(14,42,59,.16);color:var(--navy);background:#fff}
+.btn--ghost:hover{border-color:var(--olive);background:var(--olive-lt)}
+.btn--soft{background:var(--olive-lt);color:var(--olive-dk)}
+.btn--soft:hover{background:#DDE3CF}
+.btn--warn{background:var(--warn-lt);color:var(--warn-dk);border-color:rgba(192,102,74,.28)}
+.btn--danger{background:var(--warn);color:#fff}
+.btn--sm{min-height:36px;padding:7px 14px;font-size:13.5px}
+.btn--block{width:100%}
+.btn:disabled{background:#DDE2E5;color:#8A99A3;border-color:transparent;box-shadow:none;cursor:not-allowed}
+.link{color:var(--blue);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.link:hover{color:var(--navy)}
+
+/* Kartice i oznake */
+.card{background:#fff;border:1px solid rgba(14,42,59,.07);border-radius:20px;box-shadow:var(--sh-1)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#EEF1F3;color:var(--ink-2);white-space:nowrap;line-height:1.5}
+.tag .ico{font-size:13px}
+.tag--ok{background:var(--olive-lt);color:var(--olive-dk)}
+.tag--live{background:var(--blue-lt);color:var(--blue)}
+.tag--warn{background:var(--warn-lt);color:var(--warn-dk)}
+.tag--solid{background:var(--warn);color:#fff}
+.tag--navy{background:var(--navy);color:#fff}
+.tag--sand{background:var(--sand);color:#7A6448}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--olive);flex:none}
+.dot--live{background:var(--blue);animation:pulse 1.8s infinite}
+.dot--warn{background:var(--warn)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,95,122,.5)}70%{box-shadow:0 0 0 7px rgba(31,95,122,0)}100%{box-shadow:0 0 0 0 rgba(31,95,122,0)}}
+
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 15px;border-radius:999px;border:1.5px solid var(--stone);background:#fff;font-weight:700;font-size:13.5px;color:var(--ink-2);white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--olive)}
+.chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .ico{font-size:14px}
+
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:#EAE5DC;gap:2px}
+.seg button{min-height:36px;padding:6px 16px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+.seg button.is-on{background:#fff;color:var(--navy);box-shadow:var(--sh-1)}
+
+.av{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:13px;flex:none;background:var(--blue-lt);color:var(--blue);letter-spacing:.02em}
+.av--1{background:var(--blue-lt);color:var(--blue)}
+.av--2{background:var(--olive-lt);color:var(--olive-dk)}
+.av--3{background:#F1E7DA;color:#8A6A43}
+.av--4{background:var(--warn-lt);color:var(--warn-dk)}
+.av--5{background:#E7E3F0;color:#5B4F7A}
+.av--6{background:#DDEBE6;color:#3E6B5C}
+.av--lg{width:64px;height:64px;font-size:20px}
+
+.stars{display:inline-flex;align-items:center;gap:2px;color:var(--olive)}
+.stars .ico{font-size:15px}
+.rate{display:inline-flex;align-items:center;gap:4px;font-weight:800}
+.rate .ico{color:var(--olive);font-size:14px}
+.bar{height:8px;border-radius:999px;background:#EEF1F3;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--olive-dk),var(--olive));border-radius:999px;transition:width .5s var(--ease)}
+.bar--warn i{background:var(--warn)}
+
+/* Mjesta za upis */
+.ph{display:inline-block;padding:0 7px;border:1.5px dashed var(--stone);border-radius:7px;background:rgba(243,236,226,.8);color:var(--olive-dk);font-weight:700;font-size:.9em;letter-spacing:.02em;white-space:nowrap}
+
+/* Polja */
+.field{display:flex;flex-direction:column;gap:6px}
+.field>span{font-size:13px;font-weight:700;color:var(--ink-2)}
+.input{width:100%;min-height:46px;padding:11px 14px;border:1.5px solid #E2D8C9;border-radius:12px;background:#fff;font-size:16px;font-weight:500;-webkit-appearance:none;appearance:none}
+textarea.input{min-height:96px;resize:vertical}
+select.input{background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,95,122,.14)}
+.form{display:flex;flex-direction:column;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* Prekidač */
+.switch{position:relative;display:inline-block;width:48px;height:28px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#D5DADD;transition:background-color .2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.switch input:checked+i{background:var(--olive-dk)}
+.switch input:checked+i::after{transform:translateX(20px)}
+.switch input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Obavijest (toast) */
+.toast{position:fixed;left:50%;bottom:28px;z-index:300;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);width:max-content;padding:12px 18px;border-radius:14px;background:var(--navy);color:#fff;font-weight:600;font-size:14px;box-shadow:var(--sh-3);transition:opacity .3s,transform .3s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ico{color:#C9D6B0;font-size:18px}
+
+/* Prozor (modal) */
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(8,24,34,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .2s}
+.sheet{background:var(--paper);border-radius:24px;width:min(500px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:24px;box-shadow:var(--sh-3);animation:up .3s var(--ease)}
+.sheet--wide{width:min(720px,100%)}
+.sheet__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.sheet__head h3{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.sheet__head p{margin-top:4px}
+.sheet__foot{display:flex;gap:10px;margin-top:20px}
+.sheet__foot .btn{flex:1}
+.x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);flex:none}
+.x .ico{font-size:18px}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media (max-width:600px){
+  .modal{place-items:end center;padding:0}
+  .sheet{border-radius:24px 24px 0 0;width:100%;max-height:92dvh;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+}
+
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--olive-lt);color:var(--olive-dk);font-size:13.5px;font-weight:600;line-height:1.45}
+.note .ico{font-size:17px;margin-top:1px}
+.note--warn{background:var(--warn-lt);color:var(--warn-dk)}
+.note--blue{background:var(--blue-lt);color:var(--blue)}
+.note--sand{background:var(--sand);color:#6E5A40}
+
+.empty{text-align:center;padding:36px 20px;color:var(--ink-3)}
+.empty .ico{font-size:32px;color:var(--stone);margin:0 auto 10px;display:block}
+.empty h4{color:var(--navy);font-size:16px;margin-bottom:4px}
+
+.view{animation:viewIn .35s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
+
+/* Ilustracije soba (umjesto fotografija) */
+.room{position:relative;border-radius:14px;overflow:hidden;background:#EDE6DA;aspect-ratio:4/3}
+.room svg{width:100%;height:100%;display:block}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* ===== Aplikacija za čistačice ===== */
+body{background:var(--sand);min-height:100dvh}
+.stage{min-height:100dvh;display:flex;justify-content:center;align-items:center;gap:72px}
+.intro{display:none}
+.device{position:relative;width:100%;height:100dvh;background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:900px){
+  body{background:radial-gradient(circle at 80% 10%,#F7F1E8,var(--sand) 50%,var(--sand-2))}
+  .stage{padding:32px}
+  .intro{display:block;max-width:380px}
+  .device{width:410px;height:min(860px,calc(100dvh - 64px));border-radius:50px;border:11px solid var(--navy);box-shadow:var(--sh-3)}
+}
+.intro h1{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:22px 0 14px}
+.intro>p{color:var(--ink-2);font-size:16px}
+.intro ul{margin:24px 0;display:flex;flex-direction:column;gap:12px}
+.intro li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--ink-2)}
+.intro li .ico{color:var(--olive-dk);font-size:18px;margin-top:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 10px;background:var(--paper);z-index:2}
+.top .logo b{font-size:19px}
+.top .logo svg{width:28px;height:28px}
+.top__r{display:flex;gap:8px;align-items:center}
+.iconbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);position:relative}
+.iconbtn .ico{font-size:19px}
+.iconbtn i{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--warn);border:2px solid #fff}
+.top .av{width:42px;height:42px}
+
+main{flex:1;overflow-y:auto;padding:4px 20px 32px;scrollbar-width:none;overscroll-behavior:contain}
+main::-webkit-scrollbar{display:none}
+
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:11.5px;font-weight:700;color:var(--ink-3);position:relative}
+.tabbar .ico{font-size:22px}
+.tabbar .is-on{color:var(--navy)}
+.tabbar .is-on .ico{color:var(--olive-dk)}
+.tabbar b{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font-size:10.5px;display:grid;place-items:center}
+
+.hello{margin:8px 0 16px}
+.hello p{font-weight:600;font-size:13.5px}
+.hello h1{font-size:32px;line-height:1.1}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score{padding:12px 14px;display:flex;flex-direction:column;gap:2px;transition:transform .2s}
+.score:hover{transform:translateY(-2px)}
+.score>span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.score>span .ico{color:var(--olive-dk)}
+.score strong{font-size:23px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.score small{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 12px}
+.sec h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sec span{font-size:13px;font-weight:600;color:var(--ink-3)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:2px 20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.list{display:flex;flex-direction:column;gap:12px}
+.job{padding:14px 16px;display:grid;gap:3px}
+.job__top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.job__pay{font-size:20px;font-weight:800}
+.job__time{font-size:18px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+.job__apt{font-weight:700;font-size:14.5px}
+.job__meta{display:flex;align-items:center;gap:5px;color:var(--ink-3);font-size:13px;font-weight:600;flex-wrap:wrap}
+.job__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.job__foot .muted{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.job__btns{display:flex;gap:8px}
+.day{margin-top:22px}
+.day h3{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;gap:8px;align-items:baseline}
+.day h3 span{font-weight:600;font-size:13px}
+
+.duty{display:flex;gap:14px;padding:16px;background:var(--navy);color:#DCE4E8;border:0;margin-top:4px}
+.duty .ico{font-size:22px;color:#C9D6B0;flex:none;margin-top:2px}
+.duty strong{color:#fff;display:block;font-size:15px}
+.duty p{font-size:13px;line-height:1.45;margin-top:2px}
+
+/* Posao u tijeku */
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink-2);min-height:40px;margin:2px 0 6px}
+.back .ico{font-size:20px}
+.apt-h{font-size:28px;line-height:1.12;margin:10px 0 4px}
+.step{padding:14px 16px;margin-top:12px;transition:opacity .3s}
+.step__h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-weight:800;font-size:14.5px}
+.step__hint{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:10px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.shot{aspect-ratio:1;border-radius:12px;border:1.5px dashed var(--stone);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--ink-3);overflow:hidden;position:relative;text-align:center;line-height:1.15;padding:4px;transition:border-color .2s,background-color .2s}
+.shot:hover{border-color:var(--olive);background:var(--olive-lt)}
+.shot .ico{font-size:18px}
+.shot.is-done{border:0;padding:0}
+.shot.is-done svg:not(.ico){position:absolute;inset:0;width:100%;height:100%}
+.shot.is-done::after{content:"";position:absolute;right:5px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--olive-dk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 0 0 2px #fff}
+.shot.is-done span{position:absolute;left:0;right:0;bottom:0;padding:10px 2px 3px;background:linear-gradient(transparent,rgba(14,42,59,.55));color:#fff;font-size:9.5px}
+.tasks li+li{border-top:1px solid var(--line)}
+.tasks label{display:flex;gap:12px;align-items:center;min-height:46px;font-weight:600;cursor:pointer;font-size:14.5px}
+.tasks input{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--stone);background:#fff;flex:none;margin:0;cursor:pointer;transition:background-color .2s,border-color .2s}
+.tasks input:checked{background:var(--olive-dk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--olive-dk)}
+.tasks input:checked+span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(14,42,59,.3)}
+.locked{opacity:.45;pointer-events:none}
+.lockmsg{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-3)}
+.dmg{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.dmg li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--warn-lt);color:var(--warn-dk);font-size:13px;font-weight:600}
+.dmg .room{width:44px;flex:none;border-radius:8px}
+.done-box{margin-top:16px}
+.done-box p{text-align:center;font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:8px}
+.done-box .btn{min-height:54px;font-size:16px}
+
+.success{text-align:center;padding:40px 6px 10px}
+.success__ico{width:88px;height:88px;border-radius:50%;background:var(--olive-lt);color:var(--olive-dk);display:grid;place-items:center;margin:0 auto 18px;animation:pop .5s var(--ease)}
+.success__ico .ico{font-size:42px;stroke-width:2.5}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.success h1{font-size:32px;line-height:1.1;margin-bottom:10px}
+.success p{color:var(--ink-2)}
+.success .card{margin:22px 0;padding:16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.success .btn+.btn{margin-top:10px}
+
+/* Zarada */
+.earn{background:var(--navy);color:#DCE4E8;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.earn::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(31,95,122,.7),transparent 70%)}
+.earn>*{position:relative;z-index:1}
+.earn small{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B9C79C}
+.earn strong{display:block;font-family:var(--serif);font-weight:500;font-size:46px;color:#fff;letter-spacing:-.03em;line-height:1.1;margin:4px 0 6px}
+.earn p{font-size:13.5px}
+.top5{padding:16px;margin-top:12px}
+.top5__h{display:flex;gap:12px;align-items:center}
+.top5__h .badge{width:44px;height:44px;border-radius:14px;background:var(--olive-lt);color:var(--olive-dk);display:grid;place-items:center;flex:none}
+.top5__h .badge .ico{font-size:22px}
+.top5__h strong{display:block;font-size:15px}
+.top5__h p{font-size:13px;color:var(--ink-3);font-weight:600}
+.ranks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.ranks span{height:34px;border-radius:10px;background:#EEF1F3;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--ink-3)}
+.ranks .me{background:var(--navy);color:#fff}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.rows li+li{border-top:1px solid var(--line)}
+.rows b{display:block;font-size:14px}
+.rows small{display:block;color:var(--ink-3);font-weight:600;font-size:12.5px}
+.rows strong{font-weight:800;white-space:nowrap}
+.pad{padding:4px 16px}
+
+/* Profil */
+.me-card{padding:18px;display:flex;gap:14px;align-items:center}
+.me-card h2{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.me-card p{font-size:13px;color:var(--ink-3);font-weight:600;margin:2px 0 6px}
+.explain{padding:14px 16px;display:flex;gap:14px;align-items:center}
+.explain+.explain{margin-top:10px}
+.explain strong{font-size:24px;font-weight:800;min-width:64px}
+.explain p{font-size:13px;color:var(--ink-2);line-height:1.45}
+.explain p b{color:var(--navy)}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px}
+.setrow+.setrow{border-top:1px solid var(--line)}
+.setrow b{display:block;font-size:14.5px}
+.setrow small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600;line-height:1.4}
+.rules li{display:flex;gap:12px;padding:12px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.rules li+li{border-top:1px solid var(--line)}
+.rules .ico{color:var(--olive-dk);font-size:18px;margin-top:1px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+<symbol id="i-calendar-check" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+<symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-pointer" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+<symbol id="logo-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0E2A3B" stroke="none"/><path d="M16 6.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="#FBF9F6" stroke="none"/><path d="M8 25.2c2.7-1.6 5.3-1.6 8 0s5.3 1.6 8 0" stroke="#8A9A6B" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></symbol>
+<symbol id="i-graduation" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+<symbol id="i-calendar-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v4"/><path d="M10 16h4"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></symbol>
+</defs></svg>
+
+
+<div class="stage">
+  <aside class="intro">
+    <a class="logo" href="#poslovi"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></a>
+    <h1>Aplikacija za čistačice</h1>
+    <p>Prototip aplikacije po kojem se može klikati. Najbolje izgleda otvoren na mobitelu.</p>
+    <ul>
+      <li><svg class="ico"><use href="#i-pointer"/></svg>Uzmi posao jednim klikom</li>
+      <li><svg class="ico"><use href="#i-clock"/></svg>U Rasporedu otkaži termin i vidi pravilo od 48 sati</li>
+      <li><svg class="ico"><use href="#i-camera"/></svg>Započni današnje čišćenje i fotografiraj apartman</li>
+      <li><svg class="ico"><use href="#i-pin"/></svg>U Profilu promijeni svoje kvartove</li>
+    </ul>
+    <span class="proto">Prototip · izmišljeni podaci</span>
+  </aside>
+
+  <div class="device">
+    <header class="top">
+      <a class="logo" href="#poslovi" aria-label="čisto.app, poslovi"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></a>
+      <div class="top__r">
+        <button class="iconbtn" type="button" data-bell aria-label="Obavijesti"><svg class="ico"><use href="#i-bell"/></svg><i></i></button>
+        <button class="av av--2" type="button" data-go="profil" aria-label="Profil">AP</button>
+      </div>
+    </header>
+    <main id="app"></main>
+    <nav class="tabbar" aria-label="Izbornik">
+      <button type="button" data-go="poslovi"><svg class="ico"><use href="#i-briefcase"/></svg>Poslovi<b id="badge"></b></button>
+      <button type="button" data-go="raspored"><svg class="ico"><use href="#i-calendar"/></svg>Raspored</button>
+      <button type="button" data-go="zarada"><svg class="ico"><use href="#i-wallet"/></svg>Zarada</button>
+      <button type="button" data-go="profil"><svg class="ico"><use href="#i-user"/></svg>Profil</button>
+    </nav>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== čisto.app · zajedničke pomoćne funkcije prototipa ===== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const icon = (n, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const DANI = ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub'];
+const DANI_PUNO = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota'];
+const MJ = ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'];
+const toDate = (d, t = '00:00') => { const [y, m, dd] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number); return new Date(y, m - 1, dd, h, mi); };
+const kratko = d => { const x = toDate(d); return `${DANI[x.getDay()]} ${x.getDate()}.${x.getMonth() + 1}.`; };
+const dugo = d => { const x = toDate(d); return `${DANI_PUNO[x.getDay()]}, ${x.getDate()}. ${MJ[x.getMonth()]}`; };
+const eur = n => `${n.toLocaleString('hr-HR')} €`;
+const zarez = n => String(n).replace('.', ',');
+const PH = t => `<span class="ph">[${t}]</span>`;
+
+function stars(n, size = '') {
+  let s = '<span class="stars">';
+  for (let i = 1; i <= 5; i++) s += `<svg class="ico ${i <= Math.round(n) ? 'ico--fill' : ''} ${size}" aria-hidden="true"><use href="#i-star"/></svg>`;
+  return s + '</span>';
+}
+
+let toastTimer;
+function toast(msg, ic = 'check') {
+  const t = $('#toast');
+  t.innerHTML = icon(ic) + `<span>${msg}</span>`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+let lastFocus = null;
+function openModal(html, wide = false) {
+  closeModal();
+  lastFocus = document.activeElement;
+  const m = document.createElement('div');
+  m.className = 'modal';
+  m.innerHTML = `<div class="sheet ${wide ? 'sheet--wide' : ''}" role="dialog" aria-modal="true">${html}</div>`;
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal(); });
+  document.body.appendChild(m);
+  const f = m.querySelector('input, textarea, select, button:not(.x)');
+  if (f && matchMedia('(min-width: 601px)').matches) f.focus();
+  return m.querySelector('.sheet');
+}
+function closeModal() {
+  const m = $('.modal');
+  if (m) { m.remove(); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+const sheetHead = (title, sub = '') => `<div class="sheet__head"><div><h3>${title}</h3>${sub ? `<p class="muted">${sub}</p>` : ''}</div><button class="x" data-close aria-label="Zatvori">${icon('x')}</button></div>`;
+
+/* Stilizirane ilustracije soba umjesto fotografija (prije = neuredno, poslije = uredno) */
+function roomSVG(kind, messy) {
+  const wall = { boravak: '#EFE8DD', kuhinja: '#E9EEEF', kupaonica: '#E3ECEF', spavaca: '#F1EAE0' }[kind];
+  const floor = kind === 'kupaonica' ? '#CFD9DE' : '#D9CBB6';
+  let s = `<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="${wall}"/><rect y="86" width="160" height="34" fill="${floor}"/><path d="M0 86h160" stroke="rgba(14,42,59,.12)"/>`;
+  if (kind === 'boravak') {
+    s += `<rect x="98" y="16" width="44" height="36" rx="3" fill="#CFE0E8" stroke="#fff" stroke-width="3"/><path d="M120 16v36" stroke="#fff" stroke-width="2"/><path d="M100 42c6-3 12 3 18 0s12-3 22 0" stroke="#9DB8C4" stroke-width="2" fill="none"/>`;
+    s += `<ellipse cx="62" cy="104" rx="52" ry="9" fill="#C9B9A1"/>`;
+    s += `<rect x="14" y="48" width="60" height="20" rx="7" fill="#2A6E8A"/><rect x="12" y="60" width="64" height="26" rx="8" fill="#1F5F7A"/><rect x="8" y="62" width="10" height="24" rx="4" fill="#1A5068"/><rect x="70" y="62" width="10" height="24" rx="4" fill="#1A5068"/>`;
+    s += messy
+      ? `<rect x="20" y="50" width="16" height="12" rx="3" fill="#E7EBDD" transform="rotate(-24 28 56)"/><rect x="60" y="78" width="16" height="12" rx="3" fill="#F3ECE2" transform="rotate(30 68 84)"/>`
+      : `<rect x="22" y="52" width="16" height="12" rx="3" fill="#E7EBDD"/><rect x="50" y="52" width="16" height="12" rx="3" fill="#F3ECE2"/>`;
+    s += `<rect x="94" y="80" width="40" height="5" rx="2" fill="#8A6A43"/><rect x="98" y="85" width="3" height="12" fill="#8A6A43"/><rect x="127" y="85" width="3" height="12" fill="#8A6A43"/>`;
+    s += `<rect x="143" y="72" width="10" height="14" rx="2" fill="#C9B9A1"/><path d="M148 72c-6-8-4-16 0-20 4 4 6 12 0 20zM148 72c-10-4-12-10-10-14 6 0 10 6 10 14zM148 72c10-4 12-10 10-14-6 0-10 6-10 14z" fill="#8A9A6B"/>`;
+    s += messy
+      ? `<rect x="100" y="72" width="7" height="8" rx="1" fill="#fff" stroke="#9AA6AD"/><rect x="112" y="73" width="6" height="7" rx="1" fill="#fff" stroke="#9AA6AD"/><rect x="122" y="70" width="4" height="10" rx="1" fill="#5F6E45"/><path d="M26 98c10-7 26-3 32 3s-20 8-32 4-6-5 0-7z" fill="#B8C29F"/><g fill="#8A6A43"><circle cx="40" cy="110" r="1.2"/><circle cx="46" cy="112" r="1"/><circle cx="90" cy="108" r="1.2"/><circle cx="84" cy="113" r="1"/></g><rect x="108" y="102" width="12" height="4" rx="2" fill="#3F5563" transform="rotate(-15 114 104)"/>`
+      : `<rect x="110" y="70" width="6" height="10" rx="2" fill="#8A9A6B"/><path d="M113 70c-2-5 0-8 0-8s2 3 0 8" stroke="#5F6E45" fill="none"/>`;
+  } else if (kind === 'kuhinja') {
+    s += `<rect x="10" y="14" width="84" height="26" rx="2" fill="#fff" stroke="#D9CBB6"/><path d="M38 14v26M66 14v26" stroke="#D9CBB6"/><rect x="106" y="14" width="42" height="32" rx="3" fill="#CFE0E8" stroke="#fff" stroke-width="3"/>`;
+    s += `<rect x="10" y="66" width="124" height="20" fill="#fff" stroke="#D9CBB6"/><path d="M41 66v20M72 66v20M103 66v20" stroke="#D9CBB6"/><rect x="8" y="62" width="128" height="5" rx="1" fill="#8A6A43"/>`;
+    s += `<rect x="40" y="59" width="24" height="4" rx="2" fill="#B4BEC5"/><path d="M52 59v-9h7" stroke="#8D9AA2" stroke-width="2" fill="none"/>`;
+    s += messy
+      ? `<g fill="#fff" stroke="#9AA6AD"><ellipse cx="78" cy="60" rx="9" ry="2.5"/><ellipse cx="78" cy="57" rx="9" ry="2.5"/><ellipse cx="78" cy="54" rx="9" ry="2.5"/></g><rect x="94" y="50" width="16" height="12" rx="2" fill="#5F6E45"/><rect x="18" y="54" width="5" height="8" rx="1" fill="#fff" stroke="#9AA6AD"/><rect x="26" y="55" width="5" height="7" rx="1" fill="#fff" stroke="#9AA6AD"/><ellipse cx="60" cy="102" rx="12" ry="3" fill="rgba(138,106,67,.35)"/><ellipse cx="100" cy="110" rx="7" ry="2" fill="rgba(138,106,67,.3)"/><path d="M138 86c-4-12 2-18 8-18s12 6 8 18z" fill="#3F5563"/>`
+      : `<path d="M82 60a9 4 0 0 0 18 0z" fill="#fff" stroke="#D9CBB6"/><circle cx="87" cy="57" r="3" fill="#C0664A"/><circle cx="93" cy="57" r="3" fill="#E0B44C"/><circle cx="90" cy="55" r="3" fill="#8A9A6B"/>`;
+  } else if (kind === 'kupaonica') {
+    s += `<g stroke="rgba(14,42,59,.07)"><path d="M0 30h160M0 58h160M28 0v86M56 0v86M84 0v86M112 0v86"/></g>`;
+    s += `<rect x="102" y="10" width="48" height="76" fill="rgba(207,224,232,.65)" stroke="#fff" stroke-width="2"/><path d="M126 14v8m-6 0h12" stroke="#8D9AA2" stroke-width="2"/>`;
+    s += `<rect x="28" y="14" width="34" height="32" rx="15" fill="#EEF4F6" stroke="#B4BEC5"/><rect x="24" y="54" width="42" height="8" rx="3" fill="#fff" stroke="#B4BEC5"/><rect x="29" y="62" width="32" height="24" fill="#D9CBB6"/><path d="M45 54v-5h5" stroke="#8D9AA2" stroke-width="2" fill="none"/>`;
+    s += `<path d="M72 38h20" stroke="#8D9AA2" stroke-width="2"/>`;
+    s += messy
+      ? `<ellipse cx="38" cy="26" rx="5" ry="3" fill="rgba(107,124,134,.3)"/><ellipse cx="52" cy="34" rx="4" ry="2" fill="rgba(107,124,134,.25)"/><path d="M58 102c8-7 22-5 26 2s-16 7-26-2z" fill="#E7EBDD" stroke="#B8C29F"/><rect x="66" y="49" width="5" height="9" rx="1" fill="#8A9A6B" transform="rotate(70 68 54)"/><g fill="rgba(138,106,67,.3)"><circle cx="118" cy="80" r="3"/><circle cx="130" cy="76" r="2"/><circle cx="112" cy="70" r="2"/></g>`
+      : `<rect x="74" y="38" width="16" height="24" rx="2" fill="#E7EBDD"/><rect x="74" y="56" width="16" height="3" fill="#B8C29F"/><rect x="30" y="47" width="5" height="7" rx="1" fill="#8A9A6B"/><rect x="37" y="48" width="4" height="6" rx="1" fill="#fff" stroke="#B4BEC5"/>`;
+  } else {
+    s += `<rect x="62" y="12" width="36" height="22" rx="2" fill="#fff" stroke="#D9CBB6"/><path d="M66 28l8-7 6 5 6-6 8 8" stroke="#8A9A6B" fill="none" stroke-width="1.5"/>`;
+    s += `<rect x="30" y="38" width="96" height="30" rx="6" fill="#8A6A43"/><rect x="24" y="64" width="108" height="22" rx="5" fill="#fff" stroke="#D9CBB6"/>`;
+    s += `<rect x="134" y="66" width="20" height="20" rx="2" fill="#C9B9A1"/><path d="M140 66v-8h8v8" fill="none" stroke="#8A6A43" stroke-width="1.5"/><path d="M138 58l6-10 6 10z" fill="#E9DFC9"/>`;
+    s += messy
+      ? `<rect x="40" y="52" width="34" height="12" rx="5" fill="#fff" stroke="#D9CBB6" transform="rotate(-10 57 58)"/><path d="M24 72c14-10 26 6 40-3s24 9 36-2 18 7 32 1v18H24z" fill="#B8C29F"/><rect x="110" y="96" width="28" height="10" rx="5" fill="#fff" stroke="#D9CBB6" transform="rotate(12 124 101)"/><path d="M10 108c6-7 14-7 20 0l-4 6H14z" fill="#1F5F7A"/><path d="M40 112c4-4 12-4 16 0" stroke="#C0664A" stroke-width="3" fill="none"/>`
+      : `<rect x="34" y="54" width="36" height="12" rx="5" fill="#fff" stroke="#D9CBB6"/><rect x="84" y="54" width="36" height="12" rx="5" fill="#fff" stroke="#D9CBB6"/><rect x="24" y="68" width="108" height="18" rx="5" fill="#E7EBDD"/><path d="M24 74h108" stroke="#B8C29F"/>`;
+  }
+  return s + '</svg>';
+}
+const SOBE = [['boravak', 'Dnevni boravak'], ['kuhinja', 'Kuhinja'], ['kupaonica', 'Kupaonica'], ['spavaca', 'Spavaća soba']];
+
+
+/* ===== Podaci (izmišljeni) ===== */
+const DANAS = '2027-07-09';
+const NOW = toDate(DANAS, '09:40');
+const SVI_KV = ['Bačvice', 'Varoš', 'Lučac', 'Firule', 'Žnjan', 'Meje', 'Spinut', 'Mertojak'];
+const FOTO = [['boravak', 'Boravak'], ['kuhinja', 'Kuhinja'], ['kupaonica', 'Kupaonica'], ['spavaca', 'Spavaća']];
+const ZADACI = ['Kupaonica i WC', 'Kuhinja i posuđe', 'Promijenjena posteljina', 'Podovi i terasa', 'Nadopuna potrošnog materijala'];
+
+const S = {
+  view: 'poslovi', filter: 'Sve',
+  kv: new Set(['Bačvice', 'Varoš', 'Lučac', 'Firule']),
+  q: 4.9, r: 98, duty: true,
+  jobs: [
+    { id: 1, d: '2027-07-09', from: '14:00', to: '17:00', kv: 'Varoš', apt: 'Studio Kamena', m2: 30, rooms: 'studio', pay: 34, extra: 'Posteljina' },
+    { id: 2, d: '2027-07-10', from: '10:00', to: '14:00', kv: 'Bačvice', apt: 'Apartman More', m2: 80, rooms: '3 spavaće', pay: 52, extra: 'Posteljina i potrošni' },
+    { id: 3, d: '2027-07-10', from: '11:00', to: '14:00', kv: 'Firule', apt: 'Apartman Mira', m2: 48, rooms: '1 spavaća', pay: 38 },
+    { id: 4, d: '2027-07-10', from: '12:00', to: '15:00', kv: 'Žnjan', apt: 'Apartman Plaža', m2: 62, rooms: '2 spavaće', pay: 44 },
+    { id: 5, d: '2027-07-11', from: '10:30', to: '13:30', kv: 'Varoš', apt: 'Apartman Dioklecijan', m2: 60, rooms: '2 spavaće', pay: 44, extra: 'Posteljina' },
+    { id: 6, d: '2027-07-12', from: '09:00', to: '12:00', kv: 'Lučac', apt: 'Studio Lučac', m2: 28, rooms: 'studio', pay: 34 },
+    { id: 7, d: '2027-07-13', from: '11:00', to: '14:00', kv: 'Meje', apt: 'Villa Sunce A2', m2: 55, rooms: '2 spavaće', pay: 42 },
+    { id: 8, d: '2027-07-14', from: '10:00', to: '13:00', kv: 'Firule', apt: 'Apartman Firule 4', m2: 45, rooms: '1 spavaća', pay: 38, extra: 'Potrošni materijal' },
+    { id: 9, d: '2027-07-17', from: '10:00', to: '14:00', kv: 'Bačvice', apt: 'Apartman Bačvice 1', m2: 40, rooms: '1 spavaća', pay: 38 },
+    { id: 10, d: '2027-07-17', from: '11:00', to: '14:00', kv: 'Spinut', apt: 'Apartman Marjan', m2: 50, rooms: '2 spavaće', pay: 40 }
+  ],
+  mine: [
+    { id: 20, d: '2027-07-09', from: '10:00', to: '13:00', kv: 'Lučac', apt: 'Apartman Lučac 2', m2: 55, rooms: '2 spavaće', pay: 42, extra: 'Posteljina i potrošni', entry: 'Sef za ključeve kod ulaznih vrata. Šifru vidiš na dan čišćenja: 4 8 1 7.' },
+    { id: 21, d: '2027-07-10', from: '15:00', to: '17:00', kv: 'Varoš', apt: 'Studio Varoš', m2: 30, rooms: 'studio', pay: 34, entry: 'Pametna brava, otvaraš je iz aplikacije.' },
+    { id: 22, d: '2027-07-13', from: '10:00', to: '13:00', kv: 'Bačvice', apt: 'Apartman Bačvice', m2: 42, rooms: '1 spavaća', pay: 38, extra: 'Posteljina', entry: 'Sef za ključeve u hodniku.' }
+  ],
+  done: [
+    { d: '2027-07-08', apt: 'Apartman More', kv: 'Bačvice', pay: 52 },
+    { d: '2027-07-07', apt: 'Studio Kamena', kv: 'Varoš', pay: 34 },
+    { d: '2027-07-06', apt: 'Apartman Lučac 2', kv: 'Lučac', pay: 42 },
+    { d: '2027-07-05', apt: 'Apartman Mira', kv: 'Firule', pay: 38 },
+    { d: '2027-07-04', apt: 'Apartman Bačvice', kv: 'Bačvice', pay: 38 },
+    { d: '2027-07-03', apt: 'Apartman Dioklecijan', kv: 'Varoš', pay: 44 },
+    { d: '2027-07-03', apt: 'Studio Varoš', kv: 'Varoš', pay: 34 },
+    { d: '2027-07-01', apt: 'Apartman Firule 4', kv: 'Firule', pay: 38 }
+  ],
+  run: null, last: null
+};
+
+const dayLabel = d => { const n = Math.round((toDate(d) - toDate(DANAS)) / 864e5); return n === 0 ? 'Danas' : n === 1 ? 'Sutra' : kratko(d); };
+const hoursTo = j => (toDate(j.d, j.from) - NOW) / 36e5;
+const byDate = (a, b) => (a.d + a.from).localeCompare(b.d + b.from);
+
+/* ===== Prikazi ===== */
+function jobCard(j, mode) {
+  let foot;
+  if (mode === 'free') {
+    foot = `<span class="muted">${j.extra ? icon('bed') + j.extra : icon('sparkle') + 'Samo čišćenje'}</span><button class="btn btn--primary btn--sm" data-take="${j.id}">Uzimam</button>`;
+  } else {
+    const h = hoursTo(j), today = j.d === DANAS;
+    const tag = today ? `<span class="tag tag--live"><span class="dot dot--live"></span>Danas</span>`
+      : h < 48 ? `<span class="tag tag--warn">${icon('clock')}Manje od 48 h</span>` : `<span class="tag tag--ok">${icon('check')}Otkaz bez posljedica</span>`;
+    foot = `${tag}<div class="job__btns">${today ? `<button class="btn btn--primary btn--sm" data-start="${j.id}">${S.run ? 'Nastavi' : 'Započni'}</button>` : `<button class="btn btn--ghost btn--sm" data-cancel="${j.id}">Otkaži</button>`}</div>`;
+  }
+  return `<article class="card job">
+    <div class="job__top"><span class="tag tag--sand">${dayLabel(j.d)}</span><span class="job__pay">${eur(j.pay)}</span></div>
+    <p class="job__time">${j.from} – ${j.to}</p>
+    <p class="job__apt">${j.apt}</p>
+    <p class="job__meta">${icon('pin')}${j.kv} · ${j.m2} m² · ${j.rooms}</p>
+    <div class="job__foot">${foot}</div>
+  </article>`;
+}
+
+const V = {};
+
+V.poslovi = () => {
+  if (S.filter !== 'Sve' && !S.kv.has(S.filter)) S.filter = 'Sve';
+  const mojiKv = SVI_KV.filter(k => S.kv.has(k));
+  const list = S.jobs.filter(j => S.kv.has(j.kv) && (S.filter === 'Sve' || j.kv === S.filter)).sort(byDate);
+  return `<section class="view">
+    <div class="hello"><p class="muted">${dugo(DANAS)[0].toUpperCase() + dugo(DANAS).slice(1)}</p><h1 class="serif">Bok, Ana</h1></div>
+    <div class="scores">
+      <button class="card score" data-go="profil"><span>${icon('star')}Kvaliteta</span><strong>${zarez(S.q)}</strong><small>prosjek ocjena vlasnika</small></button>
+      <button class="card score" data-go="profil"><span>${icon('shield')}Pouzdanost</span><strong>${S.r} %</strong><small>dolasci i otkazi</small></button>
+    </div>
+    <div class="note" style="margin-top:12px">${icon('sparkle')}<span>Zbog dobrih ocjena nove poslove vidiš među prvima.</span></div>
+    <div class="sec"><h2>Slobodni poslovi</h2><span>${list.length} ${list.length === 1 ? 'posao' : list.length < 5 && list.length > 1 ? 'posla' : 'poslova'}</span></div>
+    <div class="chips" role="group" aria-label="Filtriraj po kvartu">
+      ${['Sve', ...mojiKv].map(k => `<button class="chip ${S.filter === k ? 'is-on' : ''}" data-filter="${k}">${k}</button>`).join('')}
+    </div>
+    <div class="list">${list.length ? list.map(j => jobCard(j, 'free')).join('') : `<div class="card empty">${icon('search')}<h4>Nema slobodnih poslova</h4><p>U odabranim kvartovima trenutno nema novih termina.</p></div>`}</div>
+    <p style="text-align:center;margin-top:18px"><button class="link" data-go="profil">${icon('pin')}Promijeni kvartove</button></p>
+  </section>`;
+};
+
+V.raspored = () => {
+  const mine = [...S.mine].sort(byDate);
+  const days = [...new Set(mine.map(j => j.d))];
+  return `<section class="view">
+    <div class="hello"><p class="muted">Moji termini</p><h1 class="serif">Raspored</h1></div>
+    ${S.duty ? `<div class="card duty">${icon('buoy')}<div><strong>Dežurna si · Sub 10.7.</strong><p>08:00 – 16:00. Ako netko otkaže, javljamo ti se. Za dežurstvo dobivaš simboličnu naknadu, a kad uskočiš, punu.</p></div></div>` : ''}
+    ${days.length ? days.map(d => `<div class="day"><h3>${dayLabel(d)} <span class="muted">${dugo(d)}</span></h3><div class="list">${mine.filter(j => j.d === d).map(j => jobCard(j, 'mine')).join('')}</div></div>`).join('')
+      : `<div class="card empty" style="margin-top:16px">${icon('calendar')}<h4>Nemaš zakazanih poslova</h4><p>Slobodne termine pronađi u Poslovima.</p><button class="btn btn--primary btn--sm" style="margin-top:14px" data-go="poslovi">Pogledaj poslove</button></div>`}
+    <div class="note note--sand" style="margin-top:22px">${icon('info')}<span>Otkaz je bez posljedica do 48 sati prije termina. Kasniji otkaz smanjuje ocjenu pouzdanosti.</span></div>
+  </section>`;
+};
+
+function shotsHTML(kind, arr) {
+  return `<div class="shots">${FOTO.map(([room, label], i) => arr[i]
+    ? `<button class="shot is-done" data-shot="${kind}-${i}" aria-label="${label}, fotografirano">${roomSVG(room, kind === 'in')}<span>${label}</span></button>`
+    : `<button class="shot" data-shot="${kind}-${i}">${icon('camera')}${label}</button>`).join('')}</div>`;
+}
+
+V.posao = () => {
+  const R = S.run, j = S.mine.find(x => x.id === R.id);
+  const nIn = R.inPh.filter(Boolean).length, nOut = R.outPh.filter(Boolean).length, nT = R.tasks.filter(Boolean).length;
+  const ready = nIn === 4;
+  return `<section class="view">
+    <button class="back" data-go="raspored">${icon('chevron-left')}Raspored</button>
+    <div><span class="tag tag--live"><span class="dot dot--live"></span>U tijeku · ${j.from} – ${j.to}</span></div>
+    <h1 class="serif apt-h">${j.apt}</h1>
+    <p class="job__meta">${icon('pin')}${j.kv} · ${j.m2} m² · ${j.rooms}${j.extra ? ' · ' + j.extra : ''}</p>
+    <div class="note note--sand" style="margin-top:12px">${icon('key')}<span>${j.entry}</span></div>
+
+    <div class="card step">
+      <div class="step__h"><span>1. Fotografije pri ulasku</span><span class="tag ${nIn === 4 ? 'tag--ok' : ''}">${nIn === 4 ? icon('check') : ''}${nIn}/4</span></div>
+      ${shotsHTML('in', R.inPh)}
+      <p class="step__hint">Dodirni prostoriju za fotografiju. Zatečenu štetu prijavi odmah.</p>
+      <button class="btn btn--warn btn--block" style="margin-top:12px" data-damage>${icon('alert')}Prijavi zatečenu štetu</button>
+      ${R.damage.length ? `<ul class="dmg">${R.damage.map(d => `<li><span class="room">${roomSVG(d.room, true)}</span><span><b>Prijavljeno:</b> ${d.text}</span></li>`).join('')}</ul>` : ''}
+    </div>
+
+    <div class="card step ${ready ? '' : 'locked'}">
+      <div class="step__h"><span>2. Zadaci</span>${ready ? `<span class="tag ${nT === 5 ? 'tag--ok' : ''}">${nT}/5</span>` : `<span class="lockmsg">${icon('lock')}Nakon fotografija</span>`}</div>
+      <ul class="tasks">${ZADACI.map((t, i) => `<li><label><input type="checkbox" data-task="${i}" ${R.tasks[i] ? 'checked' : ''}><span>${t}</span></label></li>`).join('')}</ul>
+    </div>
+
+    <div class="card step ${ready ? '' : 'locked'}">
+      <div class="step__h"><span>3. Fotografije pri izlasku</span>${ready ? `<span class="tag ${nOut === 4 ? 'tag--ok' : ''}">${nOut === 4 ? icon('check') : ''}${nOut}/4</span>` : `<span class="lockmsg">${icon('lock')}Nakon fotografija</span>`}</div>
+      ${shotsHTML('out', R.outPh)}
+    </div>
+
+    <div class="done-box">
+      <button class="btn btn--primary btn--block" data-finish ${nOut === 4 ? '' : 'disabled'}>${nOut === 4 ? icon('check') : icon('lock')}Gotovo</button>
+      <p>${nOut === 4 ? 'Vlasnik će vidjeti fotografije prije i poslije.' : `Dodaj fotografije pri izlasku (${nOut}/4) da završiš.`}</p>
+    </div>
+  </section>`;
+};
+
+V.gotovo = () => {
+  const j = S.last;
+  return `<section class="view success">
+    <div class="success__ico">${icon('check')}</div>
+    <h1 class="serif">Apartman je spreman</h1>
+    <p>Fotografije pri ulasku i izlasku su spremljene. Vlasnik ih sada vidi u svojoj aplikaciji.</p>
+    <div class="card"><div><b>${j.apt}</b><p class="muted small">${dayLabel(j.d)} · ${j.from} – ${j.to}</p></div><span class="tag tag--ok" style="font-size:14px">+ ${eur(j.pay)}</span></div>
+    <button class="btn btn--primary btn--block" data-go="raspored">Natrag na raspored</button>
+    <button class="btn btn--ghost btn--block" data-go="zarada">Pogledaj zaradu</button>
+  </section>`;
+};
+
+V.zarada = () => {
+  const total = S.done.reduce((s, x) => s + x.pay, 0);
+  return `<section class="view">
+    <div class="hello"><p class="muted">Srpanj 2027.</p><h1 class="serif">Zarada</h1></div>
+    <div class="earn"><small>Ovaj mjesec</small><strong>${eur(total)}</strong><p>${S.done.length} očišćenih apartmana · plaćeno po apartmanu, preko studentskog ugovora</p></div>
+    <div class="card top5">
+      <div class="top5__h"><span class="badge">${icon('award')}</span><div><strong>Trenutno si 3.</strong><p>Top 5 čistačica na kraju mjeseca dobiva nagradu od 50 €.</p></div></div>
+      <div class="ranks">${[1, 2, 3, 4, 5].map(n => `<span class="${n === 3 ? 'me' : ''}">${n === 3 ? 'Ti' : n + '.'}</span>`).join('')}</div>
+    </div>
+    <div class="sec"><h2>Dežurstva</h2></div>
+    <div class="card pad"><ul class="rows">
+      <li><div><b>Sub 3.7. · dežurstvo</b><small>Nisi trebala uskočiti · simbolična naknada</small></div><strong>${PH('IZNOS')}</strong></li>
+      ${S.duty ? `<li><div><b>Sub 10.7. · dežurstvo</b><small>Zakazano</small></div><span class="tag">Uskoro</span></li>` : ''}
+    </ul></div>
+    <div class="sec"><h2>Očišćeni apartmani</h2></div>
+    <div class="card pad"><ul class="rows">${S.done.map(x => `<li><div><b>${x.apt}</b><small>${kratko(x.d)} · ${x.kv}</small></div><strong>${eur(x.pay)}</strong></li>`).join('')}</ul></div>
+  </section>`;
+};
+
+V.profil = () => `<section class="view">
+  <div class="hello"><p class="muted">Moj račun</p><h1 class="serif">Profil</h1></div>
+  <div class="card me-card"><span class="av av--2 av--lg">AP</span><div><h2>Ana Perić</h2><p>Studentica · Split</p><span class="tag tag--ok">${icon('shield')}Odobrena nakon razgovora uživo</span></div></div>
+
+  <div class="sec"><h2>Moje ocjene</h2></div>
+  <div class="card explain"><strong>${zarez(S.q)}</strong><p><b>Kvaliteta.</b> Prosjek ocjena koje vlasnici daju nakon čišćenja.</p></div>
+  <div class="card explain"><strong>${S.r} %</strong><p><b>Pouzdanost.</b> Smanjuje se ako otkažeš manje od 48 sati prije termina. Bolje ocijenjene prve vide nove poslove.</p></div>
+
+  <div class="sec"><h2>Moji kvartovi</h2><span>${S.kv.size} odabrano</span></div>
+  <div class="wrap">${SVI_KV.map(k => `<button class="chip ${S.kv.has(k) ? 'is-on' : ''}" data-kv="${k}" aria-pressed="${S.kv.has(k)}">${S.kv.has(k) ? icon('check') : ''}${k}</button>`).join('')}</div>
+  <p class="muted small" style="margin-top:10px;font-weight:600">Vidiš samo apartmane iz kvartova koje odabereš.</p>
+
+  <div class="sec"><h2>Postavke</h2></div>
+  <div class="card">
+    <div class="setrow"><div><b>Dežurstvo subotom</b><small>Simbolična naknada i kad ne radiš, puna kad uskočiš.</small></div><label class="switch"><input type="checkbox" data-duty ${S.duty ? 'checked' : ''} aria-label="Dežurstvo subotom"><i></i></label></div>
+    <div class="setrow"><div><b>Studentski ugovor</b><small>Plaćena si po očišćenom apartmanu, a ne po satu.</small></div><span class="tag tag--ok">Aktivan</span></div>
+    <div class="setrow"><div><b>O meni</b><small>Studentica ekonomije, volim red i rad s ljudima. Imam iskustva s čišćenjem apartmana.</small></div></div>
+  </div>
+
+  <div class="sec"><h2>Pravila</h2></div>
+  <ul class="card rules">
+    <li>${icon('clock')}<span>Otkaz je bez posljedica do 48 sati prije termina. Kasniji otkaz smanjuje ocjenu pouzdanosti.</span></li>
+    <li>${icon('camera')}<span>Zatečenu štetu prijavi fotografijom pri ulasku. Šteta koju skriviš ide na tebe.</span></li>
+    <li>${icon('award')}<span>Top 5 čistačica svaki mjesec dobiva nagradu od 50 €.</span></li>
+  </ul>
+  <button class="btn btn--ghost btn--block" style="margin-top:20px" data-logout>${icon('logout')}Odjavi se</button>
+</section>`;
+
+/* ===== Iscrtavanje ===== */
+const main = $('#app');
+let prevView = null;
+function render() {
+  const keep = prevView === S.view ? main.scrollTop : 0;
+  main.innerHTML = V[S.view]();
+  main.scrollTop = keep;
+  if (prevView !== S.view) main.firstElementChild.classList.add('view');
+  else main.firstElementChild.classList.remove('view');
+  prevView = S.view;
+  const tab = { posao: 'raspored', gotovo: 'raspored' }[S.view] || S.view;
+  $$('.tabbar button').forEach(b => b.classList.toggle('is-on', b.dataset.go === tab));
+  const n = S.jobs.filter(j => S.kv.has(j.kv)).length;
+  $('#badge').textContent = n; $('#badge').hidden = !n;
+}
+function go(v) {
+  if (!V[v]) v = 'poslovi';
+  if (v === 'posao' && !S.run) v = 'raspored';
+  if (v === 'gotovo' && !S.last) v = 'raspored';
+  S.view = v; history.replaceState(null, '', '#' + v); render();
+}
+
+/* ===== Radnje ===== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a[href^="#"]');
+  if (!t) return;
+  const d = t.dataset;
+  if (t.matches('a[href^="#"]')) { e.preventDefault(); go(t.getAttribute('href').slice(1) || 'poslovi'); return; }
+
+  if (d.go) { closeModal(); go(d.go); }
+  else if (d.filter) { S.filter = d.filter; render(); }
+  else if (d.take) {
+    const j = S.jobs.find(x => x.id == d.take);
+    S.jobs = S.jobs.filter(x => x !== j);
+    S.mine.push({ ...j, entry: 'Upute za ulaz dobit ćeš na dan čišćenja.' });
+    render(); toast(`Posao je tvoj · ${dayLabel(j.d)} u ${j.from}`, 'calendar-check');
+  }
+  else if (d.cancel) cancelModal(S.mine.find(x => x.id == d.cancel));
+  else if (d.start) {
+    if (!S.run || S.run.id != d.start) S.run = { id: +d.start, inPh: [0, 0, 0, 0], outPh: [0, 0, 0, 0], tasks: [0, 0, 0, 0, 0], damage: [] };
+    go('posao');
+  }
+  else if (d.shot) {
+    const [k, i] = d.shot.split('-'); const arr = k === 'in' ? S.run.inPh : S.run.outPh;
+    arr[i] = arr[i] ? 0 : 1; render();
+    if (k === 'in' && S.run.inPh.every(Boolean) && arr[i]) toast('Fotografije pri ulasku su spremljene', 'camera');
+  }
+  else if (d.damage !== undefined) damageModal();
+  else if (d.finish !== undefined) {
+    const j = S.mine.find(x => x.id === S.run.id);
+    S.mine = S.mine.filter(x => x !== j);
+    S.done.unshift({ d: j.d, apt: j.apt, kv: j.kv, pay: j.pay });
+    S.last = j; S.run = null; go('gotovo');
+  }
+  else if (d.kv) {
+    if (S.kv.has(d.kv)) { if (S.kv.size === 1) { toast('Odaberi barem jedan kvart', 'info'); return; } S.kv.delete(d.kv); } else S.kv.add(d.kv);
+    render();
+  }
+  else if (d.bell !== undefined) toast('Novi posao u Varošu za danas u 14:00', 'bell');
+  else if (d.logout !== undefined) toast('Odjava nije dostupna u prototipu', 'info');
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.task !== undefined) { S.run.tasks[t.dataset.task] = t.checked ? 1 : 0; render(); }
+  if (t.dataset.duty !== undefined) { S.duty = t.checked; toast(S.duty ? 'Uključeno dežurstvo subotom' : 'Isključeno dežurstvo subotom', 'buoy'); }
+});
+
+function cancelModal(j) {
+  const h = hoursTo(j), late = h < 48;
+  const sheet = openModal(sheetHead('Otkazati termin?', `${dayLabel(j.d)} · ${j.from} – ${j.to} · ${j.apt}`) +
+    (late
+      ? `<div class="note note--warn">${icon('alert')}<span>Do termina je manje od 48 sati (${Math.max(0, Math.floor(h))} h). Otkaz će smanjiti tvoju ocjenu pouzdanosti.</span></div>`
+      : `<div class="note">${icon('circle-check')}<span>Do termina je još ${Math.floor(h)} sati, pa je otkaz bez posljedica. Termin se ponovno nudi drugim čistačicama.</span></div>`) +
+    `<div class="sheet__foot"><button class="btn btn--ghost" data-close>Odustani</button><button class="btn ${late ? 'btn--danger' : 'btn--primary'}" id="ok">Otkaži termin</button></div>`);
+  $('#ok', sheet).onclick = () => {
+    S.mine = S.mine.filter(x => x !== j);
+    const { entry, ...free } = j; S.jobs.push(free);
+    if (late) S.r = Math.max(0, S.r - 3);
+    closeModal(); render();
+    toast(late ? `Termin otkazan · pouzdanost sada ${S.r} %` : 'Termin otkazan bez posljedica', late ? 'alert' : 'check');
+  };
+}
+
+function damageModal() {
+  let photo = false;
+  const sheet = openModal(sheetHead('Prijavi zatečenu štetu', 'Prijavi štetu koju si zatekla pri ulasku.') + `
+    <div class="form">
+      <label class="field"><span>Prostorija</span><select class="input" id="dRoom">${FOTO.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
+      <label class="field"><span>Opis</span><textarea class="input" id="dText" placeholder="Npr. napuknuta čaša na terasi"></textarea></label>
+      <div class="field"><span>Fotografija</span><button type="button" class="shot" id="dPhoto" style="aspect-ratio:auto;height:96px">${icon('camera')}Dodaj fotografiju</button></div>
+    </div>
+    <div class="sheet__foot"><button class="btn btn--ghost" data-close>Odustani</button><button class="btn btn--primary" id="ok" disabled>Prijavi</button></div>`);
+  const ok = $('#ok', sheet), txt = $('#dText', sheet), ph = $('#dPhoto', sheet), room = $('#dRoom', sheet);
+  const check = () => { ok.disabled = !(photo && txt.value.trim()); };
+  ph.onclick = () => { photo = true; ph.classList.add('is-done'); ph.innerHTML = roomSVG(room.value, true) + '<span>Fotografija dodana</span>'; check(); };
+  room.onchange = () => { if (photo) ph.innerHTML = roomSVG(room.value, true) + '<span>Fotografija dodana</span>'; };
+  txt.oninput = check;
+  ok.onclick = () => { S.run.damage.push({ room: room.value, text: txt.value.trim() }); closeModal(); render(); toast('Šteta je prijavljena s fotografijom', 'alert'); };
+}
+
+go((location.hash || '#poslovi').slice(1));
+</script>
+</body>
+</html>
