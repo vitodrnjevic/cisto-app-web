@@ -607,6 +607,7 @@ button.chip { cursor: pointer; transition: background-color .2s, color .2s, bord
 .price--extra h3 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
 .price--extra p { color: var(--ink-2); font-size: 15.5px; }
 .price__x { grid-area: val; font-size: 17px; }
+.price--extra .price__x { font-weight: 700; color: var(--navy); white-space: nowrap; }
 .pricing__note { display: flex; gap: 14px; align-items: flex-start; padding: 22px 24px; border-radius: var(--r); border: 1.5px dashed var(--stone); color: var(--ink-2); font-size: 15.5px; }
 .pricing__note .ico { font-size: 22px; color: var(--olive-dk); margin-top: 1px; }
 
@@ -651,6 +652,8 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; }
 .contact__points { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; font-weight: 600; color: #DCE4E8; }
 .contact__points li { display: flex; align-items: center; gap: 12px; }
 .contact__points .ico { font-size: 20px; color: #B9C79C; }
+.contact__points a { color: #fff; overflow-wrap: anywhere; }
+.contact__points a:hover { color: #E9EEDD; }
 
 .contact__card { background: var(--paper); color: var(--navy); border-radius: var(--r-lg); padding: clamp(22px, 3.4vw, 40px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .5); }
 .form { display: flex; flex-direction: column; gap: 18px; }

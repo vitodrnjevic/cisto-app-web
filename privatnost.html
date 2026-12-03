@@ -10,6 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .legal__date { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--ink-3, #6B7A84); }
+    .legal { margin-top: 40px; color: var(--ink-2); font-size: 16.5px; line-height: 1.7; }
+    .legal h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.4vw, 26px); letter-spacing: -.02em; color: var(--navy); margin: 40px 0 12px; }
+    .legal h2:first-child { margin-top: 0; }
+    .legal p + p, .legal ul + p { margin-top: 12px; }
+    .legal ul { display: flex; flex-direction: column; gap: 10px; padding-left: 22px; list-style: disc; }
+    .legal li::marker { color: var(--olive); }
+    .legal b { color: var(--navy); }
+    .legal a { overflow-wrap: anywhere; }
+  </style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -30,8 +41,41 @@
     <div class="container" style="max-width:760px">
       <p class="eyebrow">Pravno</p>
       <h1 class="h2">Pravila privatnosti</h1>
-      <p class="lead"><span class="ph">[TEKST]</span></p>
-      <p class="lead">Ova stranica bit će uskoro dopunjena.</p>
+      <p class="lead">Ovdje piše koje osobne podatke prikupljamo, zašto ih koristimo i koja su Vaša prava.</p>
+      <p class="legal__date">Vrijedi od 3. prosinca 2026.</p>
+
+      <div class="legal">
+        <h2>1. Tko obrađuje podatke</h2>
+        <p>Podatke obrađuje čisto.app, Split. Za sva pitanja o privatnosti pišite na <a href="mailto:vito.drnjevic@gmail.com">vito.drnjevic@gmail.com</a>.</p>
+
+        <h2>2. Koje podatke prikupljamo</h2>
+        <ul>
+          <li><b>Obrazac za kontakt:</b> ime, e-mail, broj telefona, jeste li vlasnik apartmana ili čistačica te poruka koju napišete.</li>
+          <li><b>Vlasnici apartmana, kad počne suradnja:</b> adresa i opis apartmana, upute za ulaz te podaci potrebni za mjesečni obračun.</li>
+          <li><b>Čistačice, kad počne suradnja:</b> ime, kontakt, kvartovi u kojima radite, termini koje preuzmete, fotografije apartmana pri ulasku i izlasku te ocjene kvalitete i pouzdanosti.</li>
+        </ul>
+
+        <h2>3. Zašto ih koristimo</h2>
+        <ul>
+          <li>Da Vam odgovorimo na upit poslan preko obrasca.</li>
+          <li>Da organiziramo čišćenja: raspored, dolazak u apartman, fotografije i prijavu štete.</li>
+          <li>Da čistačicama pošaljemo podsjetnik e-mailom 48 sati i 24 sata prije posla. Podsjetnike možete isključiti u aplikaciji.</li>
+          <li>Da napravimo mjesečni obračun i ispunimo zakonske obveze.</li>
+        </ul>
+        <p>Podatke obrađujemo na temelju Vašeg upita i ugovora o suradnji, a za podsjetnike e-mailom na temelju Vašeg pristanka. Podatke ne prodajemo i ne koristimo ih za oglašavanje.</p>
+
+        <h2>4. Koliko ih čuvamo</h2>
+        <p>Upite koji ne prerastu u suradnju brišemo najkasnije 12 mjeseci nakon zadnjeg kontakta. Podatke o suradnji čuvamo dok ona traje, a podatke iz obračuna onoliko dugo koliko to traže propisi.</p>
+
+        <h2>5. Tko još vidi podatke</h2>
+        <p>Vlasnik apartmana vidi ime čistačice, termin i fotografije svog apartmana. Čistačica vidi samo apartmane koje je preuzela. Stranica je smještena na usluzi Netlify, a fontovi se učitavaju s Google Fontsa, pa ti pružatelji usluga vide tehničke podatke poput IP adrese.</p>
+
+        <h2>6. Kolačići</h2>
+        <p>Stranica ne koristi kolačiće za praćenje ni oglašavanje.</p>
+
+        <h2>7. Vaša prava</h2>
+        <p>Možete zatražiti uvid u svoje podatke te njihov ispravak, brisanje, prijenos ili ograničenje obrade. Možete se i usprotiviti obradi te u svakom trenutku povući pristanak. Dovoljno je poslati e-mail na <a href="mailto:vito.drnjevic@gmail.com">vito.drnjevic@gmail.com</a>. Ako smatrate da Vam je povrijeđeno pravo na zaštitu podataka, možete se obratiti Agenciji za zaštitu osobnih podataka (<a href="https://azop.hr" target="_blank" rel="noopener">azop.hr</a>).</p>
+      </div>
     </div>
   </main>
 
