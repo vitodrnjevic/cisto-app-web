@@ -61,6 +61,10 @@ main::-webkit-scrollbar{display:none}
 .scores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .score{padding:12px 14px;display:flex;flex-direction:column;gap:2px;transition:transform .2s}
 .score:hover{transform:translateY(-2px)}
+.score{position:relative}
+.score{padding-right:64px}
+.score .ring{--s:44px;display:grid;place-items:center;position:absolute;right:12px;top:50%;margin-top:-22px}
+.score .ring b{display:grid;font-size:17px;color:var(--olive-dk)}
 .score>span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-3)}
 .score>span .ico{color:var(--olive-dk)}
 .score strong{font-size:23px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
@@ -318,8 +322,8 @@ V.poslovi = () => {
   return `<section class="view">
     <div class="hello"><p class="muted">${dugo(DANAS)[0].toUpperCase() + dugo(DANAS).slice(1)}</p><h1 class="serif">Bok, Ana</h1></div>
     <div class="scores">
-      <button class="card score" data-go="profil"><span>${icon('star')}Kvaliteta</span><strong>${zarez(S.q)}</strong><small>prosjek ocjena vlasnika</small></button>
-      <button class="card score" data-go="profil"><span>${icon('shield')}Pouzdanost</span><strong>${S.r} %</strong><small>dolasci i otkazi</small></button>
+      <button class="card score" data-go="profil">${ring(S.q / 5, icon('star'))}<span>Kvaliteta</span><strong>${zarez(S.q)}</strong><small>prosjek ocjena vlasnika</small></button>
+      <button class="card score" data-go="profil">${ring(S.r / 100, icon('shield'))}<span>Pouzdanost</span><strong>${S.r} %</strong><small>dolasci i otkazi</small></button>
       <div class="note">${icon('sparkle')}<span>Zbog dobrih ocjena nove poslove vidiš među prvima.</span></div>
     </div>
     <div class="sec"><h2>Slobodni poslovi</h2><span>${list.length} ${list.length === 1 ? 'posao' : list.length < 5 && list.length > 1 ? 'posla' : 'poslova'}</span></div>
@@ -462,7 +466,8 @@ function render() {
   main.innerHTML = V[S.view]();
   main.scrollTop = keep;
   if (prevView !== S.view) window.scrollTo(0, 0);
-  if (prevView !== S.view) main.firstElementChild.classList.add('view');
+  const novi = prevView !== S.view;
+  if (novi) main.firstElementChild.classList.add('view');
   else main.firstElementChild.classList.remove('view');
   prevView = S.view;
   const tab = { posao: 'raspored', gotovo: 'raspored' }[S.view] || S.view;
@@ -471,6 +476,8 @@ function render() {
   $('#sideDuty').hidden = !S.duty;
   const n = S.jobs.filter(j => S.kv.has(j.kv)).length;
   $$('.jbadge').forEach(b => { b.textContent = n; b.hidden = !n; });
+  pokazivaci();
+  if (novi) animiraj(main.firstElementChild);
 }
 function go(v) {
   if (!V[v]) v = 'poslovi';

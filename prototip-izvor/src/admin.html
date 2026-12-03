@@ -64,10 +64,13 @@
 .warn .jl__m small{color:var(--warn-dk)}
 .av--xs{width:22px;height:22px;font-size:9.5px}
 .cover{display:flex;flex-direction:column}
+.nav{--nav-on:rgba(255,255,255,.1)}
+.cover__top{display:flex;align-items:center;gap:18px;margin:4px 0 16px}
+.cover__top small{display:block;margin-top:6px;font-size:13px;font-weight:600}
+.cover .ring{--s:92px}
+.cover .ring__t{stroke:var(--warn-lt)}
 .cover__n{font-family:var(--serif);font-weight:500;font-size:52px;letter-spacing:-.03em;line-height:1}
 .cover__n span{font-size:.45em;color:var(--ink-3);letter-spacing:0}
-.cover .bar{height:10px;margin:14px 0}
-.cover .bar{background:var(--warn-lt)}
 .legend{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:16px}
 .legend li{display:flex;align-items:center;gap:8px}
 .legend .dot--blue{background:var(--blue)}
@@ -303,8 +306,7 @@ V.pregled = () => {
       <ul class="jl">${satSorted.slice(0, 6).map(jobRow).join('')}</ul>
       <button class="link" style="margin-top:10px" data-go="raspored">Svih ${sat.length} u rasporedu ${icon('chevron-right')}</button></div>
     <div class="card panel cover"><div class="panel__h"><h2>Pokrivenost subote</h2></div>
-      <p class="cover__n">${covered}<span>/${sat.length}</span></p>
-      <div class="bar"><i style="width:${covered / sat.length * 100}%"></i></div>
+      <div class="cover__top">${ring(covered / sat.length, Math.round(covered / sat.length * 100) + ' %')}<div><p class="cover__n">${covered}<span>/${sat.length}</span></p><small class="muted">subotnjih čišćenja ima čistačicu</small></div></div>
       <ul class="legend"><li><span class="dot"></span>${covered} pokriveno</li><li><span class="dot dot--warn"></span>${satUn.length} nepokriveno</li><li><span class="dot dot--blue"></span>${duty.length} dežurne spremne</li></ul>
       <button class="btn btn--primary btn--block" data-duty ${satUn.length ? '' : 'disabled'}>${icon('bell')}Pozovi dežurne</button></div>
 
@@ -404,9 +406,12 @@ let prev = null;
 function render() {
   const f = document.activeElement && document.activeElement.dataset.search !== undefined;
   main.innerHTML = V[S.view]();
-  if (prev !== S.view) window.scrollTo({ top: 0 }); else main.firstElementChild.classList.remove('view');
+  const novi = prev !== S.view;
+  if (novi) window.scrollTo({ top: 0 }); else main.firstElementChild.classList.remove('view');
   prev = S.view;
   $$('.nav button').forEach(b => b.classList.toggle('is-on', b.dataset.go === S.view));
+  pokazivaci();
+  if (novi) animiraj(main.firstElementChild);
   const un = uncovered().length; $$('.unb').forEach(b => { b.textContent = un; b.hidden = !un; });
   $$('.apb').forEach(b => { b.textContent = S.apps.length; b.hidden = !S.apps.length; });
   if (f) { const i = $('[data-search]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }

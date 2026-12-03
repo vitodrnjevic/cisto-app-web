@@ -90,3 +90,76 @@ function roomSVG(kind, messy) {
   return s + '</svg>';
 }
 const SOBE = [['boravak', 'Dnevni boravak'], ['kuhinja', 'Kuhinja'], ['kupaonica', 'Kupaonica'], ['spavaca', 'Spavaća soba']];
+
+/* ===== Animacije: ulaz kartica, odbrojavanje brojeva, punjenje traka i prstenova, pokazivač u izborniku ===== */
+const MIRNO = matchMedia('(prefers-reduced-motion: reduce)');
+const ULAZ = '.pagehead,.hello,.sec,.h2,.chips,.seg,.card,.note,.earn,.day>h3';
+const BROJ = '.ring b,.kpi strong,.cover__n,.score strong,.earn strong,.month strong,.job__pay,[data-cnt]';
+
+/* Prsten napretka: udio 0–1, s natpisom u sredini */
+function ring(udio, sredina = '', cls = '') {
+  const c = 2 * Math.PI * 16;
+  return `<span class="ring ${cls}" style="--c:${c.toFixed(2)};--o:${(c * (1 - Math.max(0, Math.min(1, udio)))).toFixed(2)}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="ring__t" cx="20" cy="20" r="16"/><circle class="ring__v" cx="20" cy="20" r="16"/></svg>${sredina ? `<b>${sredina}</b>` : ''}</span>`;
+}
+
+/* Broj u elementu naraste od nule do svoje vrijednosti (npr. 1.240 €, 4,9, 98 %) */
+function odbroji(el, kasni = 0) {
+  const tn = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue));
+  if (!tn) return;
+  const orig = tn.nodeValue, m = orig.match(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/);
+  if (!m) return;
+  const dec = (m[0].split(',')[1] || '').length;
+  const cilj = parseFloat(m[0].replace(/\./g, '').replace(',', '.'));
+  if (!cilj) return;
+  const fmt = v => orig.slice(0, m.index) + v.toLocaleString('hr-HR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + orig.slice(m.index + m[0].length);
+  el.style.fontVariantNumeric = 'tabular-nums';
+  tn.nodeValue = fmt(0);
+  const t0 = performance.now() + kasni, dur = 1100;
+  const korak = t => {
+    if (!tn.isConnected) return;
+    const p = Math.min(1, Math.max(0, (t - t0) / dur));
+    if (p >= 1) { tn.nodeValue = orig; return; }
+    const e = 1 - Math.pow(1 - p, 3);
+    tn.nodeValue = fmt(dec ? cilj * e : Math.round(cilj * e));
+    requestAnimationFrame(korak);
+  };
+  requestAnimationFrame(korak);
+}
+
+/* Poziva se kad se otvori novi prikaz: dijelovi stranice ulaze jedan za drugim */
+function animiraj(root) {
+  if (!root || MIRNO.matches) return;
+  root.classList.remove('view');
+  const dijelovi = $$(ULAZ, root).filter(el => !el.parentElement.closest(ULAZ));
+  dijelovi.forEach((el, i) => { el.style.setProperty('--d', Math.min(i, 10) * 60 + 'ms'); el.classList.add('ani'); });
+  const kasni = el => { const a = el.closest('.ani'); return a ? parseInt(a.style.getPropertyValue('--d'), 10) || 0 : 0; };
+  $$('.bar i', root).forEach(el => { el.style.setProperty('--d', kasni(el) + 250 + 'ms'); el.classList.add('ani-bar'); });
+  $$('.ring', root).forEach(el => { el.style.setProperty('--d', kasni(el) + 200 + 'ms'); el.classList.add('ani-ring'); });
+  $$(BROJ, root).forEach(el => odbroji(el, kasni(el) + 150));
+}
+
+/* Pokazivač aktivne stavke klizi do nove stavke (bočni izbornik okomito, donja traka vodoravno) */
+function klizac(box, os) {
+  let ind = box.querySelector(':scope > .klizac');
+  const novi = !ind;
+  if (novi) {
+    ind = document.createElement('i');
+    ind.className = 'klizac klizac--' + os;
+    ind.setAttribute('aria-hidden', 'true');
+    box.prepend(ind);
+    box.classList.add('ima-klizac');
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+  }
+  const on = box.querySelector(':scope > .is-on');
+  ind.style.opacity = on ? 1 : 0;
+  if (!on) return;
+  if (novi || MIRNO.matches) ind.style.transition = 'none';
+  if (os === 'y') { ind.style.transform = `translateY(${on.offsetTop}px)`; ind.style.height = on.offsetHeight + 'px'; }
+  else ind.style.transform = `translateX(${on.offsetLeft + on.offsetWidth / 2 - 14}px)`;
+  if (novi) requestAnimationFrame(() => requestAnimationFrame(() => { ind.style.transition = ''; }));
+}
+function pokazivaci() {
+  $$('.nav').forEach(n => klizac(n, 'y'));
+  $$('.tabbar').forEach(t => klizac(t, 'x'));
+}
+addEventListener('resize', () => { $$('.klizac').forEach(k => { k.style.transition = 'none'; }); pokazivaci(); requestAnimationFrame(() => $$('.klizac').forEach(k => { k.style.transition = ''; })); });

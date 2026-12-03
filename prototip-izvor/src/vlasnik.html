@@ -426,7 +426,8 @@ const main = $('#app');
 let prev = null;
 function render() {
   main.innerHTML = V[S.view]();
-  if (prev !== S.view) window.scrollTo({ top: 0 });
+  const novi = prev !== S.view;
+  if (novi) window.scrollTo({ top: 0 });
   else main.firstElementChild.classList.remove('view');
   prev = S.view;
   const tab = S.view === 'detalj' ? (S.from || 'ciscenja') : S.view;
@@ -434,6 +435,8 @@ function render() {
   const n = toRate().length;
   $$('.rbadge').forEach(b => { b.textContent = n; b.hidden = !n; });
   bindCompare();
+  pokazivaci();
+  if (novi) animiraj(main.firstElementChild);
 }
 function go(v) { if (!V[v] || (v === 'detalj' && !S.sel)) v = 'pregled'; S.view = v; history.replaceState(null, '', '#' + v); render(); }
 function bindCompare() {
