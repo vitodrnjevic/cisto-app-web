@@ -195,15 +195,18 @@ Podaci koji nedostaju vidljivo su označeni uglatim zagradama:
 
 ## Objava i slanje na provjeru
 
-Repozitorij je privatan, pa se stranica ne objavljuje preko GitHub Pages: on za privatne repozitorije traži plaćeni plan. Za slanje na provjeru najlakši je [Netlify Drop](https://app.netlify.com/drop), koji je besplatan. Povuci mapu projekta na tu stranicu i dobit ćeš link. Prototipovi su tada na adresama:
+Repozitorij je privatan, a stranica je javno objavljena na **Netlifyju** (besplatni plan):
 
-```
-https://<ime-stranice>.netlify.app/prototip/cistacica.html
-https://<ime-stranice>.netlify.app/prototip/vlasnik.html
-https://<ime-stranice>.netlify.app/prototip/admin.html
-```
+| Što | Link |
+|---|---|
+| Predstavljačka stranica | https://cisto-app.netlify.app |
+| Aplikacija za čistačice | https://cisto-app.netlify.app/prototip/cistacica.html |
+| Aplikacija za vlasnike | https://cisto-app.netlify.app/prototip/vlasnik.html |
+| Nadzorna ploča (admin) | https://cisto-app.netlify.app/prototip/admin.html |
 
-Svakome pošalji samo link koji ga se tiče. Svi koraci su opisani u [UPUTE.md](UPUTE.md).
+Svakome pošalji samo link koji ga se tiče. Na Netlify idu samo `index.html`, `privatnost.html`, `css/`, `js/` i `prototip/`. Izvorni kod, upute i ovaj README ne objavljuju se.
+
+**Nova objava nakon izmjena:** na [app.netlify.com/projects/cisto-app](https://app.netlify.com/projects/cisto-app) otvori **Deploys** i povuci mapu projekta u okvir. Link ostaje isti. Netlify se ne osvježava sam nakon promjena na GitHubu. Ostali koraci su u [UPUTE.md](UPUTE.md).
 
 ## Napomene
 
