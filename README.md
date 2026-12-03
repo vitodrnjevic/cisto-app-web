@@ -34,7 +34,7 @@
 
 Ovaj repozitorij sadrži predstavljačku web stranicu i klikabilne prototipove triju aplikacija, za čistačice, vlasnike i operativu. Prototipovi služe za provjeru koncepta s budućim korisnicima prije razvoja produkcijske aplikacije.
 
-| | |
+| Ključni podaci | |
 |---|---|
 | **Tržište** | Split, kratkoročni najam apartmana |
 | **Korisnici** | vlasnici apartmana · čistačice · operativa (admin) |
