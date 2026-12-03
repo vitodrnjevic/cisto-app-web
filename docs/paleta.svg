@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="236" viewBox="0 0 1280 236" role="img" aria-label="Paleta boja čisto.app">
+  <rect width="1280" height="236" rx="24" fill="#FBF9F6" stroke="#E6DDD0"/>
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <!-- 7 boja, svaka 155 px, korak 177 px -->
+    <g transform="translate(32 32)">
+      <rect width="155" height="104" rx="16" fill="#0E2A3B"/>
+      <text y="160" font-size="17" font-weight="700" fill="#0E2A3B">Duboka morska</text>
+      <text y="184" font-size="15" fill="#5A6B76">#0E2A3B</text>
+    </g>
+    <g transform="translate(209 32)">
+      <rect width="155" height="104" rx="16" fill="#1F5F7A"/>
+      <text y="160" font-size="17" font-weight="700" fill="#0E2A3B">Jadranska plava</text>
+      <text y="184" font-size="15" fill="#5A6B76">#1F5F7A</text>
+    </g>
+    <g transform="translate(386 32)">
+      <rect width="155" height="104" rx="16" fill="#8A9A6B"/>
+      <text y="160" font-size="17" font-weight="700" fill="#0E2A3B">Maslina</text>
+      <text y="184" font-size="15" fill="#5A6B76">#8A9A6B</text>
+    </g>
+    <g transform="translate(563 32)">
+      <rect width="155" height="104" rx="16" fill="#5F6E45"/>
+      <text y="160" font-size="17" font-weight="700" fill="#0E2A3B">Tamna maslina</text>
+      <text y="184" font-size="15" fill="#5A6B76">#5F6E45</text>
+    </g>
+    <g transform="translate(740 32)">
+      <rect width="155" height="104" rx="16" fill="#F3ECE2" stroke="#E2D7C6"/>
+      <text y="160" font-size="17" font-weight="700" fill="#0E2A3B">Pijesak</text>
+      <text y="184" font-size="15" fill="#5A6B76">#F3ECE2</text>
+    </g>
+    <g transform="translate(917 32)">
+      <rect width="155" height="104" rx="16" fill="#D9CBB6"/>
+      <text y="160" font-size="17" font-weight="700" fill="#0E2A3B">Kamen</text>
+      <text y="184" font-size="15" fill="#5A6B76">#D9CBB6</text>
+    </g>
+    <g transform="translate(1094 32)">
+      <rect width="155" height="104" rx="16" fill="#C0664A"/>
+      <text y="160" font-size="17" font-weight="700" fill="#0E2A3B">Terakota</text>
+      <text y="184" font-size="15" fill="#5A6B76">#C0664A</text>
+    </g>
+  </g>
+</svg>
