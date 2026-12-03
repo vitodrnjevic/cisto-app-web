@@ -35,15 +35,28 @@ Pilot sezona: svibanj – listopad 2027.
 | Dio | Datoteka | Za koga |
 |---|---|---|
 | **Predstavljačka stranica** | [`index.html`](index.html) | vlasnici apartmana i čistačice: što je usluga, kako radi, cijene, pitanja, prijava |
-| **Aplikacija za čistačice** | [`prototip/cistacica.html`](prototip/cistacica.html) | čistačice: poslovi, raspored, posao u tijeku, zarada |
-| **Aplikacija za vlasnike** | [`prototip/vlasnik.html`](prototip/vlasnik.html) | vlasnici: čišćenja, fotografije prije i poslije, ocjene, obračun |
-| **Nadzorna ploča** | [`prototip/admin.html`](prototip/admin.html) | admin: pokrivenost termina, dodjela čistačica, prijave, obračuni |
+| **Aplikacija za čistačice** | [`prototip/cistacica.html`](prototip/cistacica.html) · [`cistacica-mobitel.html`](prototip/cistacica-mobitel.html) | čistačice: poslovi, raspored, posao u tijeku, zarada |
+| **Aplikacija za vlasnike** | [`prototip/vlasnik.html`](prototip/vlasnik.html) · [`vlasnik-mobitel.html`](prototip/vlasnik-mobitel.html) | vlasnici: čišćenja, fotografije prije i poslije, ocjene, obračun |
+| **Nadzorna ploča** | [`prototip/admin.html`](prototip/admin.html) · [`admin-mobitel.html`](prototip/admin-mobitel.html) | admin: pokrivenost termina, dodjela čistačica, prijave, obračuni |
 
 Sve su obične statičke stranice: nema baze podataka, prijave ni servera. Otvaraju se dvoklikom.
 
 ## Prototipovi aplikacije
 
 Tri prototipa se mogu klikati i pokazuju kako bi aplikacija izgledala u radu. Svaki je **jedna samostalna HTML datoteka** (dizajn, ikone i logika su unutra), pa se može poslati zasebno, kao privitak ili kao link.
+
+Svaki prototip postoji u dvije verzije:
+
+| Verzija | Datoteke | Kako izgleda na računalu |
+|---|---|---|
+| **Web stranica** | `cistacica.html`, `vlasnik.html`, `admin.html` | preko cijelog ekrana, s izbornikom sa strane |
+| **Mobitel u okviru** | `cistacica-mobitel.html`, `vlasnik-mobitel.html`, `admin-mobitel.html` | lijevo kratki opis, desno aplikacija u okviru mobitela |
+
+Na mobitelu obje verzije izgledaju jednako: aplikacija preko cijelog ekrana, s izbornikom na dnu ili gumbom za izbornik gore.
+
+<img src="docs/slike/cistacica-racunalo.jpg" alt="Aplikacija za čistačice, web verzija" width="800">
+
+<img src="docs/slike/vlasnik-mobitel-okvir.jpg" alt="Aplikacija za vlasnike u okviru mobitela" width="800">
 
 ### Za čistačice
 
@@ -134,14 +147,18 @@ Zatim na mobitelu otvori `http://<IP-adresa-Maca>:8000`. Detaljne upute su u [UP
 ├── css/style.css         izgled stranice
 ├── js/main.js            izbornik, pitanja, animacije, obrazac
 ├── prototip/             gotovi prototipovi (ove se šalju)
-│   ├── cistacica.html
+│   ├── cistacica.html            web verzija
+│   ├── cistacica-mobitel.html    u okviru mobitela
 │   ├── vlasnik.html
-│   └── admin.html
+│   ├── vlasnik-mobitel.html
+│   ├── admin.html
+│   └── admin-mobitel.html
 ├── prototip-izvor/       izvorni kod prototipova
 │   ├── base.css          zajednički dizajn (gumbi, kartice, oznake…)
 │   ├── base.js           zajedničke funkcije (datumi, ilustracije soba…)
 │   ├── icons.svg         ikone
 │   ├── build.js          slaže samostalne datoteke u prototip/
+│   ├── okvir.html        okvir mobitela za vlasnik-mobitel i admin-mobitel
 │   └── src/              po jedna datoteka za svaku aplikaciju
 ├── docs/slike/           slike ekrana za ovaj README
 └── UPUTE.md              upute za objavu i slanje
@@ -155,7 +172,7 @@ Datoteke u `prototip/` su **sastavljene**: ne mijenjaj ih izravno. Promjene radi
 node prototip-izvor/build.js
 ```
 
-Skripta u svaku datoteku iz `prototip-izvor/src/` ugradi zajednički CSS, JS i ikone i rezultat spremi u `prototip/`.
+Skripta u svaku datoteku iz `prototip-izvor/src/` ugradi zajednički CSS, JS i ikone i rezultat spremi u `prototip/`. Zatim složi `vlasnik-mobitel.html` i `admin-mobitel.html`: u okvir mobitela iz `okvir.html` ugradi gotovu aplikaciju za vlasnika, odnosno admina. Izmjena u `src/vlasnik.html` ili `src/admin.html` zato vrijedi za obje verzije. `cistacica-mobitel.html` je prijašnja stranica za čistačice i ima zaseban izvorni kod.
 
 ## Dizajn
 
@@ -200,9 +217,12 @@ Repozitorij je privatan, a stranica je javno objavljena na **Netlifyju** (bespla
 | Što | Link |
 |---|---|
 | Predstavljačka stranica | https://cisto-app.netlify.app |
-| Aplikacija za čistačice | https://cisto-app.netlify.app/prototip/cistacica.html |
-| Aplikacija za vlasnike | https://cisto-app.netlify.app/prototip/vlasnik.html |
-| Nadzorna ploča (admin) | https://cisto-app.netlify.app/prototip/admin.html |
+| Čistačice · web | https://cisto-app.netlify.app/prototip/cistacica.html |
+| Čistačice · mobitel | https://cisto-app.netlify.app/prototip/cistacica-mobitel.html |
+| Vlasnici · web | https://cisto-app.netlify.app/prototip/vlasnik.html |
+| Vlasnici · mobitel | https://cisto-app.netlify.app/prototip/vlasnik-mobitel.html |
+| Admin · web | https://cisto-app.netlify.app/prototip/admin.html |
+| Admin · mobitel | https://cisto-app.netlify.app/prototip/admin-mobitel.html |
 
 Svakome pošalji samo link koji ga se tiče. Na Netlify idu samo `index.html`, `privatnost.html`, `css/`, `js/` i `prototip/`. Izvorni kod, upute i ovaj README ne objavljuju se.
 

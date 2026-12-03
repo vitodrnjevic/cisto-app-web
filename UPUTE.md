@@ -61,22 +61,27 @@ Domena sa slovom "č" tehnički se zapisuje u posebnom obliku koji počinje s `x
 4. Na mobitelu u pregledniku upiši `http://192.168.1.23:8000` (sa svojom adresom).
 5. Kad završiš, u Terminalu pritisni **Ctrl+C**.
 
-## 5. Prototipovi aplikacije (tri zasebne stranice)
+## 5. Prototipovi aplikacije (šest zasebnih stranica)
 
-U mapi **prototip** su tri stranice koje se mogu klikati i koje pokazuju kako bi aplikacija izgledala u radu:
+U mapi **prototip** su tri aplikacije koje se mogu klikati i koje pokazuju kako bi aplikacija izgledala u radu. Svaka postoji u dvije verzije:
+
+- **web stranica** (`cistacica.html`, `vlasnik.html`, `admin.html`): na računalu je preko cijelog ekrana, s izbornikom sa strane;
+- **mobitel u okviru** (`cistacica-mobitel.html`, `vlasnik-mobitel.html`, `admin-mobitel.html`): na računalu je lijevo kratki opis, a desno aplikacija u okviru mobitela.
+
+Na mobitelu obje verzije izgledaju jednako, preko cijelog ekrana.
 
 | Datoteka | Za koga | Što se može isprobati |
 |---|---|---|
-| `prototip/cistacica.html` | čistačice | slobodni poslovi po kvartovima i „Uzimam“, raspored i otkaz (pravilo 48 h), posao u tijeku s fotografijama pri ulasku/izlasku, checklistom i prijavom štete, zarada i Top 5, profil i kvartovi |
-| `prototip/vlasnik.html` | vlasnike apartmana | pregled dana s čišćenjem uživo, popis čišćenja, fotografije prije/poslije (povlačenjem), ocjenjivanje, apartmani i dodatne usluge, mjesečni obračun |
-| `prototip/admin.html` | tebe (admin) | nadzorna ploča: danas/sutra, nepokriveni termini i „Dodijeli“, tjedni raspored, čistačice i prijave, apartmani, obračuni |
+| `prototip/cistacica.html` i `cistacica-mobitel.html` | čistačice | slobodni poslovi po kvartovima i „Uzimam“, raspored i otkaz (pravilo 48 h), posao u tijeku s fotografijama pri ulasku/izlasku, checklistom i prijavom štete, zarada i Top 5, profil i kvartovi |
+| `prototip/vlasnik.html` i `vlasnik-mobitel.html` | vlasnike apartmana | pregled dana s čišćenjem uživo, popis čišćenja, fotografije prije/poslije (povlačenjem), ocjenjivanje, apartmani i dodatne usluge, mjesečni obračun |
+| `prototip/admin.html` i `admin-mobitel.html` | tebe (admin) | nadzorna ploča: danas/sutra, nepokriveni termini i „Dodijeli“, tjedni raspored, čistačice i prijave, apartmani, obračuni |
 
-**Svaka datoteka radi sama za sebe.** Sve (dizajn, ikone, logika) je unutra, pa je možeš poslati kao privitak (e-mail, WhatsApp) ili samo otvoriti dvoklikom. Na računalu se prikazuje u okviru mobitela s kratkim opisom, a na mobitelu preko cijelog ekrana.
+**Svaka datoteka radi sama za sebe.** Sve (dizajn, ikone, logika) je unutra, pa je možeš poslati kao privitak (e-mail, WhatsApp) ili samo otvoriti dvoklikom.
 
-**Slanje linkom:** kad mapu **app new** objaviš na Netlify (korak 3), linkovi su:
-- `https://tvoja-stranica.netlify.app/prototip/cistacica.html`
-- `https://tvoja-stranica.netlify.app/prototip/vlasnik.html`
-- `https://tvoja-stranica.netlify.app/prototip/admin.html`
+**Slanje linkom:** stranica je objavljena na **https://cisto-app.netlify.app**, a prototipovi su na adresama:
+- `https://cisto-app.netlify.app/prototip/cistacica.html` i `.../prototip/cistacica-mobitel.html`
+- `https://cisto-app.netlify.app/prototip/vlasnik.html` i `.../prototip/vlasnik-mobitel.html`
+- `https://cisto-app.netlify.app/prototip/admin.html` i `.../prototip/admin-mobitel.html`
 
 Svakome pošalji samo onaj link koji ga se tiče. Prototipovi nisu povezani s glavnom stranicom ni međusobno, a tražilicama je rečeno da ih ne prikazuju (noindex).
 

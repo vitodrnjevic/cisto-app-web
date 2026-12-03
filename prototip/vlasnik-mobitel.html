@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>čisto.app · Za vlasnike apartmana · mobitel (prototip)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3ECE2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E2A3B'/%3E%3Cpath d='M16 6.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z' fill='%23FBF9F6'/%3E%3Cpath d='M8 25.2c2.7-1.6 5.3-1.6 8 0s5.3 1.6 8 0' stroke='%238A9A6B' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== čisto.app · zajednički stil prototipa ===== */
+:root{
+  --navy:#0E2A3B;--navy-2:#163A4F;--blue:#1F5F7A;--blue-lt:#E1EEF4;
+  --sand:#F3ECE2;--sand-2:#EAE0D2;--stone:#D9CBB6;--paper:#FBF9F6;--bg:#F6F3EE;
+  --olive:#8A9A6B;--olive-dk:#5F6E45;--olive-lt:#E7EBDD;
+  --warn:#C0664A;--warn-dk:#9A4A31;--warn-lt:#F7E4DC;
+  --ink:#0E2A3B;--ink-2:#3F5563;--ink-3:#6B7C86;--line:rgba(14,42,59,.10);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sh-1:0 1px 2px rgba(14,42,59,.05),0 2px 8px rgba(14,42,59,.04);
+  --sh-2:0 2px 4px rgba(14,42,59,.04),0 12px 32px -8px rgba(14,42,59,.14);
+  --sh-3:0 4px 10px rgba(14,42,59,.06),0 30px 60px -20px rgba(14,42,59,.32);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+a{color:var(--blue)}
+input,select,textarea{font:inherit;color:inherit}
+table{border-collapse:collapse}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+
+.ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico--fill{fill:currentColor}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;font-variation-settings:"opsz" 120}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.logo svg{width:30px;height:30px;flex:none}
+.logo b{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.02em;line-height:1}
+.logo b span{font-family:var(--sans);font-size:.62em;font-weight:600;color:var(--olive-dk);letter-spacing:0}
+.logo--light b span{color:#B9C79C}
+
+.proto{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--olive-dk);background:var(--olive-lt);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+/* Gumbi */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:14.5px;line-height:1.2;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.btn .ico{font-size:17px}
+.btn--primary{background:var(--navy);color:#fff;box-shadow:0 8px 18px -10px rgba(14,42,59,.6)}
+.btn--primary:hover{background:var(--navy-2)}
+.btn--ghost{border-color:rgba(14,42,59,.16);color:var(--navy);background:#fff}
+.btn--ghost:hover{border-color:var(--olive);background:var(--olive-lt)}
+.btn--soft{background:var(--olive-lt);color:var(--olive-dk)}
+.btn--soft:hover{background:#DDE3CF}
+.btn--warn{background:var(--warn-lt);color:var(--warn-dk);border-color:rgba(192,102,74,.28)}
+.btn--danger{background:var(--warn);color:#fff}
+.btn--sm{min-height:36px;padding:7px 14px;font-size:13.5px}
+.btn--block{width:100%}
+.btn:disabled{background:#DDE2E5;color:#8A99A3;border-color:transparent;box-shadow:none;cursor:not-allowed}
+.link{color:var(--blue);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.link:hover{color:var(--navy)}
+
+/* Kartice i oznake */
+.card{background:#fff;border:1px solid rgba(14,42,59,.07);border-radius:20px;box-shadow:var(--sh-1)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#EEF1F3;color:var(--ink-2);white-space:nowrap;line-height:1.5}
+.tag .ico{font-size:13px}
+.tag--ok{background:var(--olive-lt);color:var(--olive-dk)}
+.tag--live{background:var(--blue-lt);color:var(--blue)}
+.tag--warn{background:var(--warn-lt);color:var(--warn-dk)}
+.tag--solid{background:var(--warn);color:#fff}
+.tag--navy{background:var(--navy);color:#fff}
+.tag--sand{background:var(--sand);color:#7A6448}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--olive);flex:none}
+.dot--live{background:var(--blue);animation:pulse 1.8s infinite}
+.dot--warn{background:var(--warn)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,95,122,.5)}70%{box-shadow:0 0 0 7px rgba(31,95,122,0)}100%{box-shadow:0 0 0 0 rgba(31,95,122,0)}}
+
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 15px;border-radius:999px;border:1.5px solid var(--stone);background:#fff;font-weight:700;font-size:13.5px;color:var(--ink-2);white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--olive)}
+.chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .ico{font-size:14px}
+
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:#EAE5DC;gap:2px}
+.seg button{min-height:36px;padding:6px 16px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+.seg button.is-on{background:#fff;color:var(--navy);box-shadow:var(--sh-1)}
+
+.av{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:13px;flex:none;background:var(--blue-lt);color:var(--blue);letter-spacing:.02em}
+.av--1{background:var(--blue-lt);color:var(--blue)}
+.av--2{background:var(--olive-lt);color:var(--olive-dk)}
+.av--3{background:#F1E7DA;color:#8A6A43}
+.av--4{background:var(--warn-lt);color:var(--warn-dk)}
+.av--5{background:#E7E3F0;color:#5B4F7A}
+.av--6{background:#DDEBE6;color:#3E6B5C}
+.av--lg{width:64px;height:64px;font-size:20px}
+
+.stars{display:inline-flex;align-items:center;gap:2px;color:var(--olive)}
+.stars .ico{font-size:15px}
+.rate{display:inline-flex;align-items:center;gap:4px;font-weight:800}
+.rate .ico{color:var(--olive);font-size:14px}
+.bar{height:8px;border-radius:999px;background:#EEF1F3;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--olive-dk),var(--olive));border-radius:999px;transition:width .5s var(--ease)}
+.bar--warn i{background:var(--warn)}
+
+/* Mjesta za upis */
+.ph{display:inline-block;padding:0 7px;border:1.5px dashed var(--stone);border-radius:7px;background:rgba(243,236,226,.8);color:var(--olive-dk);font-weight:700;font-size:.9em;letter-spacing:.02em;white-space:nowrap}
+
+/* Polja */
+.field{display:flex;flex-direction:column;gap:6px}
+.field>span{font-size:13px;font-weight:700;color:var(--ink-2)}
+.input{width:100%;min-height:46px;padding:11px 14px;border:1.5px solid #E2D8C9;border-radius:12px;background:#fff;font-size:16px;font-weight:500;-webkit-appearance:none;appearance:none}
+textarea.input{min-height:96px;resize:vertical}
+select.input{background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,95,122,.14)}
+.form{display:flex;flex-direction:column;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* Prekidač */
+.switch{position:relative;display:inline-block;width:48px;height:28px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#D5DADD;transition:background-color .2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.switch input:checked+i{background:var(--olive-dk)}
+.switch input:checked+i::after{transform:translateX(20px)}
+.switch input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Obavijest (toast) */
+.toast{position:fixed;left:50%;bottom:28px;z-index:300;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);width:max-content;padding:12px 18px;border-radius:14px;background:var(--navy);color:#fff;font-weight:600;font-size:14px;box-shadow:var(--sh-3);transition:opacity .3s,transform .3s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ico{color:#C9D6B0;font-size:18px}
+
+/* Prozor (modal) */
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(8,24,34,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .2s}
+.sheet{background:var(--paper);border-radius:24px;width:min(500px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:24px;box-shadow:var(--sh-3);animation:up .3s var(--ease)}
+.sheet--wide{width:min(720px,100%)}
+.sheet__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.sheet__head h3{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.sheet__head p{margin-top:4px}
+.sheet__foot{display:flex;gap:10px;margin-top:20px}
+.sheet__foot .btn{flex:1}
+.x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);flex:none}
+.x .ico{font-size:18px}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media (max-width:600px){
+  .modal{place-items:end center;padding:0}
+  .sheet{border-radius:24px 24px 0 0;width:100%;max-height:92dvh;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+}
+
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--olive-lt);color:var(--olive-dk);font-size:13.5px;font-weight:600;line-height:1.45}
+.note .ico{font-size:17px;margin-top:1px}
+.note--warn{background:var(--warn-lt);color:var(--warn-dk)}
+.note--blue{background:var(--blue-lt);color:var(--blue)}
+.note--sand{background:var(--sand);color:#6E5A40}
+
+.empty{text-align:center;padding:36px 20px;color:var(--ink-3)}
+.empty .ico{font-size:32px;color:var(--stone);margin:0 auto 10px;display:block}
+.empty h4{color:var(--navy);font-size:16px;margin-bottom:4px}
+
+.view{animation:viewIn .35s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
+
+/* Ilustracije soba (umjesto fotografija) */
+.room{position:relative;border-radius:14px;overflow:hidden;background:#EDE6DA;aspect-ratio:4/3}
+.room svg{width:100%;height:100%;display:block}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* ===== Okvir mobitela (isti izgled kao aplikacija za čistačice) =====
+   Unutra je prava aplikacija u okviru širokom kao mobitel,
+   pa se prikazuje njezin mobilni izgled. */
+html,body{height:100%}
+body{background:var(--sand);overflow:hidden}
+.stage{height:100dvh;display:flex;justify-content:center;align-items:center;gap:72px}
+.intro{display:none}
+.device{position:relative;width:100%;height:100dvh;background:var(--paper);overflow:hidden}
+.device iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+@media (min-width:900px){
+  body{background:radial-gradient(circle at 80% 10%,#F7F1E8,var(--sand) 50%,var(--sand-2));overflow:auto}
+  .stage{padding:32px;min-height:100dvh;height:auto}
+  .intro{display:block;max-width:380px}
+  .device{width:410px;flex:none;height:min(860px,calc(100dvh - 64px));border-radius:50px;border:11px solid var(--navy);box-shadow:var(--sh-3)}
+}
+.intro h1{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:22px 0 14px}
+.intro>p{color:var(--ink-2);font-size:16px}
+.intro ul{margin:24px 0;display:flex;flex-direction:column;gap:12px}
+.intro li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--ink-2)}
+.intro li .ico{color:var(--olive-dk);font-size:18px;margin-top:2px;flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+<symbol id="i-calendar-check" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+<symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-pointer" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+<symbol id="logo-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0E2A3B" stroke="none"/><path d="M16 6.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="#FBF9F6" stroke="none"/><path d="M8 25.2c2.7-1.6 5.3-1.6 8 0s5.3 1.6 8 0" stroke="#8A9A6B" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></symbol>
+<symbol id="i-graduation" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+<symbol id="i-calendar-plus" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v4"/><path d="M10 16h4"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></symbol>
+</defs></svg>
+
+
+<div class="stage">
+  <aside class="intro">
+    <span class="logo"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></span>
+    <h1>Aplikacija za vlasnike</h1>
+    <p>Prototip aplikacije po kojem se može klikati. Najbolje izgleda otvoren na mobitelu.</p>
+    <ul>
+      <li><svg class="ico"><use href="#i-home"/></svg>Na Pregledu prati današnje čišćenje uživo</li>
+      <li><svg class="ico"><use href="#i-image"/></svg>Otvori završeno čišćenje i povuci po fotografiji za usporedbu prije i poslije</li>
+      <li><svg class="ico"><use href="#i-star"/></svg>Ocijeni čišćenje zvjezdicama</li>
+      <li><svg class="ico"><use href="#i-receipt"/></svg>U Obračunu pogledaj mjesečni račun</li>
+    </ul>
+    <span class="proto">Prototip · izmišljeni podaci</span>
+  </aside>
+
+  <div class="device">
+    <iframe title="Aplikacija za vlasnike" srcdoc="<!DOCTYPE html>
+<html lang=&quot;hr&quot;>
+<head>
+<script>history.replaceState = function () {};</script>
+<meta charset=&quot;utf-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;>
+<title>čisto.app · Za vlasnike apartmana (prototip)</title>
+<meta name=&quot;robots&quot; content=&quot;noindex&quot;>
+<meta name=&quot;theme-color&quot; content=&quot;#F6F3EE&quot;>
+<link rel=&quot;icon&quot; href=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E2A3B'/%3E%3Cpath d='M16 6.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z' fill='%23FBF9F6'/%3E%3Cpath d='M8 25.2c2.7-1.6 5.3-1.6 8 0s5.3 1.6 8 0' stroke='%238A9A6B' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E&quot;>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+/* ===== čisto.app · zajednički stil prototipa ===== */
+:root{
+  --navy:#0E2A3B;--navy-2:#163A4F;--blue:#1F5F7A;--blue-lt:#E1EEF4;
+  --sand:#F3ECE2;--sand-2:#EAE0D2;--stone:#D9CBB6;--paper:#FBF9F6;--bg:#F6F3EE;
+  --olive:#8A9A6B;--olive-dk:#5F6E45;--olive-lt:#E7EBDD;
+  --warn:#C0664A;--warn-dk:#9A4A31;--warn-lt:#F7E4DC;
+  --ink:#0E2A3B;--ink-2:#3F5563;--ink-3:#6B7C86;--line:rgba(14,42,59,.10);
+  --serif:&quot;Fraunces&quot;,Georgia,serif;
+  --sans:&quot;Manrope&quot;,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;
+  --sh-1:0 1px 2px rgba(14,42,59,.05),0 2px 8px rgba(14,42,59,.04);
+  --sh-2:0 2px 4px rgba(14,42,59,.04),0 12px 32px -8px rgba(14,42,59,.14);
+  --sh-3:0 4px 10px rgba(14,42,59,.06),0 30px 60px -20px rgba(14,42,59,.32);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+a{color:var(--blue)}
+input,select,textarea{font:inherit;color:inherit}
+table{border-collapse:collapse}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+
+.ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico--fill{fill:currentColor}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;font-variation-settings:&quot;opsz&quot; 120}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.logo svg{width:30px;height:30px;flex:none}
+.logo b{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.02em;line-height:1}
+.logo b span{font-family:var(--sans);font-size:.62em;font-weight:600;color:var(--olive-dk);letter-spacing:0}
+.logo--light b span{color:#B9C79C}
+
+.proto{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--olive-dk);background:var(--olive-lt);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+/* Gumbi */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:14.5px;line-height:1.2;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.btn .ico{font-size:17px}
+.btn--primary{background:var(--navy);color:#fff;box-shadow:0 8px 18px -10px rgba(14,42,59,.6)}
+.btn--primary:hover{background:var(--navy-2)}
+.btn--ghost{border-color:rgba(14,42,59,.16);color:var(--navy);background:#fff}
+.btn--ghost:hover{border-color:var(--olive);background:var(--olive-lt)}
+.btn--soft{background:var(--olive-lt);color:var(--olive-dk)}
+.btn--soft:hover{background:#DDE3CF}
+.btn--warn{background:var(--warn-lt);color:var(--warn-dk);border-color:rgba(192,102,74,.28)}
+.btn--danger{background:var(--warn);color:#fff}
+.btn--sm{min-height:36px;padding:7px 14px;font-size:13.5px}
+.btn--block{width:100%}
+.btn:disabled{background:#DDE2E5;color:#8A99A3;border-color:transparent;box-shadow:none;cursor:not-allowed}
+.link{color:var(--blue);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.link:hover{color:var(--navy)}
+
+/* Kartice i oznake */
+.card{background:#fff;border:1px solid rgba(14,42,59,.07);border-radius:20px;box-shadow:var(--sh-1)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#EEF1F3;color:var(--ink-2);white-space:nowrap;line-height:1.5}
+.tag .ico{font-size:13px}
+.tag--ok{background:var(--olive-lt);color:var(--olive-dk)}
+.tag--live{background:var(--blue-lt);color:var(--blue)}
+.tag--warn{background:var(--warn-lt);color:var(--warn-dk)}
+.tag--solid{background:var(--warn);color:#fff}
+.tag--navy{background:var(--navy);color:#fff}
+.tag--sand{background:var(--sand);color:#7A6448}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--olive);flex:none}
+.dot--live{background:var(--blue);animation:pulse 1.8s infinite}
+.dot--warn{background:var(--warn)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,95,122,.5)}70%{box-shadow:0 0 0 7px rgba(31,95,122,0)}100%{box-shadow:0 0 0 0 rgba(31,95,122,0)}}
+
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 15px;border-radius:999px;border:1.5px solid var(--stone);background:#fff;font-weight:700;font-size:13.5px;color:var(--ink-2);white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--olive)}
+.chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .ico{font-size:14px}
+
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:#EAE5DC;gap:2px}
+.seg button{min-height:36px;padding:6px 16px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+.seg button.is-on{background:#fff;color:var(--navy);box-shadow:var(--sh-1)}
+
+.av{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:13px;flex:none;background:var(--blue-lt);color:var(--blue);letter-spacing:.02em}
+.av--1{background:var(--blue-lt);color:var(--blue)}
+.av--2{background:var(--olive-lt);color:var(--olive-dk)}
+.av--3{background:#F1E7DA;color:#8A6A43}
+.av--4{background:var(--warn-lt);color:var(--warn-dk)}
+.av--5{background:#E7E3F0;color:#5B4F7A}
+.av--6{background:#DDEBE6;color:#3E6B5C}
+.av--lg{width:64px;height:64px;font-size:20px}
+
+.stars{display:inline-flex;align-items:center;gap:2px;color:var(--olive)}
+.stars .ico{font-size:15px}
+.rate{display:inline-flex;align-items:center;gap:4px;font-weight:800}
+.rate .ico{color:var(--olive);font-size:14px}
+.bar{height:8px;border-radius:999px;background:#EEF1F3;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--olive-dk),var(--olive));border-radius:999px;transition:width .5s var(--ease)}
+.bar--warn i{background:var(--warn)}
+
+/* Mjesta za upis */
+.ph{display:inline-block;padding:0 7px;border:1.5px dashed var(--stone);border-radius:7px;background:rgba(243,236,226,.8);color:var(--olive-dk);font-weight:700;font-size:.9em;letter-spacing:.02em;white-space:nowrap}
+
+/* Polja */
+.field{display:flex;flex-direction:column;gap:6px}
+.field>span{font-size:13px;font-weight:700;color:var(--ink-2)}
+.input{width:100%;min-height:46px;padding:11px 14px;border:1.5px solid #E2D8C9;border-radius:12px;background:#fff;font-size:16px;font-weight:500;-webkit-appearance:none;appearance:none}
+textarea.input{min-height:96px;resize:vertical}
+select.input{background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,95,122,.14)}
+.form{display:flex;flex-direction:column;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* Prekidač */
+.switch{position:relative;display:inline-block;width:48px;height:28px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#D5DADD;transition:background-color .2s}
+.switch i::after{content:&quot;&quot;;position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.switch input:checked+i{background:var(--olive-dk)}
+.switch input:checked+i::after{transform:translateX(20px)}
+.switch input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Obavijest (toast) */
+.toast{position:fixed;left:50%;bottom:28px;z-index:300;transform:translate(-50%,16px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);width:max-content;padding:12px 18px;border-radius:14px;background:var(--navy);color:#fff;font-weight:600;font-size:14px;box-shadow:var(--sh-3);transition:opacity .3s,transform .3s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ico{color:#C9D6B0;font-size:18px}
+
+/* Prozor (modal) */
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(8,24,34,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .2s}
+.sheet{background:var(--paper);border-radius:24px;width:min(500px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:24px;box-shadow:var(--sh-3);animation:up .3s var(--ease)}
+.sheet--wide{width:min(720px,100%)}
+.sheet__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.sheet__head h3{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.sheet__head p{margin-top:4px}
+.sheet__foot{display:flex;gap:10px;margin-top:20px}
+.sheet__foot .btn{flex:1}
+.x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);flex:none}
+.x .ico{font-size:18px}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media (max-width:600px){
+  .modal{place-items:end center;padding:0}
+  .sheet{border-radius:24px 24px 0 0;width:100%;max-height:92dvh;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+}
+
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--olive-lt);color:var(--olive-dk);font-size:13.5px;font-weight:600;line-height:1.45}
+.note .ico{font-size:17px;margin-top:1px}
+.note--warn{background:var(--warn-lt);color:var(--warn-dk)}
+.note--blue{background:var(--blue-lt);color:var(--blue)}
+.note--sand{background:var(--sand);color:#6E5A40}
+
+.empty{text-align:center;padding:36px 20px;color:var(--ink-3)}
+.empty .ico{font-size:32px;color:var(--stone);margin:0 auto 10px;display:block}
+.empty h4{color:var(--navy);font-size:16px;margin-bottom:4px}
+
+.view{animation:viewIn .35s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
+
+/* Ilustracije soba (umjesto fotografija) */
+.room{position:relative;border-radius:14px;overflow:hidden;background:#EDE6DA;aspect-ratio:4/3}
+.room svg{width:100%;height:100%;display:block}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* ===== Aplikacija za vlasnike ===== */
+.shell{display:grid;grid-template-columns:264px 1fr;min-height:100dvh}
+.side{position:sticky;top:0;height:100dvh;background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px}
+.side .logo{padding:0 8px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;font-weight:700;color:var(--ink-2);transition:background-color .2s,color .2s}
+.nav button:hover{background:var(--bg)}
+.nav .ico{font-size:19px}
+.nav .is-on,.nav .is-on:hover{background:var(--navy);color:#fff}
+.nav .is-on .ico{color:#C9D6B0}
+.nav b{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--warn);color:#fff;font-size:11px;display:grid;place-items:center}
+.side__me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--bg)}
+.side__me b{display:block;font-size:14px}
+.side__me small{display:block;font-size:12px;color:var(--ink-3);font-weight:600}
+.mtop,.tabbar{display:none}
+.content{padding:36px clamp(20px,4vw,52px) 64px;max-width:1180px;width:100%}
+
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.pagehead p{font-weight:600;font-size:14px}
+.pagehead h1{font-size:clamp(30px,3.4vw,42px);line-height:1.08}
+.pagehead__act{display:flex;gap:10px;flex-wrap:wrap}
+.h2{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.h2 .link{font-size:13.5px}
+
+.ov{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+
+.live{padding:22px;overflow:hidden;position:relative}
+.live__h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.live h2{font-size:28px;line-height:1.1;margin:12px 0 14px}
+.who{display:flex;gap:12px;align-items:center}
+.who b{display:block;font-size:14.5px}
+.who small{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.who small .ico{color:var(--olive);font-size:13px}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 16px}
+.prog li{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.3}
+.prog li::before{content:&quot;&quot;;height:6px;border-radius:999px;background:#EEF1F3}
+.prog .ok{color:var(--olive-dk)}
+.prog .ok::before{background:var(--olive)}
+.prog .now{color:var(--blue)}
+.prog .now::before{background:linear-gradient(90deg,var(--blue) 45%,#EEF1F3 45%)}
+.live__foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.mini-shots{display:flex;gap:6px;align-items:center}
+.mini-shots .room{width:46px;border-radius:8px}
+.mini-shots small{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-left:6px}
+.guest{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.guest .ico{color:var(--olive-dk)}
+
+.rowlist{padding:6px 18px}
+.crow{display:flex;align-items:center;gap:14px;padding:14px 0;width:100%;text-align:left}
+.crow+.crow{border-top:1px solid var(--line)}
+button.crow:hover .crow__t b{color:var(--blue)}
+.date{width:50px;height:54px;border-radius:14px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+.date b{font-size:19px;font-weight:800}
+.date small{font-size:10.5px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+.date--today{background:var(--navy);color:#fff}
+.date--today small{color:#B9C79C}
+.crow__t{flex:1;min-width:0}
+.crow__t b{display:block;font-size:14.5px;transition:color .2s}
+.crow__t small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow__r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.crow .chev{color:var(--ink-3);font-size:18px}
+
+.rate-card{padding:20px;background:linear-gradient(160deg,#fff,#F6F8F1)}
+.rate-card h3{font-size:20px;line-height:1.2;margin:10px 0 4px}
+.rate-card p{font-size:13.5px;color:var(--ink-2)}
+.rate-card .btn{margin-top:14px}
+.apt-mini{display:flex;gap:12px;align-items:center;padding:14px 18px}
+.apt-mini+.apt-mini{border-top:1px solid var(--line)}
+.apt-mini .ic{width:42px;height:42px;border-radius:13px;background:var(--navy);color:#E9EEDD;display:grid;place-items:center;flex:none}
+.apt-mini .ic .ico{font-size:19px}
+.apt-mini b{display:block;font-size:14.5px}
+.apt-mini small{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.month{padding:20px;background:var(--navy);color:#DCE4E8;border:0;position:relative;overflow:hidden}
+.month::after{content:&quot;&quot;;position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(31,95,122,.7),transparent 70%)}
+.month>*{position:relative;z-index:1}
+.month small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B9C79C}
+.month strong{display:block;font-family:var(--serif);font-weight:500;font-size:40px;color:#fff;letter-spacing:-.03em;line-height:1.1;margin:6px 0}
+.month p{font-size:13.5px}
+.month .ph{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#E9EEDD}
+.month .btn{margin-top:16px;background:#fff;color:var(--navy)}
+
+/* Detalj čišćenja */
+.det{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}
+.det>div,.ov>*,.bill>*{min-width:0}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink-2);min-height:40px;margin-bottom:10px}
+.back .ico{font-size:20px}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:var(--sh-2);--p:50%;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cmp__img{position:absolute;inset:0}
+.cmp__img svg{width:100%;height:100%;display:block}
+.cmp__before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp__line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.2)}
+.cmp__line span{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--navy);box-shadow:var(--sh-2)}
+.cmp__line .ico{font-size:22px}
+.cmp__lbl{position:absolute;top:14px;padding:5px 11px;border-radius:999px;background:rgba(14,42,59,.75);color:#fff;font-size:12px;font-weight:700;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cmp__lbl--l{left:14px}
+.cmp__lbl--r{right:14px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp--only .cmp__before{clip-path:none}
+.rooms{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:none}
+.rooms::-webkit-scrollbar{display:none}
+.rooms button{flex:none;display:flex;flex-direction:column;gap:6px;width:104px;padding:6px;border-radius:14px;border:2px solid transparent;font-size:12px;font-weight:700;color:var(--ink-2);text-align:center;background:#fff;box-shadow:var(--sh-1)}
+.rooms button .room{border-radius:9px}
+.rooms .is-on{border-color:var(--navy);color:var(--navy)}
+.cmp-hint{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:12px}
+.info{padding:20px}
+.info+.info{margin-top:16px}
+.info h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.kv dt{color:var(--ink-3);font-weight:600}
+.kv dd{margin:0;font-weight:700;text-align:right}
+.checks li{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.checks .ico{color:var(--olive-dk);font-size:17px}
+.dmgnote{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--warn-lt);color:var(--warn-dk);font-size:13.5px;font-weight:600;line-height:1.45}
+.dmgnote .room{width:64px;flex:none;border-radius:10px}
+.starpick{display:flex;gap:6px;margin:4px 0 14px}
+.starpick button{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--bg);color:var(--stone);transition:color .15s,background-color .15s,transform .15s}
+.starpick button:hover{transform:translateY(-2px)}
+.starpick .ico{font-size:24px}
+.starpick .is-on{color:var(--olive);background:var(--olive-lt)}
+.starpick .is-on .ico{fill:currentColor}
+
+/* Apartmani */
+.apts{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.apt{padding:0;overflow:hidden}
+.apt__img{height:150px;position:relative;overflow:hidden}
+.apt__img>svg{width:100%;height:100%}
+.apt__img .tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.92)}
+.apt__b{padding:20px}
+.apt__b h2{font-size:24px;line-height:1.1}
+.apt__b>p{font-size:13.5px;color:var(--ink-3);font-weight:600;margin-top:4px}
+.apt__sec{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.apt__sec h4{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.cal{display:flex;align-items:center;gap:12px;padding:6px 0}
+.cal__logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.cal__logo--b{background:#E1EEF4;color:#1F5F7A}
+.cal__logo--a{background:#F7E4DC;color:#9A4A31}
+.cal b{display:block;font-size:14px}
+.cal small{display:block;font-size:12px;color:var(--ink-3);font-weight:600}
+.cal .btn,.cal .tag{margin-left:auto}
+.svc{display:flex;align-items:center;gap:12px;padding:6px 0}
+.svc>div{flex:1}
+.svc b{display:block;font-size:14px}
+.svc small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600}
+
+/* Obračun */
+.bill{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.tbl{width:100%;font-size:14px}
+.tbl th{text-align:left;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:14px 18px;border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 18px;border-bottom:1px solid var(--line);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right;white-space:nowrap}
+.tbl small{display:block;color:var(--ink-3);font-size:12px}
+.tbl-wrap{overflow-x:auto}
+.sum{padding:20px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.sum li b{color:var(--navy);text-align:right}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:14px;font-size:16px;color:var(--navy);font-weight:800;align-items:center}
+.pay{padding:20px;margin-top:16px}
+.pay h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.pay .kv dd{font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:13px}
+
+/* Mobitel */
+@media (max-width:1100px){.ov,.det,.bill{grid-template-columns:1fr}}
+@media (max-width:899px){
+  .shell{display:block}
+  .side{display:none}
+  .mtop{display:flex;position:sticky;top:0;z-index:20;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:rgba(246,243,238,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .mtop .logo b{font-size:19px}
+  .mtop .logo svg{width:28px;height:28px}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font-size:11.5px;font-weight:700;color:var(--ink-3);position:relative}
+  .tabbar .ico{font-size:22px}
+  .tabbar .is-on{color:var(--navy)}
+  .tabbar .is-on .ico{color:var(--olive-dk)}
+  .tabbar b{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font-size:10.5px;display:grid;place-items:center}
+  .content{padding:20px 18px 110px}
+  .pagehead{margin-bottom:20px}
+  .apts{grid-template-columns:1fr}
+  .toast{bottom:96px}
+}
+@media (max-width:480px){
+  .pagehead__act{width:100%}
+  .pagehead__act .btn{flex:1}
+  .prog{grid-template-columns:1fr 1fr;row-gap:14px}
+  .live{padding:18px}
+  .tbl th,.tbl td{padding:12px 12px}
+  .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+<svg width=&quot;0&quot; height=&quot;0&quot; style=&quot;position:absolute&quot; aria-hidden=&quot;true&quot;><defs>
+<symbol id=&quot;i-camera&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z&quot;/><circle cx=&quot;12&quot; cy=&quot;13&quot; r=&quot;3&quot;/></symbol>
+<symbol id=&quot;i-shield&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z&quot;/><path d=&quot;m9 12 2 2 4-4&quot;/></symbol>
+<symbol id=&quot;i-sync&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8&quot;/><path d=&quot;M21 3v5h-5&quot;/><path d=&quot;M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16&quot;/><path d=&quot;M8 16H3v5&quot;/></symbol>
+<symbol id=&quot;i-receipt&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z&quot;/><path d=&quot;M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8&quot;/><path d=&quot;M12 17.5v-11&quot;/></symbol>
+<symbol id=&quot;i-calendar-check&quot; viewBox=&quot;0 0 24 24&quot;><rect width=&quot;18&quot; height=&quot;18&quot; x=&quot;3&quot; y=&quot;4&quot; rx=&quot;2&quot;/><path d=&quot;M16 2v4&quot;/><path d=&quot;M8 2v4&quot;/><path d=&quot;M3 10h18&quot;/><path d=&quot;m9 16 2 2 4-4&quot;/></symbol>
+<symbol id=&quot;i-calendar&quot; viewBox=&quot;0 0 24 24&quot;><rect width=&quot;18&quot; height=&quot;18&quot; x=&quot;3&quot; y=&quot;4&quot; rx=&quot;2&quot;/><path d=&quot;M16 2v4&quot;/><path d=&quot;M8 2v4&quot;/><path d=&quot;M3 10h18&quot;/></symbol>
+<symbol id=&quot;i-star&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z&quot;/></symbol>
+<symbol id=&quot;i-buoy&quot; viewBox=&quot;0 0 24 24&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/><path d=&quot;m4.93 4.93 4.24 4.24&quot;/><path d=&quot;m14.83 9.17 4.24-4.24&quot;/><path d=&quot;m14.83 14.83 4.24 4.24&quot;/><path d=&quot;m9.17 14.83-4.24 4.24&quot;/><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4&quot;/></symbol>
+<symbol id=&quot;i-bed&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8&quot;/><path d=&quot;M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4&quot;/><path d=&quot;M12 4v6&quot;/><path d=&quot;M2 18h20&quot;/></symbol>
+<symbol id=&quot;i-package&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z&quot;/><path d=&quot;M12 22V12&quot;/><path d=&quot;m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7&quot;/><path d=&quot;m7.5 4.27 9 5.15&quot;/></symbol>
+<symbol id=&quot;i-pin&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0&quot;/><circle cx=&quot;12&quot; cy=&quot;10&quot; r=&quot;3&quot;/></symbol>
+<symbol id=&quot;i-pointer&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M14 4.1 12 6&quot;/><path d=&quot;m5.1 8-2.9-.8&quot;/><path d=&quot;m6 12-1.9 2&quot;/><path d=&quot;M7.2 2.2 8 5.1&quot;/><path d=&quot;M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z&quot;/></symbol>
+<symbol id=&quot;i-wallet&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1&quot;/><path d=&quot;M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4&quot;/></symbol>
+<symbol id=&quot;i-clock&quot; viewBox=&quot;0 0 24 24&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/><path d=&quot;M12 6v6l4 2&quot;/></symbol>
+<symbol id=&quot;i-award&quot; viewBox=&quot;0 0 24 24&quot;><circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;6&quot;/><path d=&quot;M15.477 12.89 17 22l-5-3-5 3 1.523-9.11&quot;/></symbol>
+<symbol id=&quot;i-alert&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3&quot;/><path d=&quot;M12 9v4&quot;/><path d=&quot;M12 17h.01&quot;/></symbol>
+<symbol id=&quot;i-check&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M20 6 9 17l-5-5&quot;/></symbol>
+<symbol id=&quot;i-plus&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12h14&quot;/><path d=&quot;M12 5v14&quot;/></symbol>
+<symbol id=&quot;i-menu&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M4 7h16&quot;/><path d=&quot;M4 12h16&quot;/><path d=&quot;M4 17h16&quot;/></symbol>
+<symbol id=&quot;i-x&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M18 6 6 18&quot;/><path d=&quot;m6 6 12 12&quot;/></symbol>
+<symbol id=&quot;i-arrow&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12h14&quot;/><path d=&quot;m12 5 7 7-7 7&quot;/></symbol>
+<symbol id=&quot;i-home&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8&quot;/><path d=&quot;M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z&quot;/></symbol>
+<symbol id=&quot;i-user&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2&quot;/><circle cx=&quot;12&quot; cy=&quot;7&quot; r=&quot;4&quot;/></symbol>
+<symbol id=&quot;i-users&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2&quot;/><circle cx=&quot;9&quot; cy=&quot;7&quot; r=&quot;4&quot;/><path d=&quot;M22 21v-2a4 4 0 0 0-3-3.87&quot;/><path d=&quot;M16 3.13a4 4 0 0 1 0 7.75&quot;/></symbol>
+<symbol id=&quot;i-briefcase&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16&quot;/><rect width=&quot;20&quot; height=&quot;14&quot; x=&quot;2&quot; y=&quot;6&quot; rx=&quot;2&quot;/></symbol>
+<symbol id=&quot;i-key&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z&quot;/><circle cx=&quot;16.5&quot; cy=&quot;7.5&quot; r=&quot;.5&quot;/></symbol>
+<symbol id=&quot;i-message&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M7.9 20A9 9 0 1 0 4 16.1L2 22Z&quot;/></symbol>
+<symbol id=&quot;i-file&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z&quot;/><path d=&quot;M14 2v4a2 2 0 0 0 2 2h4&quot;/><path d=&quot;M16 13H8&quot;/><path d=&quot;M16 17H8&quot;/><path d=&quot;M10 9H8&quot;/></symbol>
+<symbol id=&quot;i-grid&quot; viewBox=&quot;0 0 24 24&quot;><rect width=&quot;7&quot; height=&quot;9&quot; x=&quot;3&quot; y=&quot;3&quot; rx=&quot;1&quot;/><rect width=&quot;7&quot; height=&quot;5&quot; x=&quot;14&quot; y=&quot;3&quot; rx=&quot;1&quot;/><rect width=&quot;7&quot; height=&quot;9&quot; x=&quot;14&quot; y=&quot;12&quot; rx=&quot;1&quot;/><rect width=&quot;7&quot; height=&quot;5&quot; x=&quot;3&quot; y=&quot;16&quot; rx=&quot;1&quot;/></symbol>
+<symbol id=&quot;i-bell&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M10.268 21a2 2 0 0 0 3.464 0&quot;/><path d=&quot;M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326&quot;/></symbol>
+<symbol id=&quot;i-search&quot; viewBox=&quot;0 0 24 24&quot;><circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;8&quot;/><path d=&quot;m21 21-4.3-4.3&quot;/></symbol>
+<symbol id=&quot;i-mail&quot; viewBox=&quot;0 0 24 24&quot;><rect width=&quot;20&quot; height=&quot;16&quot; x=&quot;2&quot; y=&quot;4&quot; rx=&quot;2&quot;/><path d=&quot;m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7&quot;/></symbol>
+<symbol id=&quot;i-image&quot; viewBox=&quot;0 0 24 24&quot;><rect width=&quot;18&quot; height=&quot;18&quot; x=&quot;3&quot; y=&quot;3&quot; rx=&quot;2&quot;/><circle cx=&quot;9&quot; cy=&quot;9&quot; r=&quot;2&quot;/><path d=&quot;m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21&quot;/></symbol>
+<symbol id=&quot;i-chevron-left&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;m15 18-6-6 6-6&quot;/></symbol>
+<symbol id=&quot;i-sparkle&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z&quot;/></symbol>
+<symbol id=&quot;logo-mark&quot; viewBox=&quot;0 0 32 32&quot;><rect width=&quot;32&quot; height=&quot;32&quot; rx=&quot;9&quot; fill=&quot;#0E2A3B&quot; stroke=&quot;none&quot;/><path d=&quot;M16 6.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z&quot; fill=&quot;#FBF9F6&quot; stroke=&quot;none&quot;/><path d=&quot;M8 25.2c2.7-1.6 5.3-1.6 8 0s5.3 1.6 8 0&quot; stroke=&quot;#8A9A6B&quot; stroke-width=&quot;1.8&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/></symbol>
+<symbol id=&quot;i-chevron-right&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;m9 18 6-6-6-6&quot;/></symbol>
+<symbol id=&quot;i-chevron-down&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;m6 9 6 6 6-6&quot;/></symbol>
+<symbol id=&quot;i-logout&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;m16 17 5-5-5-5&quot;/><path d=&quot;M21 12H9&quot;/><path d=&quot;M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4&quot;/></symbol>
+<symbol id=&quot;i-download&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M12 15V3&quot;/><path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/><path d=&quot;m7 10 5 5 5-5&quot;/></symbol>
+<symbol id=&quot;i-phone&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384&quot;/></symbol>
+<symbol id=&quot;i-lock&quot; viewBox=&quot;0 0 24 24&quot;><rect width=&quot;18&quot; height=&quot;11&quot; x=&quot;3&quot; y=&quot;11&quot; rx=&quot;2&quot;/><path d=&quot;M7 11V7a5 5 0 0 1 10 0v4&quot;/></symbol>
+<symbol id=&quot;i-send&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z&quot;/><path d=&quot;m21.854 2.147-10.94 10.939&quot;/></symbol>
+<symbol id=&quot;i-trend&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M16 7h6v6&quot;/><path d=&quot;m22 7-8.5 8.5-5-5L2 17&quot;/></symbol>
+<symbol id=&quot;i-user-plus&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2&quot;/><circle cx=&quot;9&quot; cy=&quot;7&quot; r=&quot;4&quot;/><path d=&quot;M19 8v6&quot;/><path d=&quot;M22 11h-6&quot;/></symbol>
+<symbol id=&quot;i-link&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71&quot;/><path d=&quot;M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71&quot;/></symbol>
+<symbol id=&quot;i-clipboard&quot; viewBox=&quot;0 0 24 24&quot;><rect width=&quot;8&quot; height=&quot;4&quot; x=&quot;8&quot; y=&quot;2&quot; rx=&quot;1&quot;/><path d=&quot;M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2&quot;/><path d=&quot;m9 14 2 2 4-4&quot;/></symbol>
+<symbol id=&quot;i-circle-check&quot; viewBox=&quot;0 0 24 24&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/><path d=&quot;m9 12 2 2 4-4&quot;/></symbol>
+<symbol id=&quot;i-info&quot; viewBox=&quot;0 0 24 24&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/><path d=&quot;M12 16v-4&quot;/><path d=&quot;M12 8h.01&quot;/></symbol>
+<symbol id=&quot;i-move&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;m18 8 4 4-4 4&quot;/><path d=&quot;M2 12h20&quot;/><path d=&quot;m6 8-4 4 4 4&quot;/></symbol>
+<symbol id=&quot;i-graduation&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z&quot;/><path d=&quot;M22 10v6&quot;/><path d=&quot;M6 12.5V16a6 3 0 0 0 12 0v-3.5&quot;/></symbol>
+<symbol id=&quot;i-calendar-plus&quot; viewBox=&quot;0 0 24 24&quot;><rect width=&quot;18&quot; height=&quot;18&quot; x=&quot;3&quot; y=&quot;4&quot; rx=&quot;2&quot;/><path d=&quot;M16 2v4&quot;/><path d=&quot;M8 2v4&quot;/><path d=&quot;M3 10h18&quot;/><path d=&quot;M12 14v4&quot;/><path d=&quot;M10 16h4&quot;/></symbol>
+<symbol id=&quot;i-euro&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M4 10h12&quot;/><path d=&quot;M4 14h9&quot;/><path d=&quot;M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2&quot;/></symbol>
+</defs></svg>
+
+
+<div class=&quot;shell&quot;>
+  <aside class=&quot;side&quot;>
+    <a class=&quot;logo&quot; href=&quot;#pregled&quot;><svg aria-hidden=&quot;true&quot;><use href=&quot;#logo-mark&quot;/></svg><b>čisto<span>.app</span></b></a>
+    <nav class=&quot;nav&quot; aria-label=&quot;Izbornik&quot;>
+      <button data-go=&quot;pregled&quot;><svg class=&quot;ico&quot;><use href=&quot;#i-home&quot;/></svg>Pregled</button>
+      <button data-go=&quot;ciscenja&quot;><svg class=&quot;ico&quot;><use href=&quot;#i-calendar-check&quot;/></svg>Čišćenja<b class=&quot;rbadge&quot;></b></button>
+      <button data-go=&quot;apartmani&quot;><svg class=&quot;ico&quot;><use href=&quot;#i-key&quot;/></svg>Apartmani</button>
+      <button data-go=&quot;obracun&quot;><svg class=&quot;ico&quot;><use href=&quot;#i-receipt&quot;/></svg>Obračun</button>
+    </nav>
+    <span class=&quot;proto&quot; style=&quot;align-self:flex-start;margin-left:8px&quot;>Prototip · izmišljeni podaci</span>
+    <div class=&quot;side__me&quot;><span class=&quot;av av--3&quot;>TB</span><div><b>Tomislav Barić</b><small>Vlasnik · 2 apartmana</small></div></div>
+  </aside>
+
+  <div>
+    <header class=&quot;mtop&quot;>
+      <a class=&quot;logo&quot; href=&quot;#pregled&quot;><svg aria-hidden=&quot;true&quot;><use href=&quot;#logo-mark&quot;/></svg><b>čisto<span>.app</span></b></a>
+      <span class=&quot;av av--3&quot;>TB</span>
+    </header>
+    <main class=&quot;content&quot; id=&quot;app&quot;></main>
+  </div>
+
+  <nav class=&quot;tabbar&quot; aria-label=&quot;Izbornik&quot;>
+    <button data-go=&quot;pregled&quot;><svg class=&quot;ico&quot;><use href=&quot;#i-home&quot;/></svg>Pregled</button>
+    <button data-go=&quot;ciscenja&quot;><svg class=&quot;ico&quot;><use href=&quot;#i-calendar-check&quot;/></svg>Čišćenja<b class=&quot;rbadge&quot;></b></button>
+    <button data-go=&quot;apartmani&quot;><svg class=&quot;ico&quot;><use href=&quot;#i-key&quot;/></svg>Apartmani</button>
+    <button data-go=&quot;obracun&quot;><svg class=&quot;ico&quot;><use href=&quot;#i-receipt&quot;/></svg>Obračun</button>
+  </nav>
+</div>
+<div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;></div>
+
+<script>
+/* ===== čisto.app · zajedničke pomoćne funkcije prototipa ===== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const icon = (n, cls = '') => `<svg class=&quot;ico ${cls}&quot; aria-hidden=&quot;true&quot;><use href=&quot;#i-${n}&quot;/></svg>`;
+const DANI = ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub'];
+const DANI_PUNO = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota'];
+const MJ = ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'];
+const toDate = (d, t = '00:00') => { const [y, m, dd] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number); return new Date(y, m - 1, dd, h, mi); };
+const kratko = d => { const x = toDate(d); return `${DANI[x.getDay()]} ${x.getDate()}.${x.getMonth() + 1}.`; };
+const dugo = d => { const x = toDate(d); return `${DANI_PUNO[x.getDay()]}, ${x.getDate()}. ${MJ[x.getMonth()]}`; };
+const eur = n => `${n.toLocaleString('hr-HR')} €`;
+const zarez = n => String(n).replace('.', ',');
+const PH = t => `<span class=&quot;ph&quot;>[${t}]</span>`;
+
+function stars(n, size = '') {
+  let s = '<span class=&quot;stars&quot;>';
+  for (let i = 1; i <= 5; i++) s += `<svg class=&quot;ico ${i <= Math.round(n) ? 'ico--fill' : ''} ${size}&quot; aria-hidden=&quot;true&quot;><use href=&quot;#i-star&quot;/></svg>`;
+  return s + '</span>';
+}
+
+let toastTimer;
+function toast(msg, ic = 'check') {
+  const t = $('#toast');
+  t.innerHTML = icon(ic) + `<span>${msg}</span>`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+let lastFocus = null;
+function openModal(html, wide = false) {
+  closeModal();
+  lastFocus = document.activeElement;
+  const m = document.createElement('div');
+  m.className = 'modal';
+  m.innerHTML = `<div class=&quot;sheet ${wide ? 'sheet--wide' : ''}&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;>${html}</div>`;
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal(); });
+  document.body.appendChild(m);
+  const f = m.querySelector('input, textarea, select, button:not(.x)');
+  if (f &amp;&amp; matchMedia('(min-width: 601px)').matches) f.focus();
+  return m.querySelector('.sheet');
+}
+function closeModal() {
+  const m = $('.modal');
+  if (m) { m.remove(); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+const sheetHead = (title, sub = '') => `<div class=&quot;sheet__head&quot;><div><h3>${title}</h3>${sub ? `<p class=&quot;muted&quot;>${sub}</p>` : ''}</div><button class=&quot;x&quot; data-close aria-label=&quot;Zatvori&quot;>${icon('x')}</button></div>`;
+
+/* Stilizirane ilustracije soba umjesto fotografija (prije = neuredno, poslije = uredno) */
+function roomSVG(kind, messy) {
+  const wall = { boravak: '#EFE8DD', kuhinja: '#E9EEEF', kupaonica: '#E3ECEF', spavaca: '#F1EAE0' }[kind];
+  const floor = kind === 'kupaonica' ? '#CFD9DE' : '#D9CBB6';
+  let s = `<svg viewBox=&quot;0 0 160 120&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot; preserveAspectRatio=&quot;xMidYMid slice&quot;><rect width=&quot;160&quot; height=&quot;120&quot; fill=&quot;${wall}&quot;/><rect y=&quot;86&quot; width=&quot;160&quot; height=&quot;34&quot; fill=&quot;${floor}&quot;/><path d=&quot;M0 86h160&quot; stroke=&quot;rgba(14,42,59,.12)&quot;/>`;
+  if (kind === 'boravak') {
+    s += `<rect x=&quot;98&quot; y=&quot;16&quot; width=&quot;44&quot; height=&quot;36&quot; rx=&quot;3&quot; fill=&quot;#CFE0E8&quot; stroke=&quot;#fff&quot; stroke-width=&quot;3&quot;/><path d=&quot;M120 16v36&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/><path d=&quot;M100 42c6-3 12 3 18 0s12-3 22 0&quot; stroke=&quot;#9DB8C4&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/>`;
+    s += `<ellipse cx=&quot;62&quot; cy=&quot;104&quot; rx=&quot;52&quot; ry=&quot;9&quot; fill=&quot;#C9B9A1&quot;/>`;
+    s += `<rect x=&quot;14&quot; y=&quot;48&quot; width=&quot;60&quot; height=&quot;20&quot; rx=&quot;7&quot; fill=&quot;#2A6E8A&quot;/><rect x=&quot;12&quot; y=&quot;60&quot; width=&quot;64&quot; height=&quot;26&quot; rx=&quot;8&quot; fill=&quot;#1F5F7A&quot;/><rect x=&quot;8&quot; y=&quot;62&quot; width=&quot;10&quot; height=&quot;24&quot; rx=&quot;4&quot; fill=&quot;#1A5068&quot;/><rect x=&quot;70&quot; y=&quot;62&quot; width=&quot;10&quot; height=&quot;24&quot; rx=&quot;4&quot; fill=&quot;#1A5068&quot;/>`;
+    s += messy
+      ? `<rect x=&quot;20&quot; y=&quot;50&quot; width=&quot;16&quot; height=&quot;12&quot; rx=&quot;3&quot; fill=&quot;#E7EBDD&quot; transform=&quot;rotate(-24 28 56)&quot;/><rect x=&quot;60&quot; y=&quot;78&quot; width=&quot;16&quot; height=&quot;12&quot; rx=&quot;3&quot; fill=&quot;#F3ECE2&quot; transform=&quot;rotate(30 68 84)&quot;/>`
+      : `<rect x=&quot;22&quot; y=&quot;52&quot; width=&quot;16&quot; height=&quot;12&quot; rx=&quot;3&quot; fill=&quot;#E7EBDD&quot;/><rect x=&quot;50&quot; y=&quot;52&quot; width=&quot;16&quot; height=&quot;12&quot; rx=&quot;3&quot; fill=&quot;#F3ECE2&quot;/>`;
+    s += `<rect x=&quot;94&quot; y=&quot;80&quot; width=&quot;40&quot; height=&quot;5&quot; rx=&quot;2&quot; fill=&quot;#8A6A43&quot;/><rect x=&quot;98&quot; y=&quot;85&quot; width=&quot;3&quot; height=&quot;12&quot; fill=&quot;#8A6A43&quot;/><rect x=&quot;127&quot; y=&quot;85&quot; width=&quot;3&quot; height=&quot;12&quot; fill=&quot;#8A6A43&quot;/>`;
+    s += `<rect x=&quot;143&quot; y=&quot;72&quot; width=&quot;10&quot; height=&quot;14&quot; rx=&quot;2&quot; fill=&quot;#C9B9A1&quot;/><path d=&quot;M148 72c-6-8-4-16 0-20 4 4 6 12 0 20zM148 72c-10-4-12-10-10-14 6 0 10 6 10 14zM148 72c10-4 12-10 10-14-6 0-10 6-10 14z&quot; fill=&quot;#8A9A6B&quot;/>`;
+    s += messy
+      ? `<rect x=&quot;100&quot; y=&quot;72&quot; width=&quot;7&quot; height=&quot;8&quot; rx=&quot;1&quot; fill=&quot;#fff&quot; stroke=&quot;#9AA6AD&quot;/><rect x=&quot;112&quot; y=&quot;73&quot; width=&quot;6&quot; height=&quot;7&quot; rx=&quot;1&quot; fill=&quot;#fff&quot; stroke=&quot;#9AA6AD&quot;/><rect x=&quot;122&quot; y=&quot;70&quot; width=&quot;4&quot; height=&quot;10&quot; rx=&quot;1&quot; fill=&quot;#5F6E45&quot;/><path d=&quot;M26 98c10-7 26-3 32 3s-20 8-32 4-6-5 0-7z&quot; fill=&quot;#B8C29F&quot;/><g fill=&quot;#8A6A43&quot;><circle cx=&quot;40&quot; cy=&quot;110&quot; r=&quot;1.2&quot;/><circle cx=&quot;46&quot; cy=&quot;112&quot; r=&quot;1&quot;/><circle cx=&quot;90&quot; cy=&quot;108&quot; r=&quot;1.2&quot;/><circle cx=&quot;84&quot; cy=&quot;113&quot; r=&quot;1&quot;/></g><rect x=&quot;108&quot; y=&quot;102&quot; width=&quot;12&quot; height=&quot;4&quot; rx=&quot;2&quot; fill=&quot;#3F5563&quot; transform=&quot;rotate(-15 114 104)&quot;/>`
+      : `<rect x=&quot;110&quot; y=&quot;70&quot; width=&quot;6&quot; height=&quot;10&quot; rx=&quot;2&quot; fill=&quot;#8A9A6B&quot;/><path d=&quot;M113 70c-2-5 0-8 0-8s2 3 0 8&quot; stroke=&quot;#5F6E45&quot; fill=&quot;none&quot;/>`;
+  } else if (kind === 'kuhinja') {
+    s += `<rect x=&quot;10&quot; y=&quot;14&quot; width=&quot;84&quot; height=&quot;26&quot; rx=&quot;2&quot; fill=&quot;#fff&quot; stroke=&quot;#D9CBB6&quot;/><path d=&quot;M38 14v26M66 14v26&quot; stroke=&quot;#D9CBB6&quot;/><rect x=&quot;106&quot; y=&quot;14&quot; width=&quot;42&quot; height=&quot;32&quot; rx=&quot;3&quot; fill=&quot;#CFE0E8&quot; stroke=&quot;#fff&quot; stroke-width=&quot;3&quot;/>`;
+    s += `<rect x=&quot;10&quot; y=&quot;66&quot; width=&quot;124&quot; height=&quot;20&quot; fill=&quot;#fff&quot; stroke=&quot;#D9CBB6&quot;/><path d=&quot;M41 66v20M72 66v20M103 66v20&quot; stroke=&quot;#D9CBB6&quot;/><rect x=&quot;8&quot; y=&quot;62&quot; width=&quot;128&quot; height=&quot;5&quot; rx=&quot;1&quot; fill=&quot;#8A6A43&quot;/>`;
+    s += `<rect x=&quot;40&quot; y=&quot;59&quot; width=&quot;24&quot; height=&quot;4&quot; rx=&quot;2&quot; fill=&quot;#B4BEC5&quot;/><path d=&quot;M52 59v-9h7&quot; stroke=&quot;#8D9AA2&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/>`;
+    s += messy
+      ? `<g fill=&quot;#fff&quot; stroke=&quot;#9AA6AD&quot;><ellipse cx=&quot;78&quot; cy=&quot;60&quot; rx=&quot;9&quot; ry=&quot;2.5&quot;/><ellipse cx=&quot;78&quot; cy=&quot;57&quot; rx=&quot;9&quot; ry=&quot;2.5&quot;/><ellipse cx=&quot;78&quot; cy=&quot;54&quot; rx=&quot;9&quot; ry=&quot;2.5&quot;/></g><rect x=&quot;94&quot; y=&quot;50&quot; width=&quot;16&quot; height=&quot;12&quot; rx=&quot;2&quot; fill=&quot;#5F6E45&quot;/><rect x=&quot;18&quot; y=&quot;54&quot; width=&quot;5&quot; height=&quot;8&quot; rx=&quot;1&quot; fill=&quot;#fff&quot; stroke=&quot;#9AA6AD&quot;/><rect x=&quot;26&quot; y=&quot;55&quot; width=&quot;5&quot; height=&quot;7&quot; rx=&quot;1&quot; fill=&quot;#fff&quot; stroke=&quot;#9AA6AD&quot;/><ellipse cx=&quot;60&quot; cy=&quot;102&quot; rx=&quot;12&quot; ry=&quot;3&quot; fill=&quot;rgba(138,106,67,.35)&quot;/><ellipse cx=&quot;100&quot; cy=&quot;110&quot; rx=&quot;7&quot; ry=&quot;2&quot; fill=&quot;rgba(138,106,67,.3)&quot;/><path d=&quot;M138 86c-4-12 2-18 8-18s12 6 8 18z&quot; fill=&quot;#3F5563&quot;/>`
+      : `<path d=&quot;M82 60a9 4 0 0 0 18 0z&quot; fill=&quot;#fff&quot; stroke=&quot;#D9CBB6&quot;/><circle cx=&quot;87&quot; cy=&quot;57&quot; r=&quot;3&quot; fill=&quot;#C0664A&quot;/><circle cx=&quot;93&quot; cy=&quot;57&quot; r=&quot;3&quot; fill=&quot;#E0B44C&quot;/><circle cx=&quot;90&quot; cy=&quot;55&quot; r=&quot;3&quot; fill=&quot;#8A9A6B&quot;/>`;
+  } else if (kind === 'kupaonica') {
+    s += `<g stroke=&quot;rgba(14,42,59,.07)&quot;><path d=&quot;M0 30h160M0 58h160M28 0v86M56 0v86M84 0v86M112 0v86&quot;/></g>`;
+    s += `<rect x=&quot;102&quot; y=&quot;10&quot; width=&quot;48&quot; height=&quot;76&quot; fill=&quot;rgba(207,224,232,.65)&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/><path d=&quot;M126 14v8m-6 0h12&quot; stroke=&quot;#8D9AA2&quot; stroke-width=&quot;2&quot;/>`;
+    s += `<rect x=&quot;28&quot; y=&quot;14&quot; width=&quot;34&quot; height=&quot;32&quot; rx=&quot;15&quot; fill=&quot;#EEF4F6&quot; stroke=&quot;#B4BEC5&quot;/><rect x=&quot;24&quot; y=&quot;54&quot; width=&quot;42&quot; height=&quot;8&quot; rx=&quot;3&quot; fill=&quot;#fff&quot; stroke=&quot;#B4BEC5&quot;/><rect x=&quot;29&quot; y=&quot;62&quot; width=&quot;32&quot; height=&quot;24&quot; fill=&quot;#D9CBB6&quot;/><path d=&quot;M45 54v-5h5&quot; stroke=&quot;#8D9AA2&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/>`;
+    s += `<path d=&quot;M72 38h20&quot; stroke=&quot;#8D9AA2&quot; stroke-width=&quot;2&quot;/>`;
+    s += messy
+      ? `<ellipse cx=&quot;38&quot; cy=&quot;26&quot; rx=&quot;5&quot; ry=&quot;3&quot; fill=&quot;rgba(107,124,134,.3)&quot;/><ellipse cx=&quot;52&quot; cy=&quot;34&quot; rx=&quot;4&quot; ry=&quot;2&quot; fill=&quot;rgba(107,124,134,.25)&quot;/><path d=&quot;M58 102c8-7 22-5 26 2s-16 7-26-2z&quot; fill=&quot;#E7EBDD&quot; stroke=&quot;#B8C29F&quot;/><rect x=&quot;66&quot; y=&quot;49&quot; width=&quot;5&quot; height=&quot;9&quot; rx=&quot;1&quot; fill=&quot;#8A9A6B&quot; transform=&quot;rotate(70 68 54)&quot;/><g fill=&quot;rgba(138,106,67,.3)&quot;><circle cx=&quot;118&quot; cy=&quot;80&quot; r=&quot;3&quot;/><circle cx=&quot;130&quot; cy=&quot;76&quot; r=&quot;2&quot;/><circle cx=&quot;112&quot; cy=&quot;70&quot; r=&quot;2&quot;/></g>`
+      : `<rect x=&quot;74&quot; y=&quot;38&quot; width=&quot;16&quot; height=&quot;24&quot; rx=&quot;2&quot; fill=&quot;#E7EBDD&quot;/><rect x=&quot;74&quot; y=&quot;56&quot; width=&quot;16&quot; height=&quot;3&quot; fill=&quot;#B8C29F&quot;/><rect x=&quot;30&quot; y=&quot;47&quot; width=&quot;5&quot; height=&quot;7&quot; rx=&quot;1&quot; fill=&quot;#8A9A6B&quot;/><rect x=&quot;37&quot; y=&quot;48&quot; width=&quot;4&quot; height=&quot;6&quot; rx=&quot;1&quot; fill=&quot;#fff&quot; stroke=&quot;#B4BEC5&quot;/>`;
+  } else {
+    s += `<rect x=&quot;62&quot; y=&quot;12&quot; width=&quot;36&quot; height=&quot;22&quot; rx=&quot;2&quot; fill=&quot;#fff&quot; stroke=&quot;#D9CBB6&quot;/><path d=&quot;M66 28l8-7 6 5 6-6 8 8&quot; stroke=&quot;#8A9A6B&quot; fill=&quot;none&quot; stroke-width=&quot;1.5&quot;/>`;
+    s += `<rect x=&quot;30&quot; y=&quot;38&quot; width=&quot;96&quot; height=&quot;30&quot; rx=&quot;6&quot; fill=&quot;#8A6A43&quot;/><rect x=&quot;24&quot; y=&quot;64&quot; width=&quot;108&quot; height=&quot;22&quot; rx=&quot;5&quot; fill=&quot;#fff&quot; stroke=&quot;#D9CBB6&quot;/>`;
+    s += `<rect x=&quot;134&quot; y=&quot;66&quot; width=&quot;20&quot; height=&quot;20&quot; rx=&quot;2&quot; fill=&quot;#C9B9A1&quot;/><path d=&quot;M140 66v-8h8v8&quot; fill=&quot;none&quot; stroke=&quot;#8A6A43&quot; stroke-width=&quot;1.5&quot;/><path d=&quot;M138 58l6-10 6 10z&quot; fill=&quot;#E9DFC9&quot;/>`;
+    s += messy
+      ? `<rect x=&quot;40&quot; y=&quot;52&quot; width=&quot;34&quot; height=&quot;12&quot; rx=&quot;5&quot; fill=&quot;#fff&quot; stroke=&quot;#D9CBB6&quot; transform=&quot;rotate(-10 57 58)&quot;/><path d=&quot;M24 72c14-10 26 6 40-3s24 9 36-2 18 7 32 1v18H24z&quot; fill=&quot;#B8C29F&quot;/><rect x=&quot;110&quot; y=&quot;96&quot; width=&quot;28&quot; height=&quot;10&quot; rx=&quot;5&quot; fill=&quot;#fff&quot; stroke=&quot;#D9CBB6&quot; transform=&quot;rotate(12 124 101)&quot;/><path d=&quot;M10 108c6-7 14-7 20 0l-4 6H14z&quot; fill=&quot;#1F5F7A&quot;/><path d=&quot;M40 112c4-4 12-4 16 0&quot; stroke=&quot;#C0664A&quot; stroke-width=&quot;3&quot; fill=&quot;none&quot;/>`
+      : `<rect x=&quot;34&quot; y=&quot;54&quot; width=&quot;36&quot; height=&quot;12&quot; rx=&quot;5&quot; fill=&quot;#fff&quot; stroke=&quot;#D9CBB6&quot;/><rect x=&quot;84&quot; y=&quot;54&quot; width=&quot;36&quot; height=&quot;12&quot; rx=&quot;5&quot; fill=&quot;#fff&quot; stroke=&quot;#D9CBB6&quot;/><rect x=&quot;24&quot; y=&quot;68&quot; width=&quot;108&quot; height=&quot;18&quot; rx=&quot;5&quot; fill=&quot;#E7EBDD&quot;/><path d=&quot;M24 74h108&quot; stroke=&quot;#B8C29F&quot;/>`;
+  }
+  return s + '</svg>';
+}
+const SOBE = [['boravak', 'Dnevni boravak'], ['kuhinja', 'Kuhinja'], ['kupaonica', 'Kupaonica'], ['spavaca', 'Spavaća soba']];
+
+
+/* ===== Podaci (izmišljeni) ===== */
+const DANAS = '2027-07-09';
+const CIJENA = 60;
+const APT = {
+  varos: { name: 'Studio Varoš', kv: 'Varoš', m2: 30, type: 'studio', ulaz: 'Pametna brava', room: 'boravak', cal: { Booking: 'prije 4 min', Airbnb: null }, post: true, potr: true },
+  bacvice: { name: 'Apartman Bačvice', kv: 'Bačvice', m2: 42, type: '1 spavaća soba', ulaz: 'Sef za ključeve', room: 'spavaca', cal: { Booking: 'prije 4 min', Airbnb: 'prije 6 min' }, post: true, potr: false }
+};
+const CL = { AP: { name: 'Ana P.', q: 4.9, r: 98, c: 2 }, LB: { name: 'Lucija B.', q: 4.8, r: 96, c: 1 }, MK: { name: 'Marija K.', q: 4.7, r: 100, c: 3 } };
+const S = {
+  view: 'pregled', sel: null, room: 0, tab: 'nadolazeca', month: 'srpanj', pick: 0,
+  list: [
+    { id: 'c1', apt: 'varos', d: '2027-07-09', from: '10:00', to: '13:00', cl: 'AP', src: 'Booking', st: 'live', inAt: '10:04', guest: '15:00', extras: ['Posteljina', 'Potrošni materijal'] },
+    { id: 'c2', apt: 'bacvice', d: '2027-07-10', from: '11:00', to: '14:00', cl: 'LB', src: 'Airbnb', st: 'plan', guest: '16:00', extras: ['Posteljina'] },
+    { id: 'c3', apt: 'varos', d: '2027-07-12', from: '10:00', to: '13:00', cl: 'MK', src: 'Booking', st: 'plan', guest: '15:00', extras: ['Posteljina'] },
+    { id: 'c4', apt: 'bacvice', d: '2027-07-14', from: '10:00', to: '13:00', cl: null, src: 'Ručno', st: 'plan', extras: [] },
+    { id: 'c5', apt: 'bacvice', d: '2027-07-07', from: '10:00', to: '13:00', cl: 'LB', src: 'Airbnb', st: 'done', inAt: '10:02', outAt: '12:38', rating: null, extras: ['Posteljina'] },
+    { id: 'c6', apt: 'varos', d: '2027-07-05', from: '11:00', to: '13:30', cl: 'AP', src: 'Booking', st: 'done', inAt: '11:01', outAt: '13:12', rating: 5, comment: 'Sve besprijekorno, hvala!', damage: { room: 'boravak', text: 'Napuknuta čaša na stoliću. Zatečeno pri ulasku.' }, extras: ['Posteljina', 'Potrošni materijal'] },
+    { id: 'c7', apt: 'bacvice', d: '2027-07-03', from: '10:00', to: '12:30', cl: 'MK', src: 'Airbnb', st: 'done', inAt: '10:00', outAt: '12:21', rating: 5, extras: ['Posteljina'] },
+    { id: 'c8', apt: 'varos', d: '2027-07-01', from: '10:00', to: '12:00', cl: 'AP', src: 'Booking', st: 'done', inAt: '09:58', outAt: '11:47', rating: 4, extras: ['Posteljina'] }
+  ]
+};
+const ZAD = ['Kupaonica i WC', 'Kuhinja i posuđe', 'Promijenjena posteljina', 'Podovi i terasa', 'Nadopuna potrošnog materijala'];
+const dayLabel = d => { const n = Math.round((toDate(d) - toDate(DANAS)) / 864e5); return n === 0 ? 'Danas' : n === 1 ? 'Sutra' : n === -1 ? 'Jučer' : kratko(d); };
+const by = (a, b) => (a.d + a.from).localeCompare(b.d + b.from);
+const upcoming = () => S.list.filter(c => c.st !== 'done').sort(by);
+const finished = () => S.list.filter(c => c.st === 'done').sort((a, b) => by(b, a));
+const toRate = () => finished().filter(c => !c.rating);
+const MJ_KR = ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
+
+function dateBox(d) { const x = toDate(d); return `<span class=&quot;date ${d === DANAS ? 'date--today' : ''}&quot;><b>${x.getDate()}</b><small>${MJ_KR[x.getMonth()]}</small></span>`; }
+function srcTag(s) { return `<span class=&quot;tag ${s === 'Booking' ? 'tag--live' : s === 'Airbnb' ? 'tag--warn' : 'tag--sand'}&quot;>${s === 'Ručno' ? icon('calendar-plus') : icon('sync')}${s}</span>`; }
+function stTag(c) {
+  if (c.st === 'live') return `<span class=&quot;tag tag--live&quot;><span class=&quot;dot dot--live&quot;></span>U tijeku</span>`;
+  if (c.st === 'done') return c.rating ? `<span class=&quot;tag tag--ok&quot;>${icon('star', 'ico--fill')}${c.rating}/5</span>` : `<span class=&quot;tag tag--solid&quot;>Ocijenite</span>`;
+  return c.cl ? `<span class=&quot;tag&quot;>Zakazano</span>` : `<span class=&quot;tag tag--sand&quot;>Dodjeljujemo čistačicu</span>`;
+}
+function crow(c) {
+  const a = APT[c.apt];
+  const sub = `${dayLabel(c.d)} · ${c.from} – ${c.to} · ${c.cl ? CL[c.cl].name : 'čistačica uskoro'}`;
+  return `<button class=&quot;crow&quot; data-open=&quot;${c.id}&quot;>${dateBox(c.d)}<span class=&quot;crow__t&quot;><b>${a.name}</b><small>${sub}</small></span><span class=&quot;crow__r&quot;>${stTag(c)}<span class=&quot;hide-s&quot;>${srcTag(c.src)}</span></span>${icon('chevron-right', 'chev')}</button>`;
+}
+
+const V = {};
+
+V.pregled = () => {
+  const live = S.list.find(c => c.st === 'live');
+  const next = upcoming().filter(c => c.st !== 'live').slice(0, 3);
+  const r = toRate()[0];
+  const done = S.list.filter(c => c.d.startsWith('2027-07') &amp;&amp; c.st !== 'plan');
+  return `<section class=&quot;view&quot;>
+  <div class=&quot;pagehead&quot;><div><p class=&quot;muted&quot;>${dugo(DANAS)[0].toUpperCase() + dugo(DANAS).slice(1)} 2027.</p><h1 class=&quot;serif&quot;>Dobro jutro, Tomislave</h1></div>
+    <div class=&quot;pagehead__act&quot;><button class=&quot;btn btn--primary&quot; data-add>${icon('calendar-plus')}Dodaj čišćenje</button></div></div>
+  <div class=&quot;ov&quot;>
+    <div class=&quot;col&quot;>
+      ${live ? `<div><h2 class=&quot;h2&quot;>Danas</h2><article class=&quot;card live&quot;>
+        <div class=&quot;live__h&quot;><span class=&quot;tag tag--live&quot;><span class=&quot;dot dot--live&quot;></span>Čišćenje u tijeku</span><span class=&quot;muted small&quot; style=&quot;font-weight:600&quot;>${live.from} – ${live.to}</span></div>
+        <h2 class=&quot;serif&quot;>${APT[live.apt].name}</h2>
+        <div class=&quot;who&quot;><span class=&quot;av av--${CL[live.cl].c}&quot;>${live.cl}</span><div><b>${CL[live.cl].name}</b><small>${icon('star', 'ico--fill')}${zarez(CL[live.cl].q)} kvaliteta · ${CL[live.cl].r} % pouzdanost</small></div></div>
+        <ol class=&quot;prog&quot;><li class=&quot;ok&quot;>Fotografije pri ulasku · ${live.inAt}</li><li class=&quot;now&quot;>Čišćenje u tijeku</li><li>Fotografije pri izlasku</li><li>Spremno za goste</li></ol>
+        <div class=&quot;live__foot&quot;><div class=&quot;mini-shots&quot;>${SOBE.map(([k]) => `<span class=&quot;room&quot;>${roomSVG(k, true)}</span>`).join('')}<small>Pri ulasku</small></div><button class=&quot;btn btn--ghost btn--sm&quot; data-open=&quot;${live.id}&quot;>Pogledaj fotografije</button></div>
+        <p class=&quot;guest&quot;>${icon('users')}Sljedeći gost dolazi u ${live.guest} · ${live.src}</p>
+      </article></div>` : ''}
+      <div><h2 class=&quot;h2&quot;>Sljedeća čišćenja <button class=&quot;link&quot; data-go=&quot;ciscenja&quot;>Sva čišćenja ${icon('chevron-right')}</button></h2>
+        <div class=&quot;card rowlist&quot;>${next.map(crow).join('')}</div></div>
+    </div>
+    <div class=&quot;col&quot;>
+      ${r ? `<article class=&quot;card rate-card&quot;><span class=&quot;tag tag--solid&quot;>Čeka Vašu ocjenu</span><h3 class=&quot;serif&quot;>${APT[r.apt].name}</h3><p>${dayLabel(r.d)} · ${CL[r.cl].name} · pogledajte fotografije prije i poslije i ocijenite čišćenje.</p><button class=&quot;btn btn--primary btn--sm&quot; data-open=&quot;${r.id}&quot;>${icon('star')}Ocijeni čišćenje</button></article>` : ''}
+      <div><h2 class=&quot;h2&quot;>Moji apartmani <button class=&quot;link&quot; data-go=&quot;apartmani&quot;>Uredi ${icon('chevron-right')}</button></h2>
+        <div class=&quot;card&quot;>${Object.entries(APT).map(([k, a]) => `<div class=&quot;apt-mini&quot;><span class=&quot;ic&quot;>${icon('home')}</span><div><b>${a.name}</b><small>${Object.entries(a.cal).filter(([, v]) => v).map(([n]) => `<span class=&quot;tag tag--ok&quot;>${icon('check')}${n}</span>`).join('')}<span class=&quot;tag&quot;>${a.kv} · ${a.m2} m²</span></small></div></div>`).join('')}</div></div>
+      <article class=&quot;card month&quot;><small>Srpanj 2027. · do danas</small><strong>${eur(done.length * CIJENA)}</strong><p>${done.length} čišćenja × ${CIJENA} € + dodatne usluge ${PH('CIJENA')}</p><button class=&quot;btn btn--sm&quot; data-go=&quot;obracun&quot;>Pogledaj obračun</button></article>
+    </div>
+  </div>
+</section>`;
+};
+
+V.ciscenja = () => {
+  const list = S.tab === 'nadolazeca' ? upcoming() : finished();
+  return `<section class=&quot;view&quot;>
+  <div class=&quot;pagehead&quot;><div><p class=&quot;muted&quot;>Raspored se slaže prema rezervacijama</p><h1 class=&quot;serif&quot;>Čišćenja</h1></div>
+    <div class=&quot;pagehead__act&quot;><button class=&quot;btn btn--primary&quot; data-add>${icon('calendar-plus')}Dodaj ručno</button></div></div>
+  <div class=&quot;seg&quot; role=&quot;tablist&quot; style=&quot;margin-bottom:16px&quot;>
+    <button class=&quot;${S.tab === 'nadolazeca' ? 'is-on' : ''}&quot; data-tab=&quot;nadolazeca&quot;>Nadolazeća (${upcoming().length})</button>
+    <button class=&quot;${S.tab === 'zavrsena' ? 'is-on' : ''}&quot; data-tab=&quot;zavrsena&quot;>Završena (${finished().length})</button>
+  </div>
+  <div class=&quot;card rowlist&quot;>${list.map(crow).join('')}</div>
+  <div class=&quot;note note--blue&quot; style=&quot;margin-top:16px&quot;>${icon('sync')}<span>Nove rezervacije s Bookinga i Airbnba automatski dodaju čišćenje na dan odlaska gosta.</span></div>
+</section>`;
+};
+
+function compareHTML(c) {
+  const [k, label] = SOBE[S.room];
+  const hasAfter = c.st === 'done';
+  return `<div class=&quot;cmp ${hasAfter ? '' : 'cmp--only'}&quot; id=&quot;cmp&quot;>
+    <div class=&quot;cmp__img&quot;>${roomSVG(k, !hasAfter)}</div>
+    <div class=&quot;cmp__img cmp__before&quot;>${roomSVG(k, true)}</div>
+    ${hasAfter ? `<div class=&quot;cmp__line&quot;><span>${icon('move')}</span></div>
+      <span class=&quot;cmp__lbl cmp__lbl--l&quot;>Prije · ${c.inAt}</span><span class=&quot;cmp__lbl cmp__lbl--r&quot;>Poslije · ${c.outAt}</span>
+      <input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;50&quot; aria-label=&quot;Usporedi prije i poslije: ${label}&quot; id=&quot;cmpIn&quot;>`
+      : `<span class=&quot;cmp__lbl cmp__lbl--l&quot;>Pri ulasku · ${c.inAt}</span>`}
+  </div>
+  <div class=&quot;rooms&quot; role=&quot;tablist&quot; aria-label=&quot;Prostorije&quot;>${SOBE.map(([rk, rl], i) => `<button class=&quot;${i === S.room ? 'is-on' : ''}&quot; data-room=&quot;${i}&quot;><span class=&quot;room&quot;>${roomSVG(rk, !hasAfter)}</span>${rl}</button>`).join('')}</div>
+  <p class=&quot;cmp-hint&quot;>${hasAfter ? icon('move') + 'Povucite po fotografiji za usporedbu prije i poslije.' : icon('clock') + 'Fotografije pri izlasku stižu kad čistačica završi.'}</p>`;
+}
+
+V.detalj = () => {
+  const c = S.list.find(x => x.id === S.sel), a = APT[c.apt], cl = CL[c.cl];
+  const done = c.st === 'done';
+  return `<section class=&quot;view&quot;>
+  <button class=&quot;back&quot; data-go=&quot;${S.from || 'ciscenja'}&quot;>${icon('chevron-left')}Natrag</button>
+  <div class=&quot;pagehead&quot;><div><p class=&quot;muted&quot;>${dayLabel(c.d)} · ${dugo(c.d)} · ${c.from} – ${c.to}</p><h1 class=&quot;serif&quot;>${a.name}</h1></div><div class=&quot;pagehead__act&quot;>${stTag(c)}${srcTag(c.src)}</div></div>
+  <div class=&quot;det&quot;>
+    <div>${c.inAt ? compareHTML(c) : `<div class=&quot;card empty&quot;>${icon('camera')}<h4>Fotografije još nisu dostupne</h4><p>Pojavit će se kad čistačica uđe u apartman.</p></div>`}</div>
+    <div>
+      ${done ? (c.rating
+        ? `<div class=&quot;card info&quot;><h3>Vaša ocjena</h3>${stars(c.rating)}${c.comment ? `<p class=&quot;muted&quot; style=&quot;margin-top:8px&quot;>„${c.comment}”</p>` : ''}</div>`
+        : `<div class=&quot;card info&quot; style=&quot;border:1.5px solid var(--olive)&quot;><h3>Ocijenite čišćenje</h3><div class=&quot;starpick&quot; role=&quot;radiogroup&quot; aria-label=&quot;Ocjena&quot;>${[1, 2, 3, 4, 5].map(n => `<button role=&quot;radio&quot; aria-checked=&quot;${n === S.pick}&quot; aria-label=&quot;${n} od 5&quot; class=&quot;${n <= S.pick ? 'is-on' : ''}&quot; data-star=&quot;${n}&quot;>${icon('star')}</button>`).join('')}</div>
+            <textarea class=&quot;input&quot; id=&quot;cmt&quot; placeholder=&quot;Komentar (nije obavezno)&quot;></textarea>
+            <button class=&quot;btn btn--primary btn--block&quot; style=&quot;margin-top:12px&quot; data-rate ${S.pick ? '' : 'disabled'}>Pošalji ocjenu</button></div>`) : ''}
+      <div class=&quot;card info&quot;><h3>Čistačica</h3>${cl ? `<div class=&quot;who&quot;><span class=&quot;av av--${cl.c}&quot;>${c.cl}</span><div><b>${cl.name}</b><small>${icon('star', 'ico--fill')}${zarez(cl.q)} kvaliteta · ${cl.r} % pouzdanost</small></div></div>` : `<p class=&quot;muted&quot;>Dodjeljujemo čistačicu. Javit ćemo Vam kad netko preuzme termin.</p>`}</div>
+      ${c.damage ? `<div class=&quot;card info&quot;><h3>Prijavljena šteta</h3><div class=&quot;dmgnote&quot;><span class=&quot;room&quot;>${roomSVG(c.damage.room, true)}</span><span>${c.damage.text}</span></div></div>` : ''}
+      <div class=&quot;card info&quot;><h3>Detalji</h3><dl class=&quot;kv&quot;>
+        <dt>Ulaz</dt><dd>${c.inAt || '–'}</dd><dt>Izlaz</dt><dd>${c.outAt || '–'}</dd>
+        <dt>Dodatne usluge</dt><dd>${c.extras.length ? c.extras.join(', ') : 'nema'}</dd>
+        <dt>Cijena čišćenja</dt><dd>${eur(CIJENA)}</dd></dl></div>
+      ${done ? `<div class=&quot;card info&quot;><h3>Obavljeno</h3><ul class=&quot;checks&quot;>${ZAD.map(z => `<li>${icon('circle-check')}${z}</li>`).join('')}</ul></div>` : ''}
+    </div>
+  </div>
+</section>`;
+};
+
+V.apartmani = () => `<section class=&quot;view&quot;>
+  <div class=&quot;pagehead&quot;><div><p class=&quot;muted&quot;>Kalendari, ulaz i dodatne usluge</p><h1 class=&quot;serif&quot;>Apartmani</h1></div>
+    <div class=&quot;pagehead__act&quot;><button class=&quot;btn btn--ghost&quot; data-newapt>${icon('plus')}Dodaj apartman</button></div></div>
+  <div class=&quot;apts&quot;>${Object.entries(APT).map(([k, a]) => `<article class=&quot;card apt&quot;>
+    <div class=&quot;apt__img&quot;>${roomSVG(a.room, false)}<span class=&quot;tag&quot;>${icon('pin')}${a.kv}, Split</span></div>
+    <div class=&quot;apt__b&quot;>
+      <h2 class=&quot;serif&quot;>${a.name}</h2><p>${a.m2} m² · ${a.type} · čišćenje ${eur(CIJENA)}</p>
+      <div class=&quot;apt__sec&quot;><h4>Kalendari</h4>
+        ${['Booking', 'Airbnb'].map(n => `<div class=&quot;cal&quot;><span class=&quot;cal__logo cal__logo--${n[0].toLowerCase()}&quot;>${n[0]}</span><div><b>${n}</b><small>${a.cal[n] ? 'Sinkronizirano ' + a.cal[n] : 'Nije povezano'}</small></div>${a.cal[n] ? `<span class=&quot;tag tag--ok&quot;>${icon('check')}Povezano</span>` : `<button class=&quot;btn btn--ghost btn--sm&quot; data-connect=&quot;${k}-${n}&quot;>${icon('link')}Poveži</button>`}</div>`).join('')}
+      </div>
+      <div class=&quot;apt__sec&quot;><h4>Ulaz u apartman</h4><div class=&quot;svc&quot;><span class=&quot;cal__logo&quot; style=&quot;background:var(--sand);color:#7A6448&quot;>${icon('key')}</span><div><b>${a.ulaz}</b><small>Čistačica dobiva pristup samo na dan čišćenja.</small></div></div></div>
+      <div class=&quot;apt__sec&quot;><h4>Dodatne usluge</h4>
+        <div class=&quot;svc&quot;><div><b>Pranje posteljine</b><small>${PH('CIJENA')} po čišćenju</small></div><label class=&quot;switch&quot;><input type=&quot;checkbox&quot; data-svc=&quot;${k}-post&quot; ${a.post ? 'checked' : ''} aria-label=&quot;Pranje posteljine&quot;><i></i></label></div>
+        <div class=&quot;svc&quot;><div><b>Potrošni materijal</b><small>${PH('CIJENA')} · toaletni papir, sapun i sl.</small></div><label class=&quot;switch&quot;><input type=&quot;checkbox&quot; data-svc=&quot;${k}-potr&quot; ${a.potr ? 'checked' : ''} aria-label=&quot;Potrošni materijal&quot;><i></i></label></div>
+      </div>
+    </div></article>`).join('')}</div>
+</section>`;
+
+V.obracun = () => {
+  const jul = S.month === 'srpanj';
+  const lines = jul ? S.list.filter(c => c.st !== 'plan').sort(by) : null;
+  const n = jul ? lines.length : 11;
+  const post = jul ? lines.filter(c => c.extras.includes('Posteljina')).length : 11;
+  const potr = jul ? lines.filter(c => c.extras.includes('Potrošni materijal')).length : 4;
+  return `<section class=&quot;view&quot;>
+  <div class=&quot;pagehead&quot;><div><p class=&quot;muted&quot;>Jedan pregledan obračun mjesečno</p><h1 class=&quot;serif&quot;>Obračun</h1></div>
+    <div class=&quot;pagehead__act&quot;><button class=&quot;btn btn--ghost&quot; data-pdf>${icon('download')}Preuzmi PDF</button></div></div>
+  <div class=&quot;seg&quot; style=&quot;margin-bottom:18px&quot;><button class=&quot;${jul ? 'is-on' : ''}&quot; data-month=&quot;srpanj&quot;>Srpanj 2027.</button><button class=&quot;${!jul ? 'is-on' : ''}&quot; data-month=&quot;lipanj&quot;>Lipanj 2027.</button></div>
+  <div class=&quot;bill&quot;>
+    <div class=&quot;card tbl-wrap&quot;>${jul
+      ? `<table class=&quot;tbl&quot;><thead><tr><th>Datum</th><th>Apartman</th><th class=&quot;hide-s&quot;>Dodatno</th><th class=&quot;r&quot;>Iznos</th></tr></thead><tbody>
+        ${lines.map(c => `<tr><td>${kratko(c.d)}${c.st === 'live' ? '<small>u tijeku</small>' : ''}</td><td>${APT[c.apt].name}<small>${CL[c.cl].name}</small></td><td class=&quot;hide-s&quot;>${c.extras.join(', ') || '–'}</td><td class=&quot;r&quot;>${eur(CIJENA)}</td></tr>`).join('')}
+        </tbody></table>`
+      : `<div class=&quot;empty&quot;>${icon('circle-check')}<h4>Lipanj 2027. je plaćen</h4><p>${n} čišćenja · obračun je zaključen i plaćen internet bankarstvom.</p></div>`}
+    </div>
+    <div>
+      <div class=&quot;card sum&quot;><span class=&quot;tag ${jul ? 'tag--live' : 'tag--ok'}&quot;>${jul ? 'U tijeku · zaključuje se 31.7.' : icon('check') + 'Plaćeno'}</span>
+        <ul style=&quot;margin-top:12px&quot;>
+          <li><span>Čišćenja (${n} × ${CIJENA} €)</span><b>${eur(n * CIJENA)}</b></li>
+          <li><span>Pranje posteljine (${post}×)</span><b>${PH('CIJENA')}</b></li>
+          <li><span>Potrošni materijal (${potr}×)</span><b>${PH('CIJENA')}</b></li>
+          <li class=&quot;tot&quot;><span>Ukupno</span><b>${eur(n * CIJENA)} + ${PH('CIJENA')}</b></li>
+        </ul></div>
+      <div class=&quot;card pay&quot;><h3>Plaćanje internet bankarstvom</h3><dl class=&quot;kv&quot;>
+        <dt>Primatelj</dt><dd>${PH('NAZIV')}</dd><dt>IBAN</dt><dd>${PH('IBAN')}</dd><dt>Poziv na broj</dt><dd>${PH('POZIV NA BROJ')}</dd><dt>Rok</dt><dd>${PH('ROK')}</dd></dl>
+        <p class=&quot;muted small&quot; style=&quot;margin-top:12px;font-weight:600&quot;>Plaćate jednom mjesečno, za sva čišćenja i dodatne usluge.</p></div>
+    </div>
+  </div>
+</section>`;
+};
+
+/* ===== Iscrtavanje ===== */
+const main = $('#app');
+let prev = null;
+function render() {
+  main.innerHTML = V[S.view]();
+  if (prev !== S.view) window.scrollTo({ top: 0 });
+  else main.firstElementChild.classList.remove('view');
+  prev = S.view;
+  const tab = S.view === 'detalj' ? (S.from || 'ciscenja') : S.view;
+  $$('[data-go]').forEach(b => { if (b.closest('.nav,.tabbar')) b.classList.toggle('is-on', b.dataset.go === tab); });
+  const n = toRate().length;
+  $$('.rbadge').forEach(b => { b.textContent = n; b.hidden = !n; });
+  bindCompare();
+}
+function go(v) { if (!V[v] || (v === 'detalj' &amp;&amp; !S.sel)) v = 'pregled'; S.view = v; history.replaceState(null, '', '#' + v); render(); }
+function bindCompare() {
+  const inp = $('#cmpIn'); if (!inp) return;
+  inp.addEventListener('input', () => $('#cmp').style.setProperty('--p', inp.value + '%'));
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a[href^=&quot;#&quot;]'); if (!t) return;
+  const d = t.dataset;
+  if (t.matches('a[href^=&quot;#&quot;]')) { e.preventDefault(); go(t.getAttribute('href').slice(1)); return; }
+  if (d.go) go(d.go);
+  else if (d.open) { S.from = S.view === 'detalj' ? S.from : S.view; S.sel = d.open; S.room = 0; S.pick = 0; go('detalj'); }
+  else if (d.tab) { S.tab = d.tab; render(); }
+  else if (d.month) { S.month = d.month; render(); }
+  else if (d.room) { S.room = +d.room; render(); }
+  else if (d.star) { const cmt = $('#cmt') ? $('#cmt').value : ''; S.pick = +d.star; render(); if ($('#cmt')) $('#cmt').value = cmt; }
+  else if (d.rate !== undefined) {
+    const c = S.list.find(x => x.id === S.sel); c.rating = S.pick; c.comment = $('#cmt').value.trim();
+    render(); toast('Hvala! Ocjena je poslana čistačici.', 'star');
+  }
+  else if (d.add !== undefined) addModal();
+  else if (d.connect) toast('Povezivanje kalendara nije dostupno u prototipu', 'info');
+  else if (d.newapt !== undefined) toast('Novi apartman dodajemo zajedno pri dogovoru suradnje', 'info');
+  else if (d.pdf !== undefined) toast('PDF obračuna nije dostupan u prototipu', 'info');
+});
+document.addEventListener('change', e => {
+  const s = e.target.dataset.svc; if (!s) return;
+  const [k, w] = s.split('-'); APT[k][w] = e.target.checked;
+  toast(`${w === 'post' ? 'Pranje posteljine' : 'Potrošni materijal'}: ${e.target.checked ? 'uključeno' : 'isključeno'} · ${APT[k].name}`, 'check');
+});
+
+function addModal() {
+  const sheet = openModal(sheetHead('Dodaj čišćenje', 'Za rezervacije koje nisu s Bookinga ni Airbnba.') + `
+    <div class=&quot;form&quot;>
+      <label class=&quot;field&quot;><span>Apartman</span><select class=&quot;input&quot; id=&quot;fApt&quot;>${Object.entries(APT).map(([k, a]) => `<option value=&quot;${k}&quot;>${a.name}</option>`).join('')}</select></label>
+      <div class=&quot;row2&quot;><label class=&quot;field&quot;><span>Datum</span><input class=&quot;input&quot; type=&quot;date&quot; id=&quot;fD&quot; value=&quot;2027-07-16&quot; min=&quot;2027-07-09&quot;></label>
+      <label class=&quot;field&quot;><span>Odlazak gosta</span><input class=&quot;input&quot; type=&quot;time&quot; id=&quot;fT&quot; value=&quot;10:00&quot;></label></div>
+      <div class=&quot;field&quot;><span>Dodatne usluge</span>
+        <label class=&quot;svc&quot;><div><b>Pranje posteljine</b><small>${PH('CIJENA')}</small></div><span class=&quot;switch&quot;><input type=&quot;checkbox&quot; id=&quot;fP&quot; checked><i></i></span></label>
+        <label class=&quot;svc&quot;><div><b>Potrošni materijal</b><small>${PH('CIJENA')}</small></div><span class=&quot;switch&quot;><input type=&quot;checkbox&quot; id=&quot;fM&quot;><i></i></span></label></div>
+    </div>
+    <div class=&quot;sheet__foot&quot;><button class=&quot;btn btn--ghost&quot; data-close>Odustani</button><button class=&quot;btn btn--primary&quot; id=&quot;ok&quot;>Dodaj</button></div>`);
+  $('#ok', sheet).onclick = () => {
+    const d = $('#fD', sheet).value || '2027-07-16', from = $('#fT', sheet).value || '10:00';
+    const [h, m] = from.split(':').map(Number);
+    const to = `${String(Math.min(h + 3, 23)).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    const extras = [$('#fP', sheet).checked &amp;&amp; 'Posteljina', $('#fM', sheet).checked &amp;&amp; 'Potrošni materijal'].filter(Boolean);
+    S.list.push({ id: 'n' + Date.now(), apt: $('#fApt', sheet).value, d, from, to, cl: null, src: 'Ručno', st: 'plan', extras });
+    closeModal(); S.tab = 'nadolazeca'; go('ciscenja'); toast(`Čišćenje dodano · ${kratko(d)} u ${from}`, 'calendar-check');
+  };
+}
+
+go((location.hash || '#pregled').slice(1));
+</script>
+</body>
+</html>
+"></iframe>
+  </div>
+</div>
+</body>
+</html>

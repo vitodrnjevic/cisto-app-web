@@ -14,22 +14,28 @@
 /*@BASE_CSS*/
 
 /* ===== Aplikacija za čistačice ===== */
-body{background:var(--sand);min-height:100dvh}
-.stage{min-height:100dvh;display:flex;justify-content:center;align-items:center;gap:72px}
-.intro{display:none}
+/* Mobitel: aplikacija preko cijelog ekrana; računalo: izbornik sa strane (kao vlasnik i admin) */
+.shell{min-height:100dvh}
+.side{display:none}
 .device{position:relative;width:100%;height:100dvh;background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
-@media (min-width:900px){
-  body{background:radial-gradient(circle at 80% 10%,#F7F1E8,var(--sand) 50%,var(--sand-2))}
-  .stage{padding:32px}
-  .intro{display:block;max-width:380px}
-  .device{width:410px;height:min(860px,calc(100dvh - 64px));border-radius:50px;border:11px solid var(--navy);box-shadow:var(--sh-3)}
-}
-.intro h1{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:22px 0 14px}
-.intro>p{color:var(--ink-2);font-size:16px}
-.intro ul{margin:24px 0;display:flex;flex-direction:column;gap:12px}
-.intro li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--ink-2)}
-.intro li .ico{color:var(--olive-dk);font-size:18px;margin-top:2px}
 
+.side{position:sticky;top:0;height:100dvh;background:#fff;border-right:1px solid var(--line);padding:24px 16px;flex-direction:column;gap:28px}
+.side .logo{padding:0 8px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;font-weight:700;color:var(--ink-2);transition:background-color .2s,color .2s}
+.nav button:hover{background:var(--bg)}
+.nav .ico{font-size:19px}
+.nav .is-on,.nav .is-on:hover{background:var(--navy);color:#fff}
+.nav .is-on .ico{color:#C9D6B0}
+.nav b{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--warn);color:#fff;font-size:11px;display:grid;place-items:center}
+.side__duty{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--olive-lt);color:var(--olive-dk);font-size:12.5px;font-weight:700;line-height:1.4}
+.side__duty .ico{font-size:17px;flex:none;margin-top:1px}
+.side__me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--bg)}
+.side__me b{display:block;font-size:14px}
+.side__me small{display:block;font-size:12px;color:var(--ink-3);font-weight:600}
+
+/* napomena ispod ocjena na mobitelu zauzima cijeli red */
+.scores .note{grid-column:1/-1}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 10px;background:var(--paper);z-index:2}
 .top .logo b{font-size:19px}
 .top .logo svg{width:28px;height:28px}
@@ -161,23 +167,59 @@ main::-webkit-scrollbar{display:none}
 .rules li{display:flex;gap:12px;padding:12px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.45}
 .rules li+li{border-top:1px solid var(--line)}
 .rules .ico{color:var(--olive-dk);font-size:18px;margin-top:1px}
+
+/* ===== Računalo (mora biti na kraju da nadjača pravila za mobitel) ===== */
+@media (min-width:900px){
+  .shell{display:grid;grid-template-columns:264px minmax(0,1fr)}
+  .side{display:flex}
+  .device{height:auto;min-height:100dvh;overflow:visible;background:var(--bg)}
+  .top{position:absolute;top:30px;right:clamp(20px,4vw,52px);padding:0;background:none}
+  .top>.logo{display:none}
+  main{overflow:visible;padding:36px clamp(20px,4vw,52px) 64px;max-width:1180px;width:100%}
+  .tabbar{display:none!important}
+  .hello{margin:0 0 24px;padding-right:110px}
+  .hello h1{font-size:clamp(30px,3.4vw,42px)}
+  .scores{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .scores .note{grid-column:auto;margin:0!important}
+  .chips{margin:0 0 16px;padding:2px 0;flex-wrap:wrap;overflow:visible}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+  .job{padding:18px 20px}
+  .apt-h{font-size:36px}
+  .success{max-width:520px;margin:0 auto}
+}
+@media (min-width:1100px){
+  .rgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+  .rgrid>aside{position:sticky;top:36px;display:flex;flex-direction:column;gap:14px}
+  .rgrid>aside .note{margin:0!important}
+  .rgrid .day:first-child{margin-top:0}
+  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin-top:8px}
+  .pgrid>*{margin-top:0!important}
+  .zgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+  .zgrid>div>.sec:first-child{margin-top:0}
+}
+@media (max-width:1099px){
+  .rgrid>aside{display:contents}
+  .rgrid{display:flex;flex-direction:column}
+  .rgrid .duty{order:-1}
+}
+
 </style>
 </head>
 <body>
 <!--@ICONS-->
 
-<div class="stage">
-  <aside class="intro">
+<div class="shell">
+  <aside class="side">
     <a class="logo" href="#poslovi"><svg aria-hidden="true"><use href="#logo-mark"/></svg><b>čisto<span>.app</span></b></a>
-    <h1>Aplikacija za čistačice</h1>
-    <p>Prototip aplikacije po kojem se može klikati. Najbolje izgleda otvoren na mobitelu.</p>
-    <ul>
-      <li><svg class="ico"><use href="#i-pointer"/></svg>Uzmi posao jednim klikom</li>
-      <li><svg class="ico"><use href="#i-clock"/></svg>U Rasporedu otkaži termin i vidi pravilo od 48 sati</li>
-      <li><svg class="ico"><use href="#i-camera"/></svg>Započni današnje čišćenje i fotografiraj apartman</li>
-      <li><svg class="ico"><use href="#i-pin"/></svg>U Profilu promijeni svoje kvartove</li>
-    </ul>
-    <span class="proto">Prototip · izmišljeni podaci</span>
+    <nav class="nav" aria-label="Izbornik">
+      <button type="button" data-go="poslovi"><svg class="ico"><use href="#i-briefcase"/></svg>Poslovi<b class="jbadge"></b></button>
+      <button type="button" data-go="raspored"><svg class="ico"><use href="#i-calendar"/></svg>Raspored</button>
+      <button type="button" data-go="zarada"><svg class="ico"><use href="#i-wallet"/></svg>Zarada</button>
+      <button type="button" data-go="profil"><svg class="ico"><use href="#i-user"/></svg>Profil</button>
+    </nav>
+    <div class="side__duty" id="sideDuty"></div>
+    <span class="proto" style="align-self:flex-start;margin-left:8px">Prototip · izmišljeni podaci</span>
+    <div class="side__me"><span class="av av--2">AP</span><div><b>Ana Perić</b><small>Čistačica · Split</small></div></div>
   </aside>
 
   <div class="device">
@@ -190,7 +232,7 @@ main::-webkit-scrollbar{display:none}
     </header>
     <main id="app"></main>
     <nav class="tabbar" aria-label="Izbornik">
-      <button type="button" data-go="poslovi"><svg class="ico"><use href="#i-briefcase"/></svg>Poslovi<b id="badge"></b></button>
+      <button type="button" data-go="poslovi"><svg class="ico"><use href="#i-briefcase"/></svg>Poslovi<b class="jbadge"></b></button>
       <button type="button" data-go="raspored"><svg class="ico"><use href="#i-calendar"/></svg>Raspored</button>
       <button type="button" data-go="zarada"><svg class="ico"><use href="#i-wallet"/></svg>Zarada</button>
       <button type="button" data-go="profil"><svg class="ico"><use href="#i-user"/></svg>Profil</button>
@@ -278,8 +320,8 @@ V.poslovi = () => {
     <div class="scores">
       <button class="card score" data-go="profil"><span>${icon('star')}Kvaliteta</span><strong>${zarez(S.q)}</strong><small>prosjek ocjena vlasnika</small></button>
       <button class="card score" data-go="profil"><span>${icon('shield')}Pouzdanost</span><strong>${S.r} %</strong><small>dolasci i otkazi</small></button>
+      <div class="note">${icon('sparkle')}<span>Zbog dobrih ocjena nove poslove vidiš među prvima.</span></div>
     </div>
-    <div class="note" style="margin-top:12px">${icon('sparkle')}<span>Zbog dobrih ocjena nove poslove vidiš među prvima.</span></div>
     <div class="sec"><h2>Slobodni poslovi</h2><span>${list.length} ${list.length === 1 ? 'posao' : list.length < 5 && list.length > 1 ? 'posla' : 'poslova'}</span></div>
     <div class="chips" role="group" aria-label="Filtriraj po kvartu">
       ${['Sve', ...mojiKv].map(k => `<button class="chip ${S.filter === k ? 'is-on' : ''}" data-filter="${k}">${k}</button>`).join('')}
@@ -294,10 +336,13 @@ V.raspored = () => {
   const days = [...new Set(mine.map(j => j.d))];
   return `<section class="view">
     <div class="hello"><p class="muted">Moji termini</p><h1 class="serif">Raspored</h1></div>
-    ${S.duty ? `<div class="card duty">${icon('buoy')}<div><strong>Dežurna si · Sub 10.7.</strong><p>08:00 – 16:00. Ako netko otkaže, javljamo ti se. Za dežurstvo dobivaš simboličnu naknadu, a kad uskočiš, punu.</p></div></div>` : ''}
+    <div class="rgrid"><div>
     ${days.length ? days.map(d => `<div class="day"><h3>${dayLabel(d)} <span class="muted">${dugo(d)}</span></h3><div class="list">${mine.filter(j => j.d === d).map(j => jobCard(j, 'mine')).join('')}</div></div>`).join('')
       : `<div class="card empty" style="margin-top:16px">${icon('calendar')}<h4>Nemaš zakazanih poslova</h4><p>Slobodne termine pronađi u Poslovima.</p><button class="btn btn--primary btn--sm" style="margin-top:14px" data-go="poslovi">Pogledaj poslove</button></div>`}
+    </div><aside>
+    ${S.duty ? `<div class="card duty">${icon('buoy')}<div><strong>Dežurna si · Sub 10.7.</strong><p>08:00 – 16:00. Ako netko otkaže, javljamo ti se. Za dežurstvo dobivaš simboličnu naknadu, a kad uskočiš, punu.</p></div></div>` : ''}
     <div class="note note--sand" style="margin-top:22px">${icon('info')}<span>Otkaz je bez posljedica do 48 sati prije termina. Kasniji otkaz smanjuje ocjenu pouzdanosti.</span></div>
+    </aside></div>
   </section>`;
 };
 
@@ -318,6 +363,7 @@ V.posao = () => {
     <p class="job__meta">${icon('pin')}${j.kv} · ${j.m2} m² · ${j.rooms}${j.extra ? ' · ' + j.extra : ''}</p>
     <div class="note note--sand" style="margin-top:12px">${icon('key')}<span>${j.entry}</span></div>
 
+    <div class="pgrid">
     <div class="card step">
       <div class="step__h"><span>1. Fotografije pri ulasku</span><span class="tag ${nIn === 4 ? 'tag--ok' : ''}">${nIn === 4 ? icon('check') : ''}${nIn}/4</span></div>
       ${shotsHTML('in', R.inPh)}
@@ -340,6 +386,7 @@ V.posao = () => {
       <button class="btn btn--primary btn--block" data-finish ${nOut === 4 ? '' : 'disabled'}>${nOut === 4 ? icon('check') : icon('lock')}Gotovo</button>
       <p>${nOut === 4 ? 'Vlasnik će vidjeti fotografije prije i poslije.' : `Dodaj fotografije pri izlasku (${nOut}/4) da završiš.`}</p>
     </div>
+    </div>
   </section>`;
 };
 
@@ -359,11 +406,13 @@ V.zarada = () => {
   const total = S.done.reduce((s, x) => s + x.pay, 0);
   return `<section class="view">
     <div class="hello"><p class="muted">Srpanj 2027.</p><h1 class="serif">Zarada</h1></div>
+    <div class="zgrid"><div>
     <div class="earn"><small>Ovaj mjesec</small><strong>${eur(total)}</strong><p>${S.done.length} očišćenih apartmana · plaćeno po apartmanu, preko studentskog ugovora</p></div>
     <div class="card top5">
       <div class="top5__h"><span class="badge">${icon('award')}</span><div><strong>Trenutno si 3.</strong><p>Top 5 čistačica na kraju mjeseca dobiva nagradu od 50 €.</p></div></div>
       <div class="ranks">${[1, 2, 3, 4, 5].map(n => `<span class="${n === 3 ? 'me' : ''}">${n === 3 ? 'Ti' : n + '.'}</span>`).join('')}</div>
     </div>
+    </div><div>
     <div class="sec"><h2>Dežurstva</h2></div>
     <div class="card pad"><ul class="rows">
       <li><div><b>Sub 3.7. · dežurstvo</b><small>Nisi trebala uskočiti · simbolična naknada</small></div><strong>${PH('IZNOS')}</strong></li>
@@ -371,11 +420,13 @@ V.zarada = () => {
     </ul></div>
     <div class="sec"><h2>Očišćeni apartmani</h2></div>
     <div class="card pad"><ul class="rows">${S.done.map(x => `<li><div><b>${x.apt}</b><small>${kratko(x.d)} · ${x.kv}</small></div><strong>${eur(x.pay)}</strong></li>`).join('')}</ul></div>
+    </div></div>
   </section>`;
 };
 
 V.profil = () => `<section class="view">
   <div class="hello"><p class="muted">Moj račun</p><h1 class="serif">Profil</h1></div>
+  <div class="zgrid"><div>
   <div class="card me-card"><span class="av av--2 av--lg">AP</span><div><h2>Ana Perić</h2><p>Studentica · Split</p><span class="tag tag--ok">${icon('shield')}Odobrena nakon razgovora uživo</span></div></div>
 
   <div class="sec"><h2>Moje ocjene</h2></div>
@@ -385,7 +436,7 @@ V.profil = () => `<section class="view">
   <div class="sec"><h2>Moji kvartovi</h2><span>${S.kv.size} odabrano</span></div>
   <div class="wrap">${SVI_KV.map(k => `<button class="chip ${S.kv.has(k) ? 'is-on' : ''}" data-kv="${k}" aria-pressed="${S.kv.has(k)}">${S.kv.has(k) ? icon('check') : ''}${k}</button>`).join('')}</div>
   <p class="muted small" style="margin-top:10px;font-weight:600">Vidiš samo apartmane iz kvartova koje odabereš.</p>
-
+  </div><div>
   <div class="sec"><h2>Postavke</h2></div>
   <div class="card">
     <div class="setrow"><div><b>Dežurstvo subotom</b><small>Simbolična naknada i kad ne radiš, puna kad uskočiš.</small></div><label class="switch"><input type="checkbox" data-duty ${S.duty ? 'checked' : ''} aria-label="Dežurstvo subotom"><i></i></label></div>
@@ -400,6 +451,7 @@ V.profil = () => `<section class="view">
     <li>${icon('award')}<span>Top 5 čistačica svaki mjesec dobiva nagradu od 50 €.</span></li>
   </ul>
   <button class="btn btn--ghost btn--block" style="margin-top:20px" data-logout>${icon('logout')}Odjavi se</button>
+  </div></div>
 </section>`;
 
 /* ===== Iscrtavanje ===== */
@@ -409,13 +461,16 @@ function render() {
   const keep = prevView === S.view ? main.scrollTop : 0;
   main.innerHTML = V[S.view]();
   main.scrollTop = keep;
+  if (prevView !== S.view) window.scrollTo(0, 0);
   if (prevView !== S.view) main.firstElementChild.classList.add('view');
   else main.firstElementChild.classList.remove('view');
   prevView = S.view;
   const tab = { posao: 'raspored', gotovo: 'raspored' }[S.view] || S.view;
-  $$('.tabbar button').forEach(b => b.classList.toggle('is-on', b.dataset.go === tab));
+  $$('.tabbar button, .nav button').forEach(b => b.classList.toggle('is-on', b.dataset.go === tab));
+  $('#sideDuty').innerHTML = S.duty ? `${icon('buoy')}<span>Dežurna si u subotu 10.7., 08:00 – 16:00</span>` : '';
+  $('#sideDuty').hidden = !S.duty;
   const n = S.jobs.filter(j => S.kv.has(j.kv)).length;
-  $('#badge').textContent = n; $('#badge').hidden = !n;
+  $$('.jbadge').forEach(b => { b.textContent = n; b.hidden = !n; });
 }
 function go(v) {
   if (!V[v]) v = 'poslovi';
