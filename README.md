@@ -195,16 +195,15 @@ Podaci koji nedostaju vidljivo su označeni uglatim zagradama:
 
 ## Objava i slanje na provjeru
 
-Stranica je objavljena preko **GitHub Pages** i osvježava se sama nakon svake promjene na grani `main`:
+Repozitorij je privatan, pa se stranica ne objavljuje preko GitHub Pages: on za privatne repozitorije traži plaćeni plan. Za slanje na provjeru najlakši je [Netlify Drop](https://app.netlify.com/drop), koji je besplatan. Povuci mapu projekta na tu stranicu i dobit ćeš link. Prototipovi su tada na adresama:
 
-| Što | Link |
-|---|---|
-| Predstavljačka stranica | https://vitodrnjevic.github.io/cisto-app-web/ |
-| Aplikacija za čistačice | https://vitodrnjevic.github.io/cisto-app-web/prototip/cistacica.html |
-| Aplikacija za vlasnike | https://vitodrnjevic.github.io/cisto-app-web/prototip/vlasnik.html |
-| Nadzorna ploča (admin) | https://vitodrnjevic.github.io/cisto-app-web/prototip/admin.html |
+```
+https://<ime-stranice>.netlify.app/prototip/cistacica.html
+https://<ime-stranice>.netlify.app/prototip/vlasnik.html
+https://<ime-stranice>.netlify.app/prototip/admin.html
+```
 
-Svakome pošalji samo link koji ga se tiče. Za objavu preko Netlifyja koraci su u [UPUTE.md](UPUTE.md).
+Svakome pošalji samo link koji ga se tiče. Svi koraci su opisani u [UPUTE.md](UPUTE.md).
 
 ## Napomene
 
@@ -217,5 +216,5 @@ Svakome pošalji samo link koji ga se tiče. Za objavu preko Netlifyja koraci su
 ---
 
 <div align="center">
-<sub>čisto.app · Split · © 2027, sva prava pridržana</sub>
+<sub>čisto.app · Split · privatni projekt, sva prava pridržana</sub>
 </div>
